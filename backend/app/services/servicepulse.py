@@ -149,7 +149,17 @@ def summary(s: Session, account_ids: set[int] | None) -> dict[str, Any]:
     tickets = s.exec(select(ServiceTicket) if account_ids is None
                      else select(ServiceTicket).where(ServiceTicket.account_id.in_(list(account_ids)))).all()
     soon = today + timedelta(days=window)
+    months: dict[str, dict[str, Any]] = {}  # units whose warranty ends each month, 3 months back to 9 ahead
+    first = date(today.year, today.month, 1)
+    for k in range(-3, 10):
+        m = _add_months(first, k)
+        months[f"{m:%Y-%m}"] = {"month": f"{m:%b %y}", "recorded": 0, "estimated": 0, "past": k < 0}
+    for a in assets:
+        b = months.get(f"{a['warranty_end_eff']:%Y-%m}")
+        if b:
+            b[a["warranty_basis"]] += a["qty"]
     return {
+        "expiry_by_month": list(months.values()),
         "units_tracked": sum(a["qty"] for a in assets),
         "units_expiring": sum(a["qty"] for a in assets if today <= a["warranty_end_eff"] <= soon),
         "recorded_share": round(sum(a["warranty_basis"] == "recorded" for a in assets) / len(assets), 3) if assets else 0.0,

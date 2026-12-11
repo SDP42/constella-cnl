@@ -5,7 +5,10 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { inr, pct } from '@/lib/format'
+import { Bar as RBar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { CHART } from '../theme'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, Stat, useApi } from '../kit'
+import { Ring, TONES } from '../viz'
 
 export default function Service() {
   const qc = useQueryClient()
@@ -37,6 +40,26 @@ export default function Service() {
         <Stat label="Replacement value" value={inr(x.replacement_value)} sub="hardware past the replacement age" icon={<Wrench className="size-4" />} />
         <Stat label="Open tickets" value={x.open_tickets} sub={`${x.overdue_tickets} past the overdue rule`} />
       </div>
+
+      {x.expiry_by_month && (
+        <Card className="mt-4" title="Warranty expiry wave" sub="Units whose warranty ends each month — grey has already lapsed, gold is coming up. Every unit lapsing without a plan is a renewal conversation."
+          right={<Ring size={64} stroke={7} value={x.recorded_share} color={TONES.slate} sub="dates recorded (rest estimated)" />}>
+          <div className="h-56">
+            <ResponsiveContainer>
+              <BarChart data={x.expiry_by_month} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                <CartesianGrid stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="month" tick={{ fontSize: 11, fill: CHART.axis }} tickLine={false} axisLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: CHART.axis }} tickLine={false} axisLine={false} width={44} />
+                <Tooltip formatter={(v: any, n: any) => [`${Number(v).toLocaleString('en-IN')} units`, n === 'estimated' ? 'Estimated end date' : 'Recorded end date']} cursor={{ fill: 'rgba(161,98,7,0.06)' }} />
+                <RBar dataKey="recorded" stackId="u" fill={TONES.slate} radius={[0, 0, 0, 0]} />
+                <RBar dataKey="estimated" stackId="u" radius={[6, 6, 0, 0]}>
+                  {x.expiry_by_month.map((m: any) => <Cell key={m.month} fill={m.past ? TONES.stone : TONES.goldFill} />)}
+                </RBar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+      )}
 
       <Card className="mt-4" title="Service opportunities" sub="Ranked by overdue tickets first, then expected gross profit"
         right={<div className="flex gap-1 text-xs">{(['', 'amc', 'replacement'] as const).map((k) => <button key={k} onClick={() => setKind(k)} className={`rounded-full px-3 py-1 ${kind === k ? 'bg-ink text-white' : 'bg-ink/5'}`}>{k || 'All'}</button>)}</div>} pad={false}>
