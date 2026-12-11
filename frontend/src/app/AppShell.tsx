@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
+  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
   BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -25,23 +25,29 @@ const NAV: { group: string; items: NavItem[] }[] = [
   { group: 'Work', items: [
     { to: '/app/inbox', label: 'Mission inbox', icon: <Inbox className="size-4" />, roles: ['rep', 'head', 'architect'] },
     { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
-    { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/connect', label: 'Connect', icon: <Cable className="size-4" />, roles: ['head', 'architect', 'steward'] },
-    { to: '/app/river', label: 'Revenue river', icon: <Waves className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/accounts', label: 'Account twins', icon: <Building2 className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/channel', label: 'ChannelGuard', icon: <Swords className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
     { to: '/app/beat', label: 'Beat plan', icon: <Route className="size-4" />, roles: ['rep', 'head'] },
-    { to: '/app/solutions', label: 'Solution composer', icon: <Boxes className="size-4" />, roles: ['architect', 'head', 'rep'] },
+    { to: '/app/solutions', label: 'Solutions', icon: <Boxes className="size-4" />, roles: ['architect', 'head', 'rep'] },
     { to: '/app/partner', label: 'My proposals', icon: <Sparkles className="size-4" />, roles: ['partner'] },
+  ] },
+  { group: 'Atlas', items: [
+    { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
+    { to: '/app/connect', label: 'Connect', icon: <Cable className="size-4" />, roles: ['head', 'architect', 'steward'] },
+    { to: '/app/river', label: 'Revenue river', icon: <Waves className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
+    { to: '/app/weather', label: 'Deal weather', icon: <CloudSun className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
+    { to: '/app/fading', label: 'Fading stars', icon: <TrendingDown className="size-4" />, roles: ['head', 'rep', 'steward'] },
+    { to: '/app/radar', label: 'Competitor radar', icon: <Radar className="size-4" />, roles: ['head', 'rep', 'architect'] },
+    { to: '/app/whatif', label: 'What-if dial', icon: <Activity className="size-4" />, roles: ['head', 'steward', 'architect'] },
+    { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
   ] },
   { group: 'Money', items: [
     { to: '/app/dealdesk', label: 'Deal desk', icon: <Gavel className="size-4" />, roles: ['rep', 'head', 'architect'] },
     { to: '/app/margin', label: 'MarginLeak', icon: <TrendingDown className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/rebates', label: 'RebateIQ', icon: <BadgePercent className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/credit', label: 'Credit & cash', icon: <Landmark className="size-4" />, roles: ['rep', 'head', 'steward'] },
-    { to: '/app/collections', label: 'Collections & cash', icon: <Wallet className="size-4" />, roles: ['head', 'steward', 'rep'] },
+    { to: '/app/collections', label: 'Collections', icon: <Wallet className="size-4" />, roles: ['head', 'steward', 'rep'] },
     { to: '/app/service', label: 'ServicePulse', icon: <LifeBuoy className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
     { to: '/app/annuity', label: 'Annuity ledger', icon: <Repeat className="size-4" />, roles: ['head', 'architect', 'rep'] },
   ] },
@@ -80,6 +86,7 @@ export function AppShell() {
   const [keys, setKeys] = useState(false)
   const [drawer, setDrawer] = useState(false)
   const [seats, setSeats] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
   const switchSeat = useSwitchSeat()
   const waiting = useQuery({ queryKey: ['waiting', user.role], queryFn: () => api<any[]>('/api/dealdesk/requests'), enabled: user.role === 'head', refetchInterval: 15_000 })
   const pending = (waiting.data ?? []).filter((r: any) => r.status === 'pending').length
@@ -120,42 +127,63 @@ export function AppShell() {
   const reduce = useReducedMotion()
   useEffect(() => { setDrawer(false); setBell(false); setSeats(false) }, [loc.pathname])
 
+  const GROUP_ICON: Record<string, ReactNode> = { Work: <Inbox className="size-4" />, Atlas: <Telescope className="size-4" />, Money: <Wallet className="size-4" />, Intelligence: <BrainCircuit className="size-4" />, Operations: <Workflow className="size-4" /> }
+  const activeGroup = items.find((g) => g.items.some((i) => loc.pathname.startsWith(i.to)))?.group ?? items[0]?.group
+  useEffect(() => { setOpenGroup(activeGroup ?? null) }, [activeGroup])
   const navList = (idPrefix: string) => (
-    <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 [scrollbar-width:thin]" aria-label="Workspace" data-lenis-prevent>
-      {items.map((g) => (
-        <div key={g.group}>
-          <p className="px-3 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dust/60">{g.group}</p>
-          {g.items.map((i) => (
-            <NavLink key={i.to} to={i.to}
-              className={({ isActive }) => `group relative flex items-center gap-3 rounded-[12px] px-3 py-[7px] text-[13.5px] font-medium transition-colors ${isActive ? 'text-star' : 'text-dust hover:bg-star/[0.04] hover:text-star'}`}>
-              {({ isActive }) => (<>
-                {isActive && <motion.span layoutId={`${idPrefix}-pill`} transition={SPRING} className="absolute inset-0 rounded-[12px] border border-polaris/25 bg-gradient-to-r from-polaris/[0.14] to-polaris/[0.02]"><span className="absolute -left-[7px] top-1/2 size-1.5 -translate-y-1/2 rotate-45 bg-polaris shadow-[0_0_10px_#f6c66b]" /></motion.span>}
-                <span className={`relative transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-polaris' : ''}`}>{i.icon}</span>
-                <span className="relative">{i.label}</span>
-              </>)}
-            </NavLink>
-          ))}
-        </div>
-      ))}
+    <nav className="flex-1 space-y-1 overflow-y-auto px-2.5 pb-3 [scrollbar-width:thin]" aria-label="Workspace" data-lenis-prevent>
+      {items.map((g) => {
+        const isOpen = openGroup === g.group
+        const hasActive = g.group === activeGroup
+        return (
+          <div key={g.group}>
+            <button type="button" onClick={() => setOpenGroup(isOpen ? null : g.group)} aria-expanded={isOpen}
+              className={`flex w-full items-center gap-3 rounded-[12px] px-3 py-2.5 text-left text-[13.5px] font-semibold transition-colors ${isOpen ? 'bg-star/[0.04] text-star' : 'text-dust hover:bg-star/[0.04] hover:text-star'}`}>
+              <span className={`grid size-7 shrink-0 place-items-center rounded-lg border ${hasActive ? 'border-polaris/40 bg-polaris/10 text-polaris' : 'border-star/10 bg-star/[0.03]'}`}>{GROUP_ICON[g.group]}</span>
+              <span className="flex-1">{g.group}</span>
+              <span className="num rounded-full bg-star/[0.06] px-1.5 text-[10.5px] font-medium text-dust">{g.items.length}</span>
+              <motion.svg viewBox="0 0 24 24" className="size-3.5 text-dust" animate={{ rotate: isOpen ? 90 : 0 }} transition={{ duration: 0.2 }} fill="none" stroke="currentColor" strokeWidth="2"><path d="m9 6 6 6-6 6" /></motion.svg>
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25, ease: EASE }} className="overflow-hidden">
+                  {/* one indented column under a guide line, so each feature sits clearly inside its group */}
+                  <div className="relative ml-[26px] mt-1 space-y-0.5 border-l border-star/10 pb-2 pl-3">
+                    {g.items.map((i) => (
+                      <NavLink key={i.to} to={i.to}
+                        className={({ isActive }) => `group relative flex items-center gap-2.5 rounded-[10px] px-2.5 py-[7px] text-[13px] font-medium transition-colors ${isActive ? 'text-star' : 'text-dust hover:bg-star/[0.04] hover:text-star'}`}>
+                        {({ isActive }) => (<>
+                          {isActive && <motion.span layoutId={`${idPrefix}-pill`} transition={SPRING} className="absolute inset-0 rounded-[10px] border border-polaris/25 bg-gradient-to-r from-polaris/[0.14] to-polaris/[0.02]"><span className="absolute -left-[16.5px] top-1/2 size-1.5 -translate-y-1/2 rotate-45 bg-polaris shadow-[0_0_10px_#f6c66b]" /></motion.span>}
+                          <span className={`relative shrink-0 transition-transform duration-300 group-hover:scale-110 [&_svg]:size-4 ${isActive ? 'text-polaris' : ''}`}>{i.icon}</span>
+                          <span className="relative truncate">{i.label}</span>
+                        </>)}
+                      </NavLink>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )
+      })}
     </nav>
   )
 
   const sidebar = (idPrefix: string) => (
     <div className="flex h-full flex-col">
-      <button onClick={() => nav('/')} className="flex items-center gap-2.5 px-4 pb-4 pt-5 text-left">
-        <Mark size={28} />
-        <span className="font-display text-[19px] font-semibold tracking-[-0.04em]">Constella</span>
-      </button>
-      <div className="mx-2.5 mb-4 flex items-center gap-3 rounded-[14px] border border-star/[0.07] bg-star/[0.03] p-2.5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full font-display text-sm font-bold text-void" style={{ background: `radial-gradient(circle at 35% 30%, #fff8, ${tone} 55%)`, boxShadow: `0 0 18px -2px ${tone}88` }}>{initials}</span>
-        <div className="min-w-0">
-          <div className="truncate text-sm font-semibold">{user.name}</div>
-          <div className="truncate text-[11px] text-ink-soft">{user.persona.title}</div>
+      <div className="flex items-center gap-2 px-3 pb-2.5 pt-3.5">
+        <button onClick={() => nav('/')} aria-label="Constella home" className="shrink-0"><Mark size={24} /></button>
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-[12px] border border-star/[0.07] bg-star/[0.03] p-1.5">
+          <span className="grid size-7 shrink-0 place-items-center rounded-full font-display text-[11px] font-bold text-void" style={{ background: `radial-gradient(circle at 35% 30%, #fff8, ${tone} 55%)`, boxShadow: `0 0 14px -2px ${tone}88` }}>{initials}</span>
+          <div className="min-w-0">
+            <div className="truncate text-[12.5px] font-semibold leading-tight">{user.name}</div>
+            <div className="truncate text-[10.5px] leading-tight text-ink-soft">{user.persona.title}</div>
+          </div>
         </div>
       </div>
       {navList(idPrefix)}
-      <button onClick={() => { logout(); nav('/') }} className="m-2.5 flex items-center gap-2 rounded-[14px] px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-alert/10 hover:text-alert">
-        <LogOut className="size-4" /> Switch seat
+      <button onClick={() => { logout(); nav('/') }} className="mx-2 mb-2 flex items-center gap-2 rounded-[10px] px-2.5 py-1.5 text-xs font-medium text-ink-soft hover:bg-alert/10 hover:text-alert">
+        <LogOut className="size-3.5" /> Sign out
       </button>
     </div>
   )
@@ -163,7 +191,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh">
       {/* sidebar: a floating white rail */}
-      <aside className="sticky top-0 hidden h-dvh w-[268px] shrink-0 p-3 pr-0 lg:block">
+      <aside className="sticky top-0 hidden h-dvh w-[300px] shrink-0 p-3 pr-0 lg:block">
         <div className="h-full overflow-hidden rounded-[22px] border border-star/[0.07] bg-[#0a0c22]/90 shadow-[var(--shadow-dome)]">{sidebar('d')}</div>
       </aside>
 
@@ -173,7 +201,7 @@ export function AppShell() {
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <button aria-label="Close menu" className="absolute inset-0 bg-void/70 backdrop-blur-[2px]" onClick={() => setDrawer(false)} />
             <motion.aside initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ duration: 0.35, ease: EASE }}
-              className="absolute inset-y-2 left-2 w-[284px] rounded-[22px] border border-star/10 bg-[#0a0c22] shadow-2xl">
+              className="absolute inset-y-2 left-2 w-[300px] rounded-[22px] border border-star/10 bg-[#0a0c22] shadow-2xl">
               {sidebar('m')}
             </motion.aside>
           </motion.div>
