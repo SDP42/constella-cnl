@@ -331,3 +331,7 @@ class ErasureRequest(SQLModel, table=True):
     handled_by: str
     ts: NaiveDatetime
     note: str | None = None
+
+
+# ---------------------------------------------------------------- expansion (registered here so init_db sees them)
+from app.models_ext.platform import BusinessRule, EntityEvent  # noqa: E402, F401
