@@ -11,6 +11,7 @@ import { DomeOpening } from '@/components/landing/DomeOpening'
 import { Brief } from '@/components/landing/Brief'
 import { FivePoints } from '@/components/landing/FivePoints'
 import { SolutionReel } from '@/components/landing/SolutionReel'
+import { UnderTheHood } from '@/components/landing/UnderTheHood'
 import CountUp from '@/components/reactbits/CountUp'
 import { api, login } from '@/lib/api'
 import { homeFor, type Role } from '@/lib/auth'
@@ -247,6 +248,8 @@ export default function Landing() {
           </dl>
         </div>
       </section>
+
+      <UnderTheHood />
 
       {/* seats */}
       <section id="seats" className="mx-auto max-w-6xl px-5 py-28" aria-labelledby="seats-h">
