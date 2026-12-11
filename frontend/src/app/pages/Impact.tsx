@@ -22,6 +22,7 @@ export default function Impact() {
   const [lever, setLever] = useState<string>('amc')
   const [cap, setCap] = useState<Record<string, number>>(Object.fromEntries(WHATIF.map((w) => [w.key, w.start])))
   const [tour, setTour] = useState(false)
+  const [silo, setSilo] = useState(false)
   const by = useMemo<Record<string, any>>(() => Object.fromEntries((d.data?.levers ?? []).map((l: any) => [l.key, l])), [d.data])
   // presentation mode: walk through every lever that found something, one every 7 s; Esc or the button stops it
   useEffect(() => {
@@ -51,9 +52,29 @@ export default function Impact() {
       <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
         <div className="relative overflow-hidden rounded-3xl bg-night shadow-[0_30px_80px_-30px_rgba(12,10,9,0.6)] ring-1 ring-ink/10">
           <Suspense fallback={<div className="grid h-[560px] place-items-center text-sm text-white/60">Loading the twin…</div>}>
-            <ImpactTwin cities={x.cities} hubs={x.hubs} lever={lever} className="h-[560px] w-full" />
+            <ImpactTwin cities={x.cities} hubs={x.hubs} lever={lever} silo={silo} className="h-[560px] w-full" />
           </Suspense>
-          <div className="pointer-events-none absolute left-5 top-5 max-w-xs text-white">
+          <div className="absolute right-4 top-4 z-10 flex rounded-full bg-white/10 p-1 text-xs text-white ring-1 ring-white/15 backdrop-blur" role="group" aria-label="Before and after">
+            {[[true, 'Today, in silos'], [false, 'With Constella']].map(([v, l]) => (
+              <button key={String(v)} onClick={() => { setSilo(v as boolean); if (v) setTour(false) }} aria-pressed={silo === v}
+                className={`rounded-full px-3 py-1.5 font-medium transition ${silo === v ? (v ? 'bg-white/85 text-ink' : 'bg-gold-bright text-ink') : 'text-white/70 hover:text-white'}`}>{l as string}</button>
+            ))}
+          </div>
+          {silo && (
+            <div className="pointer-events-none absolute left-4 top-4 max-w-sm rounded-2xl bg-night/70 p-4 text-white ring-1 ring-white/10 backdrop-blur">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-white/60">Today, in silos</p>
+              <p className="mt-1 text-2xl font-semibold tracking-tight">The signals exist. Nobody sees them together.</p>
+              <ul className="mt-3 space-y-1.5 text-xs text-white/75">
+                <li><b className="text-white">Warranty dates</b> — in installation records and service tickets</li>
+                <li><b className="text-white">Rebate slabs</b> — in brand scheme circulars and partner spreadsheets</li>
+                <li><b className="text-white">Margin</b> — in ERP invoices, seen after the quarter</li>
+                <li><b className="text-white">Stock</b> — in each hub's own stock position</li>
+                <li><b className="text-white">Project registrations</b> — in calls and emails to sales</li>
+              </ul>
+              <p className="mt-3 text-[11px] text-white/50">Illustrative of a siloed setup; switch to “With Constella” to see the same data joined.</p>
+            </div>
+          )}
+          <div className={`pointer-events-none absolute left-5 top-5 max-w-xs text-white transition-opacity ${silo ? 'opacity-0' : 'opacity-100'}`}>
             <p className="text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">{sel?.feature}</p>
             <p className="mt-1 text-3xl font-semibold tracking-tight">{sel?.value ? <CountUp key={lever} value={sel.value} /> : 'None found'}</p>
             <p className="mt-1 text-xs text-white/70">{sel?.label} · {sel?.per}{sel?.value && !cityTotal ? ' · not split by partner city' : ''}</p>

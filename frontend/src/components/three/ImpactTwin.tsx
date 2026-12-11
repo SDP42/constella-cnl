@@ -39,7 +39,7 @@ function Land() {
   )
 }
 
-function City({ c, size, onHover, active }: { c: TwinCity; size: number; onHover: (c: TwinCity | null) => void; active: boolean }) {
+function City({ c, size, onHover, active, silo }: { c: TwinCity; size: number; onHover: (c: TwinCity | null) => void; active: boolean; silo: boolean }) {
   const ring = useRef<THREE.Mesh>(null)
   const [x, z] = xz(c.lat, c.lng)
   useFrame((s) => {
@@ -48,21 +48,21 @@ function City({ c, size, onHover, active }: { c: TwinCity; size: number; onHover
     ring.current.scale.setScalar(1 + k * 2.2)
     ;(ring.current.material as THREE.MeshBasicMaterial).opacity = (1 - k) * 0.55
   })
-  const r = 0.03 + size * 0.11
+  const r = silo ? 0.035 : 0.03 + size * 0.11
   return (
     <group position={[x, LIFT + 0.04, z]}>
       <mesh onPointerOver={(e) => { e.stopPropagation(); onHover(c) }} onPointerOut={() => onHover(null)}>
         <sphereGeometry args={[r, 24, 24]} />
-        <meshBasicMaterial color={active ? '#FFE08A' : '#F5B700'} toneMapped={false} />
+        <meshBasicMaterial color={silo ? '#5E554D' : active ? '#FFE08A' : '#F5B700'} toneMapped={false} />
       </mesh>
-      {size > 0.25 && (
+      {!silo && size > 0.25 && (
         <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[r * 1.1, r * 1.35, 40]} />
           <meshBasicMaterial color="#F5B700" transparent toneMapped={false} />
         </mesh>
       )}
       {/* soft light shaft, proportional to value: reads as glow, not a tower */}
-      <mesh position={[0, 0.25 * size + 0.02, 0]}>
+      <mesh visible={!silo} position={[0, 0.25 * size + 0.02, 0]}>
         <cylinderGeometry args={[r * 0.35, r * 0.9, 0.5 * size + 0.04, 16, 1, true]} />
         <meshBasicMaterial color="#F5B700" transparent opacity={0.18} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
       </mesh>
@@ -70,11 +70,11 @@ function City({ c, size, onHover, active }: { c: TwinCity; size: number; onHover
   )
 }
 
-function Hub({ h }: { h: TwinHub }) {
+function Hub({ h, silo }: { h: TwinHub; silo: boolean }) {
   const gem = useRef<THREE.Mesh>(null)
   const halo = useRef<THREE.Mesh>(null)
   const [x, z] = xz(h.lat, h.lng)
-  const col = healthColor(h.healthy_share)
+  const col = silo ? '#6B625A' : healthColor(h.healthy_share)
   useFrame((s, dt) => {
     if (gem.current) {
       gem.current.rotation.y += dt * 0.8
@@ -86,7 +86,7 @@ function Hub({ h }: { h: TwinHub }) {
     <group position={[x, LIFT, z]}>
       <mesh ref={gem} castShadow>
         <octahedronGeometry args={[0.1, 0]} />
-        <meshStandardMaterial color="#E8C15A" emissive="#A16207" emissiveIntensity={0.9} metalness={0.9} roughness={0.25} />
+        <meshStandardMaterial color={silo ? '#8A8178' : '#E8C15A'} emissive={silo ? '#000000' : '#A16207'} emissiveIntensity={0.9} metalness={0.9} roughness={0.25} />
       </mesh>
       <mesh ref={halo} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <ringGeometry args={[0.16, 0.16 + 0.1 * h.healthy_share + 0.03, 64, 1, 0, Math.PI * 2 * Math.max(0.08, h.healthy_share)]} />
@@ -127,7 +127,7 @@ function Projector({ anchors, labels }: { anchors: { id: string; pos: THREE.Vect
   return null
 }
 
-function Scene({ cities, hubs, lever, reduce, hover, setHover, labels }: { cities: TwinCity[]; hubs: TwinHub[]; lever: string; reduce: boolean
+function Scene({ cities, hubs, lever, reduce, hover, setHover, labels, silo }: { cities: TwinCity[]; hubs: TwinHub[]; lever: string; reduce: boolean; silo: boolean
   hover: TwinCity | null; setHover: (c: TwinCity | null) => void; labels: React.MutableRefObject<Record<string, HTMLDivElement | null>> }) {
   const val = (c: TwinCity) => c.by[lever] ?? 0
   const max = Math.max(1, ...cities.map(val))
@@ -148,13 +148,13 @@ function Scene({ cities, hubs, lever, reduce, hover, setHover, labels }: { citie
       </mesh>
       <group position={[0, 0, 0.2]}>
         <Land />
-        {hubs.map((h) => <Hub key={h.code} h={h} />)}
-        {hubs.flatMap((h) => cities.filter((c) => c.region === h.region && val(c) > 0).map((c) => <Flow key={h.code + c.city} from={h} to={c} strength={Math.sqrt(val(c) / max)} />))}
+        {hubs.map((h) => <Hub key={h.code} h={h} silo={silo} />)}
+        {!silo && hubs.flatMap((h) => cities.filter((c) => c.region === h.region && val(c) > 0).map((c) => <Flow key={h.code + c.city} from={h} to={c} strength={Math.sqrt(val(c) / max)} />))}
         {cities.map((c) => {
           const v = val(c)
           return (
-            <group key={c.city} visible={v > 0}>
-              <City c={{ ...c, total: v }} size={Math.sqrt(v / max)} onHover={setHover} active={v > 0 && hover?.city === c.city} />
+            <group key={c.city} visible={silo || v > 0}>
+              <City c={{ ...c, total: v }} size={Math.sqrt(v / max)} onHover={setHover} active={!silo && v > 0 && hover?.city === c.city} silo={silo} />
             </group>
           )
         })}
@@ -163,13 +163,13 @@ function Scene({ cities, hubs, lever, reduce, hover, setHover, labels }: { citie
       <OrbitControls enablePan={false} enableDamping dampingFactor={0.08} autoRotate={!reduce && !hover} autoRotateSpeed={0.45}
         minDistance={4} maxDistance={10} maxPolarAngle={1.15} minPolarAngle={0.35} target={[0, 0, 0.2]} />
       <EffectComposer>
-        <Bloom luminanceThreshold={0.55} luminanceSmoothing={0.2} intensity={0.9} mipmapBlur />
+        <Bloom luminanceThreshold={0.55} luminanceSmoothing={0.2} intensity={silo ? 0.2 : 0.9} mipmapBlur />
       </EffectComposer>
     </>
   )
 }
 
-export default function ImpactTwin({ cities, hubs, lever, className = '' }: { cities: TwinCity[]; hubs: TwinHub[]; lever: string; className?: string }) {
+export default function ImpactTwin({ cities, hubs, lever, silo = false, className = '' }: { cities: TwinCity[]; hubs: TwinHub[]; lever: string; silo?: boolean; className?: string }) {
   useCanvasKick(cities.length)
   const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
   const [hover, setHover] = useState<TwinCity | null>(null)
@@ -180,12 +180,12 @@ export default function ImpactTwin({ cities, hubs, lever, className = '' }: { ci
     <div className={`relative ${className}`}>
       <Canvas shadows dpr={[1, 1.75]} camera={{ position: [0.8, 5.2, 6.4], fov: 36 }} gl={{ antialias: true }}>
         <Suspense fallback={null}>
-          <Scene cities={cities} hubs={hubs} lever={lever} reduce={!!reduce} hover={hover} setHover={setHover} labels={labels} />
+          <Scene cities={cities} hubs={hubs} lever={lever} reduce={!!reduce} hover={hover} setHover={setHover} labels={labels} silo={silo} />
         </Suspense>
       </Canvas>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {cities.map((c) => {
-          const on = val(c) > 0 && (top.has(c.city) || hover?.city === c.city)
+          const on = !silo && val(c) > 0 && (top.has(c.city) || hover?.city === c.city)
           return (
             <div key={c.city} ref={(el) => { labels.current[c.city] = el }} className="absolute left-0 top-0 whitespace-nowrap rounded-full bg-night/80 px-2 py-0.5 text-[10px] font-medium text-white ring-1 ring-gold-bright/40 backdrop-blur transition-opacity duration-300" style={{ opacity: on ? 1 : 0 }}>
               {c.city} <span className="num text-gold-bright">{inr(val(c))}</span>
@@ -195,8 +195,8 @@ export default function ImpactTwin({ cities, hubs, lever, className = '' }: { ci
         {hubs.map((h) => {
           const col = healthColor(h.healthy_share)
           return (
-            <div key={h.code} ref={(el) => { labels.current[h.code] = el }} className="absolute left-0 top-0 whitespace-nowrap rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink shadow">
-              {h.city} hub <span style={{ color: col === '#F5B700' ? '#A16207' : col }}>{Math.round(h.healthy_share * 100)}% healthy</span>
+            <div key={h.code} ref={(el) => { labels.current[h.code] = el }} className="absolute left-0 top-0 whitespace-nowrap rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink shadow transition-opacity duration-300" style={{ opacity: silo ? 0 : 1 }}>
+              {h.city} hub {silo ? <span className="font-normal text-ink-soft">own stock sheet</span> : <span style={{ color: col === '#F5B700' ? '#A16207' : col }}>{Math.round(h.healthy_share * 100)}% healthy</span>}
             </div>
           )
         })}
