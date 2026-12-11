@@ -167,6 +167,7 @@ class InstalledAsset(SQLModel, table=True):
     installed_on: date
     qty: int
     next_service_due: date | None = None
+    warranty_end: date | None = None  # recorded warranty end; None = not recorded (ServicePulse then estimates, labelled)
 
 
 class Interaction(SQLModel, table=True):
@@ -336,3 +337,4 @@ class ErasureRequest(SQLModel, table=True):
 # ---------------------------------------------------------------- expansion (registered here so init_db sees them)
 from app.models_ext.platform import BusinessRule, EntityEvent  # noqa: E402, F401
 from app.models_ext.stock import SkuCompatibility, StockLevel, Warehouse  # noqa: E402, F401
+from app.models_ext.service import ServiceTicket  # noqa: E402, F401
