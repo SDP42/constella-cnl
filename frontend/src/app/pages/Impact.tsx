@@ -1,5 +1,5 @@
-import { ArrowUpRight, Boxes, LifeBuoy, RefreshCcw, ShieldCheck, Sparkles, TrendingDown, BadgePercent } from 'lucide-react'
-import { lazy, Suspense, useMemo, useState } from 'react'
+import { ArrowUpRight, Play, Square, Boxes, LifeBuoy, RefreshCcw, ShieldCheck, Sparkles, TrendingDown, BadgePercent } from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { inr, pct } from '@/lib/format'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, useApi } from '../kit'
@@ -21,7 +21,19 @@ export default function Impact() {
   const d = useApi<any>(['impact'], '/api/impact')
   const [lever, setLever] = useState<string>('amc')
   const [cap, setCap] = useState<Record<string, number>>(Object.fromEntries(WHATIF.map((w) => [w.key, w.start])))
+  const [tour, setTour] = useState(false)
   const by = useMemo<Record<string, any>>(() => Object.fromEntries((d.data?.levers ?? []).map((l: any) => [l.key, l])), [d.data])
+  // presentation mode: walk through every lever that found something, one every 7 s; Esc or the button stops it
+  useEffect(() => {
+    if (!tour || !d.data) return
+    const keys = d.data.levers.filter((l: any) => l.value > 0).map((l: any) => l.key)
+    let i = Math.max(0, keys.indexOf(lever))
+    setLever(keys[i])
+    const id = setInterval(() => { i = (i + 1) % keys.length; setLever(keys[i]) }, 7000)
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && setTour(false)
+    addEventListener('keydown', esc)
+    return () => { clearInterval(id); removeEventListener('keydown', esc) }
+  }, [tour, d.data]) // eslint-disable-line react-hooks/exhaustive-deps
   if (d.isError) return <Page title="Impact twin"><Empty>Could not load the impact twin: {(d.error as Error).message}</Empty></Page>
   if (!d.data) return <Page title="Impact twin"><Loading rows={10} /></Page>
   const x = d.data
@@ -31,7 +43,11 @@ export default function Impact() {
   const sel = by[lever]
   const cityTotal = x.cities.reduce((a: number, c: any) => a + (c.by[lever] ?? 0), 0)
   return (
-    <Page kicker="Everything the new capabilities found, on one map" title="Impact twin" actions={<DataBadge kind="synthetic" source={x.label} />}>
+    <Page kicker="Everything the new capabilities found, on one map" title="Impact twin" actions={<div className="flex items-center gap-2">
+      <button onClick={() => setTour(!tour)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${tour ? 'bg-gold-bright text-ink' : 'bg-ink text-white hover:bg-ink/85'}`}>
+        {tour ? <><Square className="size-3" />Stop presenting</> : <><Play className="size-3" />Present</>}
+      </button>
+      <DataBadge kind="synthetic" source={x.label} /></div>}>
       <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
         <div className="relative overflow-hidden rounded-3xl bg-night shadow-[0_30px_80px_-30px_rgba(12,10,9,0.6)] ring-1 ring-ink/10">
           <Suspense fallback={<div className="grid h-[560px] place-items-center text-sm text-white/60">Loading the twin…</div>}>
@@ -42,6 +58,12 @@ export default function Impact() {
             <p className="mt-1 text-3xl font-semibold tracking-tight">{sel?.value ? <CountUp key={lever} value={sel.value} /> : 'None found'}</p>
             <p className="mt-1 text-xs text-white/70">{sel?.label} · {sel?.per}{sel?.value && !cityTotal ? ' · not split by partner city' : ''}</p>
           </div>
+          {tour && sel && (
+            <div key={lever} className="pointer-events-none absolute inset-x-6 bottom-12 mx-auto max-w-xl rounded-2xl bg-night/75 px-5 py-3 text-center text-white ring-1 ring-gold-bright/30 backdrop-blur">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">{sel.feature} · {sel.count} {sel.unit}</p>
+              <p className="mt-1 text-sm">{sel.basis}</p>
+            </div>
+          )}
           <div className="pointer-events-none absolute bottom-4 left-5 flex flex-wrap gap-3 text-[10px] text-white/70">
             <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-gold-bright" />partner city, sized by value</span>
             <span className="flex items-center gap-1.5"><span className="size-2 rotate-45 bg-[#E8C15A]" />stock hub, ring = healthy cover</span>
