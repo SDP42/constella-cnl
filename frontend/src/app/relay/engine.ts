@@ -248,9 +248,8 @@ export const SCENARIOS: Scenario[] = [
     steps: [
       {
         seat: 'meera', verb: 'composes a Smart Classroom bill of materials for TechNova', screen: '/app/solutions', screenLabel: 'Solution composer',
-        run: async (c) => {
+        run: async () => {
           const r = await as('meera', '/api/solutions/compose', { method: 'POST', json: { account_id: 1, solution_id: 'smart_classroom' } })
-          c.bom = r
           const total = r.total ?? r.bom_total ?? r.value ?? r.solution?.est_value
           return { headline: 'Bill of materials ready', detail: r.solution?.name ?? 'Smart Classroom', facts: total ? [['Value', inr(total)]] : [] }
         },

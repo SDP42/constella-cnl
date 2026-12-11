@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, Loader2, Pause, Play, RotateCcw, SkipForward, TriangleAlert } from 'lucide-react'
+import { ArrowUpRight, Clapperboard, CheckCircle2, Loader2, Pause, Play, RotateCcw, SkipForward, TriangleAlert } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { inr } from '@/lib/format'
@@ -7,6 +7,7 @@ import { Card, DataBadge, Page, Reasoning, useApi } from '../kit'
 import { EASE } from '../motion'
 import { SCENARIOS, SEAT_ORDER, SEATS, type SeatKey, type StepResult } from '../relay/engine'
 import { useSwitchSeat } from '../relay/seatSwitch'
+import { useStory } from '../story/store'
 
 type RunState = { status: 'idle' | 'running' | 'done' | 'error'; result?: StepResult; error?: string }
 
@@ -124,6 +125,7 @@ export default function Relay() {
   const [comet, setComet] = useState<[SeatKey, SeatKey] | null>(null)
   const ctx = useRef<Record<string, any>>({})
   const switchSeat = useSwitchSeat()
+  const startStory = useStory((s) => s.start)
   const path = sc.steps.map((s) => s.seat)
 
   const reset = () => { setRuns(sc.steps.map(() => ({ status: 'idle' }))); setCursor(0); setAuto(false); ctx.current = {}; setComet(null) }
@@ -157,11 +159,12 @@ export default function Relay() {
 
   return (
     <Page kicker="One request, many seats" title="Relay"
-      actions={<DataBadge kind="synthetic" source="Runs the real API as each seat; writes to the demo database" />}>
+      actions={<><button onClick={() => startStory('cnl')} className="btn-polaris flex items-center gap-2 rounded-full px-4 py-2 text-xs text-void"><Clapperboard className="size-4" />Watch the whole story</button><DataBadge kind="synthetic" source="Runs the real API as each seat; writes to the demo database" /></>}>
       <Card pad={false} className="relative">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
           <p className="max-w-2xl text-sm text-dust">{sc.line}</p>
           <div className="flex items-center gap-2">
+            <button onClick={() => startStory(sc.id)} className="btn-ghost flex items-center gap-1.5 rounded-full px-3 py-2 text-xs text-polaris"><Clapperboard className="size-3.5" />Walk through it in the product</button>
             <button onClick={reset} className="btn-ghost flex items-center gap-1.5 rounded-full px-3 py-2 text-xs"><RotateCcw className="size-3.5" />Reset</button>
             <button onClick={step} disabled={finished || active >= 0} className="btn-ghost flex items-center gap-1.5 rounded-full px-3 py-2 text-xs disabled:opacity-40"><SkipForward className="size-3.5" />Next hand-off</button>
             <button onClick={() => (finished ? (reset(), setTimeout(() => setAuto(true), 50)) : setAuto((v) => !v))} className="btn-polaris flex items-center gap-1.5 rounded-full px-4 py-2 text-xs">
