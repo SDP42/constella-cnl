@@ -60,6 +60,10 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                                                "(no trained model for service yet)"},
     "service.ticket_overdue_days": {"value": 7, "unit": "days", "min": 1, "max": 60,
                                     "description": "An open ticket older than this is flagged unresolved"},
+    "rebate.claim_tolerance_pct": {"value": 0.01, "unit": "ratio", "min": 0.0, "max": 0.2,
+                                   "description": "A claim within this share of the recomputed accrual counts as matching"},
+    "rebate.lookback_quarters": {"value": 2, "unit": "quarters", "min": 1, "max": 8,
+                                 "description": "Closed quarters checked for eligible but unclaimed rebates"},
 }
 
 _cache: dict[str, list[BusinessRule]] | None = None
