@@ -33,6 +33,7 @@ const BeatPlan = lazy(() => import('./pages/BeatPlan'))
 const Collections = lazy(() => import('./pages/Collections'))
 const Stock = lazy(() => import('./pages/Stock'))
 const Service = lazy(() => import('./pages/Service'))
+const Rebates = lazy(() => import('./pages/Rebates'))
 
 export default function AppRoutes() {
   const user = useAuth((s) => s.user)
@@ -46,7 +47,7 @@ export default function AppRoutes() {
           ['inbox', <Inbox />], ['command', <Command />], ['accounts', <Accounts />], ['accounts/:id', <AccountTwin />],
           ['solutions', <Solutions />], ['insights', <Insights />], ['brands', <Brands />], ['graph', <Graph />],
           ['model', <ModelLab />], ['pilot', <Pilot />], ['automation', <Automation />], ['data', <DataUnifier />],
-          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />],
+          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />], ['rebates', <Rebates />],
         ].map(([path, el]) => (
           <Route key={path as string} path={path as string} element={<Suspense fallback={fallback}>{el}</Suspense>} />
         ))}
