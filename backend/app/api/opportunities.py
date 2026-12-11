@@ -56,6 +56,16 @@ def _visible(p: Principal, o: Opportunity, acc: Account | None) -> bool:
     return acc is not None and can_see_account(p, acc, {x for x in involved if x})
 
 
+def visible_opportunity(s: Session, p: Principal, oid: int) -> Opportunity:
+    """The opportunity if this caller may see it (same rule as the list), else 404 / 403."""
+    o = s.get(Opportunity, oid)
+    if not o:
+        raise HTTPException(404, "opportunity not found")
+    if not _visible(p, o, s.get(Account, o.account_id)):
+        raise HTTPException(403, "outside your territory")
+    return o
+
+
 @router.get("/opportunities/{oid}")
 def get_opportunity(oid: int, s: Session = Depends(get_session),
                     p: Principal = Depends(current_principal)) -> dict[str, Any]:
@@ -99,9 +109,7 @@ def act(oid: int, body: ActionIn, s: Session = Depends(get_session),
 @router.get("/opportunities/{oid}/shape")
 def shape_deal(oid: int, s: Session = Depends(get_session),
                p: Principal = Depends(current_principal)) -> dict[str, Any]:
-    o = s.get(Opportunity, oid)
-    if not o:
-        raise HTTPException(404, "opportunity not found")
+    o = visible_opportunity(s, p, oid)
     acc = s.get(Account, o.account_id)
     headroom = max(0.0, acc.credit_limit - acc.credit_used) if acc else 0.0
     wc = sum(C.CATEGORIES[c]["wc"] for c in o.categories) / max(1, len(o.categories))

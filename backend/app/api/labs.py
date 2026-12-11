@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from sqlmodel import Session, col, select
 
 from app.api.insights import _churn, _frames
+from app.api.opportunities import visible_opportunity
 from app.core.db import get_session
 from app.core.security import Principal, current_principal, issue_token, require, verify_token
 from app.data import catalog as C
@@ -205,9 +206,7 @@ class FeedbackIn(BaseModel):
 
 @router.post("/opportunities/{oid}/feedback")
 def feedback(oid: int, body: FeedbackIn, s: Session = Depends(get_session), p: Principal = Depends(current_principal)) -> dict[str, Any]:
-    o = s.get(Opportunity, oid)
-    if not o:
-        raise HTTPException(404, "opportunity not found")
+    o = visible_opportunity(s, p, oid)
     fb = Feedback(opportunity_id=oid, actor=p.name, useful=body.useful, reason=body.reason, kind=o.kind.value, ts=state.now)
     s.add(fb)
     ops.add_event(s, o, p.name, "feedback", f"Marked {'useful' if body.useful else 'not relevant'}{': ' + body.reason if body.reason else ''}")
@@ -311,10 +310,8 @@ PITCH = {
 
 
 @router.get("/opportunities/{oid}/pitch")
-def pitch(oid: int, lang: str = "en", s: Session = Depends(get_session), _: Principal = Depends(current_principal)) -> dict[str, Any]:
-    o = s.get(Opportunity, oid)
-    if not o:
-        raise HTTPException(404, "opportunity not found")
+def pitch(oid: int, lang: str = "en", s: Session = Depends(get_session), p: Principal = Depends(current_principal)) -> dict[str, Any]:
+    o = visible_opportunity(s, p, oid)
     a = s.get(Account, o.account_id)
     t = o.title.replace(f" for {a.name}", "").replace(f" — {a.name}", "")
     return {"lang": lang, "text": PITCH.get(lang, PITCH["en"]).format(p=a.name, t=t), "languages": list(PITCH)}
