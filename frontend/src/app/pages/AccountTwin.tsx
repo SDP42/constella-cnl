@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { inr, pct, titleCase } from '@/lib/format'
 import { Bar, Card, DivDot, Loading, Page, Stat, useApi, Reasoning } from '../kit'
+import { Health360 } from '../Health360'
 import { OppRow } from './Inbox'
 import { OpportunityDrawer } from '../OpportunityDrawer'
 import { CHART, DIV_COLORS_MAP, DIV_NAME } from '../theme'
@@ -69,6 +70,8 @@ export default function AccountTwin() {
           </Card>
         </div>
       </div>
+
+      <Health360 accountId={a.id} />
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <Card title="Spend by division over time" sub="The silos, made visible" className="xl:col-span-2">
