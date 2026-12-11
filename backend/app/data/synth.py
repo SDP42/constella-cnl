@@ -77,6 +77,21 @@ INTENT_NOTES = [
     ("gaming", "Client wants to set up a {n}-seat gaming lounge on campus"),
     ("creator", "Seeing strong demand from YouTubers; wants creator bundles for {n} stores"),
 ]
+# competitor mentions, varied by a hash of (partner, day) so the random sequence (and every other number) is unchanged.
+# Product words are kept out of the model's intent lexicon on purpose: these notes must not move the propensity features.
+RIVALS = {"North": ["Redington", "Ingram Micro", "Supertron", "Redington"], "South": ["Rashi Peripherals", "Redington", "Ingram Micro", "Savex"],
+          "West": ["Savex", "Redington", "Rashi Peripherals", "Amazon Business"], "East": ["Supertron", "Ingram Micro", "Redington", "Savex"]}
+RIVAL_ITEMS = ["interactive panels", "monitors", "CCTV kits", "wifi access points", "air purifiers", "SSDs", "projectors", "action cams", "laptops"]
+RIVAL_LINES = ["Partner comparing our pricing on {item} with {who}", "{who} quoted about {pct}% lower on {item}",
+               "{who} offering longer credit on {item}", "Lost a small {item} order to {who} on price"]
+
+
+def rival_note(account_id: int, region: str, ts: datetime) -> str:
+    h = (account_id * 2654435761 + ts.toordinal() * 40503) & 0xFFFFFFFF
+    who = RIVALS.get(region, RIVALS["West"])[h % 4]
+    return RIVAL_LINES[(h >> 3) % 4].format(who=who, item=RIVAL_ITEMS[(h >> 6) % len(RIVAL_ITEMS)], pct=3 + (h >> 10) % 6)
+
+
 NEUTRAL_NOTES = [
     "Routine payment follow-up, cleared two invoices",
     "Delivery delayed by 4 days, partner unhappy with logistics",
@@ -419,6 +434,8 @@ def build_world() -> World:
                 ts = settings.demo_now - timedelta(days=r.randint(1, 60))
             note = r.choice(NEUTRAL_NOTES)
             sentiment = -0.4 if "unhappy" in note or "comparing" in note else 0.1
+            if "Redington" in note:
+                note = rival_note(a["id"], a["region"], ts)
             w.interactions.append({"account_id": a["id"], "rep_id": a["owner_rep_id"],
                                    "channel": r.choice(["whatsapp", "call", "visit", "email", "whatsapp"]),
                                    "ts": ts, "note": note, "sentiment": sentiment})
