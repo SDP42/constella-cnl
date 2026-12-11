@@ -46,6 +46,9 @@ const WhatIf = lazy(() => import('./pages/WhatIf'))
 const Fading = lazy(() => import('./pages/Fading'))
 const Radar = lazy(() => import('./pages/Radar'))
 const Passport = lazy(() => import('./pages/Passport'))
+const Negotiate = lazy(() => import('./pages/Negotiate'))
+const Butterfly = lazy(() => import('./pages/Butterfly'))
+const Autopsy = lazy(() => import('./pages/Autopsy'))
 
 export default function AppRoutes() {
   const user = useAuth((s) => s.user)
@@ -59,7 +62,7 @@ export default function AppRoutes() {
           ['inbox', <Inbox />], ['command', <Command />], ['accounts', <Accounts />], ['accounts/:id', <AccountTwin />],
           ['solutions', <Solutions />], ['insights', <Insights />], ['brands', <Brands />], ['graph', <Graph />],
           ['model', <ModelLab />], ['pilot', <Pilot />], ['automation', <Automation />], ['data', <DataUnifier />],
-          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />], ['rebates', <Rebates />], ['channel', <Channel />], ['margin', <Margin />], ['impact', <Impact />], ['relay', <Relay />], ['sky', <Sky />], ['connect', <Connect />], ['river', <River />], ['weather', <Weather />], ['whatif', <WhatIf />], ['fading', <Fading />], ['radar', <Radar />], ['passport/:id', <Passport />],
+          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />], ['rebates', <Rebates />], ['channel', <Channel />], ['margin', <Margin />], ['impact', <Impact />], ['relay', <Relay />], ['sky', <Sky />], ['connect', <Connect />], ['river', <River />], ['weather', <Weather />], ['whatif', <WhatIf />], ['fading', <Fading />], ['radar', <Radar />], ['passport/:id', <Passport />], ['negotiate', <Negotiate />], ['butterfly', <Butterfly />], ['autopsy', <Autopsy />],
         ].filter(([path]) => user.role !== 'partner' || path === 'partner').map(([path, el]) => (
           <Route key={path as string} path={path as string} element={<Suspense fallback={fallback}>{el}</Suspense>} />
         ))}

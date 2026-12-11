@@ -26,6 +26,7 @@ export function MorningBrief() {
               <p className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.2em] text-polaris"><Sun className="size-3.5" />Morning brief</p>
               <h2 className="mt-1.5 font-display text-[clamp(1.3rem,2.3vw,1.9rem)] font-semibold tracking-[-0.03em] text-star">Good morning, {first}. Three stars worth your <em className="text-polaris">time today.</em></h2>
             </div>
+            <button onClick={() => window.dispatchEvent(new Event('constella:briefing'))} className="btn-polaris ml-auto shrink-0 rounded-full px-3.5 py-2 text-xs text-void">▶ Play the briefing</button>
             <button onClick={() => { sessionStorage.setItem(KEY, '1'); setHidden(true) }} aria-label="Dismiss the morning brief" className="rounded-full p-2 text-dust hover:bg-star/10 hover:text-star"><X className="size-4" /></button>
           </div>
           <ol className="relative mt-5 grid gap-3 md:grid-cols-3">

@@ -1,9 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
+  Activity, Handshake, Shell, Skull, Sun, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
   BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { toast } from 'sonner'
@@ -13,6 +13,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { api } from '@/lib/api'
 import { homeFor, useAuth, type Role } from '@/lib/auth'
 import { MorningBrief } from './MorningBrief'
+const Briefing = lazy(() => import('./Briefing'))
 import { useStickyColumns } from './stickyColumns'
 import { Copilot } from './Copilot'
 import { SEAT_ORDER, SEATS } from './relay/engine'
@@ -41,6 +42,11 @@ const NAV: { group: string; items: NavItem[] }[] = [
     { to: '/app/radar', label: 'Competitor radar', icon: <Radar className="size-4" />, roles: ['head', 'rep', 'architect'] },
     { to: '/app/whatif', label: 'What-if dial', icon: <Activity className="size-4" />, roles: ['head', 'steward', 'architect'] },
     { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
+  ] },
+  { group: 'Arena', items: [
+    { to: '/app/negotiate', label: 'Negotiation simulator', icon: <Handshake className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
+    { to: '/app/butterfly', label: 'Butterfly effect', icon: <Shell className="size-4" />, roles: ['head', 'rep', 'steward'] },
+    { to: '/app/autopsy', label: 'Deal autopsy', icon: <Skull className="size-4" />, roles: ['head', 'rep', 'steward', 'architect'] },
   ] },
   { group: 'Money', items: [
     { to: '/app/dealdesk', label: 'Deal desk', icon: <Gavel className="size-4" />, roles: ['rep', 'head', 'architect'] },
@@ -87,6 +93,8 @@ export function AppShell() {
   const [drawer, setDrawer] = useState(false)
   const [seats, setSeats] = useState(false)
   const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const [briefing, setBriefing] = useState(false)
+  useEffect(() => { const o = () => setBriefing(true); window.addEventListener('constella:briefing', o); return () => window.removeEventListener('constella:briefing', o) }, [])
   const switchSeat = useSwitchSeat()
   const waiting = useQuery({ queryKey: ['waiting', user.role], queryFn: () => api<any[]>('/api/dealdesk/requests'), enabled: user.role === 'head', refetchInterval: 15_000 })
   const pending = (waiting.data ?? []).filter((r: any) => r.status === 'pending').length
@@ -127,7 +135,7 @@ export function AppShell() {
   const reduce = useReducedMotion()
   useEffect(() => { setDrawer(false); setBell(false); setSeats(false) }, [loc.pathname])
 
-  const GROUP_ICON: Record<string, ReactNode> = { Work: <Inbox className="size-4" />, Atlas: <Telescope className="size-4" />, Money: <Wallet className="size-4" />, Intelligence: <BrainCircuit className="size-4" />, Operations: <Workflow className="size-4" /> }
+  const GROUP_ICON: Record<string, ReactNode> = { Work: <Inbox className="size-4" />, Arena: <Swords className="size-4" />, Atlas: <Telescope className="size-4" />, Money: <Wallet className="size-4" />, Intelligence: <BrainCircuit className="size-4" />, Operations: <Workflow className="size-4" /> }
   const activeGroup = items.find((g) => g.items.some((i) => loc.pathname.startsWith(i.to)))?.group ?? items[0]?.group
   useEffect(() => { setOpenGroup(activeGroup ?? null) }, [activeGroup])
   const navList = (idPrefix: string) => (
@@ -263,6 +271,7 @@ export function AppShell() {
                 )}
               </AnimatePresence>
             </div>
+            {user.role !== 'partner' && <button onClick={() => setBriefing(true)} aria-label="Morning briefing" title="Morning briefing" className="grid size-10 place-items-center btn-ghost rounded-full text-polaris hover:text-polaris"><Sun className="size-4" /></button>}
             <div className="relative">
               <button onClick={() => setBell((v) => !v)} aria-label="Notifications" aria-expanded={bell} className="relative grid size-10 place-items-center btn-ghost rounded-full hover:text-polaris">
                 <Bell className="size-4" />{mine.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-polaris text-[9px] font-bold text-void ring-2 ring-sky">{mine.length}</span>}
@@ -320,6 +329,7 @@ export function AppShell() {
         </CommandList>
       </CommandDialog>
       <Copilot open={copilot} onOpenChange={setCopilot} />
+      <Suspense fallback={null}><AnimatePresence>{briefing && <Briefing key="brief" onClose={() => setBriefing(false)} />}</AnimatePresence></Suspense>
       <AnimatePresence>
         {keys && (
           <motion.div className="fixed inset-0 z-50 grid place-items-center bg-void/70 backdrop-blur-sm" onClick={() => setKeys(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
