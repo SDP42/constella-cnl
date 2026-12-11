@@ -14,7 +14,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session
 
-from app.api import accounts, agent, automation, finance, geo, governance, insights, labs, opportunities, platform, service, stock
+from app.api import accounts, agent, automation, finance, geo, governance, insights, labs, opportunities, platform, rebates, service, stock
 from app.core.config import get_settings
 from app.core.db import engine, init_db
 from app.core import respcache
@@ -41,6 +41,9 @@ async def lifespan(_: FastAPI):
     with Session(engine) as s:
         rules.ensure_defaults(s)  # databases made before business rules existed get today's defaults
         stock_svc.ensure_demo(s)  # labelled demo stock until a warehouse feed is connected
+        from app.services import rebateiq
+
+        rebateiq.ensure_seed(s)  # schemes move from catalog constants into tables once
 
     if settings.lite:
         # small hosts (0.1 CPU): compute the heavy pages once, one at a time, before users ask for them
@@ -199,6 +202,7 @@ app.include_router(geo.router)
 app.include_router(governance.router)
 app.include_router(stock.router)
 app.include_router(service.router)
+app.include_router(rebates.router)
 
 
 @app.get("/api/health", tags=["platform"])

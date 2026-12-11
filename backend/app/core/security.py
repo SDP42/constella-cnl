@@ -31,10 +31,12 @@ _bearer = HTTPBearer(auto_error=False)
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "head": {"read:all", "act:any", "reassign", "clock", "pilot", "model", "data:read", "pii:view", "capture", "compose",
-             "rules:write", "events:read", "stock:read", "service:read", "service:act"},
-    "rep": {"read:territory", "act:own", "capture", "model", "stock:read", "service:read", "service:act"},
+             "rules:write", "events:read", "stock:read", "service:read", "service:act",
+             "rebates:read", "claims:approve"},
+    "rep": {"read:territory", "act:own", "capture", "model", "stock:read", "service:read", "service:act", "rebates:read"},
     "architect": {"read:all", "act:solution", "compose", "model", "capture", "stock:read", "service:read", "service:act"},
-    "steward": {"read:all", "data:read", "data:write", "pii:view", "model", "events:read", "stock:read", "service:read"},
+    "steward": {"read:all", "data:read", "data:write", "pii:view", "model", "events:read", "stock:read", "service:read",
+                "rebates:read"},
     "partner": {"read:own_account"},
 }
 
@@ -52,6 +54,7 @@ PARTNER_PATHS = tuple(re.compile(p) for p in (
     r"^/api/schemes/progress$",
     r"^/api/solutions$",
     r"^/api/service/(assets|tickets)$",  # own installed base and own service tickets (raise and follow up)
+    r"^/api/rebates/(mine|claims)$",  # own rebate progress, unclaimed rebates and claims
 ))
 
 
