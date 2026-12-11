@@ -14,6 +14,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import secrets
 import time
 from collections import defaultdict
@@ -36,6 +37,25 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
     "steward": {"read:all", "data:read", "data:write", "pii:view", "model", "events:read"},
     "partner": {"read:own_account"},
 }
+
+
+# Partners are outside CNL. They may call only the partner workspace endpoints below (deny by default); each of
+# these also filters rows to the partner's own account. Any other /api path answers 403 for a partner token.
+PARTNER_PATHS = tuple(re.compile(p) for p in (
+    r"^/api/auth/me$",
+    r"^/api/meta$",
+    r"^/api/agent/(info|ask)$",
+    r"^/api/accounts(/\d+)?$",
+    r"^/api/opportunities(/\d+)?$",
+    r"^/api/opportunities/\d+/(shape|pitch|feedback)$",
+    r"^/api/automation/outbox$",
+    r"^/api/schemes/progress$",
+    r"^/api/solutions$",
+))
+
+
+def partner_may_call(path: str) -> bool:
+    return any(rx.match(path) for rx in PARTNER_PATHS)
 
 
 @dataclass
@@ -87,6 +107,8 @@ def current_principal(request: Request, cred: HTTPAuthorizationCredentials | Non
     p = Principal(sub=c["sub"], name=c["name"], role=c["role"], rep_id=c.get("rep_id"),
                   region=c.get("region"), account_id=c.get("account_id"))
     request.state.principal = p
+    if p.role == "partner" and not partner_may_call(request.url.path):
+        raise HTTPException(403, "partner accounts can only use the partner workspace")
     return p
 
 
