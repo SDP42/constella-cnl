@@ -138,3 +138,27 @@ Measured with the same lite-mode probe as Phase 2a on macOS with 600 accounts:
   - Peak RSS is 301–305 MB including `/api/impact`, up from 297 MB, so about 205 MB of headroom remains.
   - The Vercel bundle grows by 7 kB for the twin and 11 kB for the page, because three.js was already shipped.
   - 84 backend tests pass.
+
+## L. Final additions before the prototype lock
+
+- **Partner health 360** (a card on every account twin; `GET /api/accounts/{id}/health360`).
+  - One 0–100 score with a band: strong, watch or at risk.
+  - Six components, each shown with its formula and detail: payment, credit headroom, margin discipline, service cover, scheme momentum and channel conduct.
+  - A radar chart of the components, plus next-best-action links into the right screens.
+  - The weights are labelled as prototype assumptions. The endpoint is for staff only and scoped by territory.
+- **Morning brief** (`GET /api/brief`).
+  - Each staff seat's home screen opens with a dismissible strip of its top three actions.
+  - It takes one item per feature, in a per-role order, and only from features that role may use.
+  - Different kinds of money are never ranked against each other.
+- **Before/after toggle on the impact twin.**
+  - "Today, in silos" greys out the map: no flows, uniform dim cities, and hubs labelled as working from their own stock sheets.
+  - A panel lists where each signal sits without a shared view, labelled as illustrative.
+  - "With Constella" lights the same data up.
+- **Layout fix.**
+  - On screens 1280 px and wider, a column whose content is much shorter than its neighbour's becomes sticky and travels with the reader, so no long empty strip is left.
+  - A short column that is taller than the screen sticks by its bottom edge, so nothing is cut off.
+  - A scan found 10+ uneven grids across the app; one helper in the app shell fixes all of them.
+- **Bake and measurements.**
+  - Both new endpoints are baked for the staff seats.
+  - 86 backend tests pass.
+  - Peak RSS is 306 MB, so about 205 MB of headroom remains on the free tier.
