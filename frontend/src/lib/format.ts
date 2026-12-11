@@ -17,7 +17,7 @@ export const ago = (iso: string, now: string | Date = new Date()) => {
 }
 export const DIV_COLORS: Record<string, string> = {
   EB: '#38bdf8',
-  HON: '#f5b700',
+  HON: '#ff5a3c',
   FMSG: '#f472b6',
   FMCT: '#a78bfa',
   SVC: '#22c55e',
@@ -32,6 +32,6 @@ export const DIV_NAMES: Record<string, string> = {
 export const KIND_META: Record<string, { label: string; color: string }> = {
   cross_sell: { label: 'Cross-sell', color: '#38bdf8' },
   upsell: { label: 'Upsell', color: '#a78bfa' },
-  solution: { label: 'Solution', color: '#f5b700' },
+  solution: { label: 'Solution', color: '#ff5a3c' },
   recurring: { label: 'Annuity', color: '#22c55e' },
 }

@@ -170,18 +170,18 @@ function Earth({ cities, progress }: { cities: GlobeCity[]; progress: React.Muta
           return (
             <mesh key={c.city} position={v}>
               <sphereGeometry args={[r, 16, 16]} />
-              <meshBasicMaterial color="#ffd27a" toneMapped={false} />
+              <meshBasicMaterial color="#ffb59f" toneMapped={false} />
             </mesh>
           )
         })}
       </group>
       <mesh ref={pune} position={punePos} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), punePos.clone().normalize())}>
         <ringGeometry args={[0.8, 1, 64]} />
-        <meshBasicMaterial color="#ffd27a" transparent side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial color="#ffb59f" transparent side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       {arcData.map((a, i) => (
         <QuadraticBezierLine key={i} ref={(el) => { arcs.current[i] = el }} start={hub} end={a.end} mid={a.mid}
-          color="#f5b700" lineWidth={1.4} dashed dashScale={8} dashSize={0.5} gapSize={0.35} transparent opacity={0} />
+          color="#ff5a3c" lineWidth={1.4} dashed dashScale={8} dashSize={0.5} gapSize={0.35} transparent opacity={0} />
       ))}
       {/* atmosphere */}
       <mesh scale={1.06}>
@@ -231,7 +231,7 @@ export function Globe({ cities, progress, className }: { cities: GlobeCity[]; pr
   return (
     <div className={className}>
       <Canvas dpr={[1, 2]} camera={{ position: [-2.1, 0.15, 8.2], fov: 35 }} gl={{ antialias: true }}>
-        <color attach="background" args={['#0c0a09']} />
+        <color attach="background" args={['#070b1f']} />
         <Suspense fallback={null}>
           <ambientLight intensity={0.55} />
           <directionalLight position={[-6, 3, 4]} intensity={1.6} color="#ffe2b8" />

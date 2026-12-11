@@ -9,12 +9,12 @@ import { easeOut, range, useSectionProgress } from './useSectionProgress'
  */
 const PER = 22
 const CH = [
-  { k: 'Distribution data', t: ['Every scan, invoice and SKU', 'becomes a signal.'], card: ['Account twin', '5 division ledgers → 1 partner record', 'GSTIN → PAN → name match · 99% precision'], tone: '#C2553D' },
-  { k: 'Intelligence', t: ['Constella reads the basket', 'against every solution.'], card: ['Opportunity detected', 'Panels + PCs, no cabling or AMC', 'Smart Classroom · p 0.58 · ₹9.6 L'], tone: '#3E5C76' },
-  { k: 'Smart Classroom', t: ['Panels, compute, cabling,', 'and a care plan.'], card: ['Bill of materials', 'ViewSonic panels · MSI mini PCs · Honeywell cabling', '+ display AMC ₹96K / yr'], tone: '#6B4E71' },
-  { k: 'Smart City & Campus Security', t: ['Cameras, fire safety', 'and the command room.'], card: ['Routed to owner', 'Lead: EB key account · assist: SI desk', 'SLA 48 h · split credit 70/30'], tone: '#A16207' },
-  { k: 'Hybrid Meeting Room', t: ['One room, four divisions,', 'one proposal.'], card: ['Proposal link sent', 'Upfront or ₹/month (Device-as-a-Service)', 'Partner accepts on phone'], tone: '#3F7D5C' },
-  { k: 'Network + annuity', t: ['Installed once.', 'Renewed every year.'], card: ['Recurring revenue', 'Cabling certification + AMC renewals', 'Zero-touch renewal 30 days ahead'], tone: '#C99A2E' },
+  { k: 'Distribution data', t: ['Every scan, invoice and SKU', 'becomes a signal.'], card: ['Account twin', '5 division ledgers → 1 partner record', 'GSTIN → PAN → name match · 99% precision'], tone: '#FF5A3C' },
+  { k: 'Intelligence', t: ['Constella reads the basket', 'against every solution.'], card: ['Opportunity detected', 'Panels + PCs, no cabling or AMC', 'Smart Classroom · p 0.58 · ₹9.6 L'], tone: '#2B4BFF' },
+  { k: 'Smart Classroom', t: ['Panels, compute, cabling,', 'and a care plan.'], card: ['Bill of materials', 'ViewSonic panels · MSI mini PCs · Honeywell cabling', '+ display AMC ₹96K / yr'], tone: '#7B5CFF' },
+  { k: 'Smart City & Campus Security', t: ['Cameras, fire safety', 'and the command room.'], card: ['Routed to owner', 'Lead: EB key account · assist: SI desk', 'SLA 48 h · split credit 70/30'], tone: '#2B4BFF' },
+  { k: 'Hybrid Meeting Room', t: ['One room, four divisions,', 'one proposal.'], card: ['Proposal link sent', 'Upfront or ₹/month (Device-as-a-Service)', 'Partner accepts on phone'], tone: '#0C8F7A' },
+  { k: 'Network + annuity', t: ['Installed once.', 'Renewed every year.'], card: ['Recurring revenue', 'Cabling certification + AMC renewals', 'Zero-touch renewal 30 days ahead'], tone: '#E59A00' },
 ] as const
 const N = PER * CH.length
 const src = (i: number) => `/frames/solutions/${String(i).padStart(3, '0')}.jpg`

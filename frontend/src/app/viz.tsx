@@ -5,8 +5,8 @@ import { inr, pct } from '@/lib/format'
 /** Small, data-honest visuals shared by the Phase 2b pages (stone & gold palette). */
 
 export const TONES = {
-  gold: '#A16207', goldFill: '#F5B700', sage: '#3F7D5C', slate: '#3E5C76', terracotta: '#C2553D', plum: '#6B4E71',
-  danger: '#B42318', warn: '#B45309', stone: '#D6D3D1', ink: '#1C1917',
+  gold: '#2B4BFF', goldFill: '#FF5A3C', sage: '#0C8F7A', slate: '#2B4BFF', terracotta: '#FF5A3C', plum: '#7B5CFF',
+  danger: '#D92D3F', warn: '#C2620A', stone: '#D5DAE8', ink: '#0B1026',
 }
 
 /** Radial gauge. `value` is a share 0..1 (or of `max`). */
@@ -21,7 +21,7 @@ export function Ring({ value, max = 1, size = 76, stroke = 8, color = TONES.gold
     <div className="flex items-center gap-3">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg width={size} height={size} className="-rotate-90" role="img" aria-label={`${Math.round(share * 100)} percent`}>
-          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(28,25,23,0.07)" strokeWidth={stroke} />
+          <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgba(11,16,38,0.07)" strokeWidth={stroke} />
           <motion.circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round"
             strokeDasharray={c} initial={{ strokeDashoffset: reduce ? c * (1 - share) : c }} animate={{ strokeDashoffset: c * (1 - share) }}
             transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} />

@@ -40,7 +40,7 @@ function VoiceOrb({ state }: { state: 'idle' | 'listening' | 'thinking' | 'speak
           style={{ animation: `ping ${state === 'listening' ? 1.4 : 2.2}s cubic-bezier(0,0,.2,1) ${i * 0.35}s infinite` }} />
       ))}
       <span className={`size-20 rounded-full shadow-[0_10px_40px_-8px_rgba(161,98,7,.6)] transition-transform duration-500 ${state === 'speaking' ? 'scale-110' : state === 'listening' ? 'scale-105' : ''}`}
-        style={{ background: 'radial-gradient(circle at 30% 25%, #fff6d6, #f5b700 35%, #a16207 70%, #3b2a10)' }} />
+        style={{ background: 'radial-gradient(circle at 30% 25%, #fff6d6, #ff5a3c 35%, #2b4bff 70%, #3b2a10)' }} />
       {state === 'thinking' && <Loader2 className="absolute size-6 animate-spin text-white" />}
     </div>
   )
@@ -180,7 +180,7 @@ export function Copilot({ open, onOpenChange }: { open: boolean; onOpenChange: (
 
         <div className="border-t border-ink/5 p-3">
           <div className="mb-2 flex items-center justify-between px-1 text-[11px] text-ink-soft">
-            <label className="flex items-center gap-1.5"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} className="accent-[#a16207]" /> Hands-free conversation</label>
+            <label className="flex items-center gap-1.5"><input type="checkbox" checked={handsFree} onChange={(e) => setHandsFree(e.target.checked)} className="accent-[#2b4bff]" /> Hands-free conversation</label>
             <button onClick={() => { setSpeak((v) => !v); speechSynthesis?.cancel() }} className="flex items-center gap-1" aria-label="Toggle spoken replies">
               {speak ? <Volume2 className="size-3.5" /> : <VolumeX className="size-3.5" />} {speak ? 'Voice replies on' : 'Voice replies off'}
             </button>

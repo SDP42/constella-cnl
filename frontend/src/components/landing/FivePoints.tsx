@@ -4,7 +4,7 @@ import { inr } from '@/lib/format'
 import { easeOut, useSectionProgress } from './useSectionProgress'
 
 /** PS1's five "what you need to do" points, answered one panel each on a pinned horizontal track. */
-const DIV = [['EB', '#3E5C76'], ['HON', '#C99A2E'], ['FMSG', '#C2553D'], ['FMCT', '#6B4E71'], ['SVC', '#3F7D5C']] as const
+const DIV = [['EB', '#2B4BFF'], ['HON', '#E59A00'], ['FMSG', '#FF5A3C'], ['FMCT', '#7B5CFF'], ['SVC', '#0C8F7A']] as const
 
 function Panel({ n, title, line, stat, children, k }: { n: number; title: string; line: string; stat: ReactNode; children: ReactNode; k: number }) {
   return (
@@ -35,7 +35,7 @@ export function FivePoints({ s }: { s: any }) {
       <div className="sticky top-0 h-dvh overflow-hidden">
         <div className="absolute inset-x-0 top-24 z-10 mx-auto flex max-w-6xl items-center justify-between px-5">
           <p className="label">Our answer · five points</p>
-          <div className="flex gap-1.5">{[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-1 rounded-full transition-all duration-300" style={{ width: Math.round(x * 4) === i ? 28 : 10, background: Math.round(x * 4) >= i ? '#A16207' : 'rgba(28,25,23,.15)' }} />)}</div>
+          <div className="flex gap-1.5">{[0, 1, 2, 3, 4].map((i) => <span key={i} className="h-1 rounded-full transition-all duration-300" style={{ width: Math.round(x * 4) === i ? 28 : 10, background: Math.round(x * 4) >= i ? '#2B4BFF' : 'rgba(11,16,38,.15)' }} />)}</div>
         </div>
         <div className="flex h-full will-change-transform" style={{ transform: `translate3d(${-x * 400}vw,0,0)` }}>
           <Panel n={1} k={k(0)} title="Model the data" line="Five division ERPs, one golden record per partner: purchases, installed base, interactions, credit and signals, matched on GSTIN → PAN → name."
@@ -78,12 +78,12 @@ export function FivePoints({ s }: { s: any }) {
             stat={<>{s?.opportunities?.toLocaleString() ?? '—'} opportunities routed · median 3 min</>}>
             <div className="pane p-6">
               <div className="flex items-center gap-3">
-                <span className="grid size-12 place-items-center rounded-full bg-[#3E5C76] font-semibold text-white">PN</span>
+                <span className="grid size-12 place-items-center rounded-full bg-[#2B4BFF] font-semibold text-white">PN</span>
                 <div><p className="font-semibold">Priya Nair · lead (70%)</p><p className="text-xs text-ink-soft">Enterprise Business · owns TechNova</p></div>
               </div>
               <div className="ml-6 mt-2 border-l-2 border-dashed border-ink/10 pl-6">
-                <p className="py-2 text-sm"><span className="mr-2 inline-block size-2 rounded-full bg-[#C99A2E]" />Assist: Licensed brands desk (cabling) · 15%</p>
-                <p className="py-2 text-sm"><span className="mr-2 inline-block size-2 rounded-full bg-[#3F7D5C]" />Assist: Services desk (AMC) · 15%</p>
+                <p className="py-2 text-sm"><span className="mr-2 inline-block size-2 rounded-full bg-[#E59A00]" />Assist: Licensed brands desk (cabling) · 15%</p>
+                <p className="py-2 text-sm"><span className="mr-2 inline-block size-2 rounded-full bg-[#0C8F7A]" />Assist: Services desk (AMC) · 15%</p>
               </div>
               <div className="mt-4 grid grid-cols-4 gap-1.5 text-center text-[11px]">
                 {['L1 nudge 48h', 'L2 reassign', 'L3 head', 'L4 nurture'].map((l, i) => <span key={l} className="rounded-lg py-2" style={{ background: `rgba(194,85,61,${0.08 + i * 0.1})` }}>{l}</span>)}
@@ -108,7 +108,7 @@ export function FivePoints({ s }: { s: any }) {
             <div className="pane p-6">
               <p className="label">GP per partner, 6 months (simulated pilot)</p>
               <div className="mt-4 flex h-44 items-end gap-6">
-                {[['Control', 0.55, '#a8a29e'], ['Constella', 0.82, '#A16207']].map(([l, h, c]) => (
+                {[['Control', 0.55, '#9aa3bf'], ['Constella', 0.82, '#2B4BFF']].map(([l, h, c]) => (
                   <div key={l as string} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                     <div className="w-full rounded-t-xl transition-all duration-700" style={{ height: `${(h as number) * 100 * k(4)}%`, background: c as string }} />
                     <span className="text-sm font-medium">{l}</span>

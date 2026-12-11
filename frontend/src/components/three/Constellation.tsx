@@ -13,7 +13,7 @@ import { useCanvasKick } from './useCanvasKick'
  */
 
 const N = 12000
-const DIV = ['#5f86b0', '#e0b13e', '#e0694e', '#9a72a3', '#5aa57c'] // brighter inks for night + bloom
+const DIV = ['#6e86ff', '#ffb020', '#ff7a5c', '#9b82ff', '#2fbfa5'] // brighter inks for night + bloom
 
 function rng(seed: number) {
   return () => {
@@ -181,7 +181,7 @@ export function Constellation({ stage, className }: { stage: React.MutableRefObj
   return (
     <div className={className}>
       <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 11], fov: 45 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
-        <color attach="background" args={['#0c0a09']} />
+        <color attach="background" args={['#070b1f']} />
         <Particles stage={stage} />
         <EffectComposer multisampling={0}>
           <Bloom mipmapBlur intensity={1.1} luminanceThreshold={0.35} luminanceSmoothing={0.3} />

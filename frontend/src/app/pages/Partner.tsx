@@ -16,10 +16,10 @@ export default function Partner() {
         <Lock className="size-4" /> You are signed in as a partner — you can only see TechNova’s own account and proposals.
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Bought from CNL (12m)" value={inr(t.account.spend_12m)} tone="#3e5c76" />
-        <Stat label="Credit available" value={inr(t.account.credit_headroom)} tone="#3f7d5c" />
-        <Stat label="Open proposals" value={t.opportunities.filter((o: any) => !['won', 'lost'].includes(o.status)).length} tone="#a16207" />
-        <Stat label="Your CNL contact" value={<span className="text-lg">{t.owner?.name ?? '—'}</span>} sub="one point of contact for every division" tone="#6b4e71" />
+        <Stat label="Bought from CNL (12m)" value={inr(t.account.spend_12m)} tone="#2b4bff" />
+        <Stat label="Credit available" value={inr(t.account.credit_headroom)} tone="#0c8f7a" />
+        <Stat label="Open proposals" value={t.opportunities.filter((o: any) => !['won', 'lost'].includes(o.status)).length} tone="#2b4bff" />
+        <Stat label="Your CNL contact" value={<span className="text-lg">{t.owner?.name ?? '—'}</span>} sub="one point of contact for every division" tone="#7b5cff" />
       </div>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         {t.opportunities.map((o: any) => (

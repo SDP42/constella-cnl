@@ -24,7 +24,7 @@ export function AppPreview() {
           <h2 id="preview-h" className="mt-3 text-[clamp(2rem,4.2vw,3.6rem)] font-semibold tracking-tight">Monday 9:00 for a key account manager.</h2>
         </div>
         <div className="w-full max-w-5xl" style={{ perspective: '1600px' }}>
-          <div className="relative overflow-hidden rounded-[22px] border border-white bg-[#f7f5f1] shadow-[0_60px_120px_-40px_rgba(28,25,23,.55)]"
+          <div className="relative overflow-hidden rounded-[22px] border border-white bg-[#f6f7fb] shadow-[0_60px_120px_-40px_rgba(11,16,38,.55)]"
             style={{ transform: `rotateX(${rx}deg) scale(${sc})`, transformOrigin: '50% 0%' }}>
             <div className="flex">
               <aside className="hidden w-44 shrink-0 bg-ink p-4 text-[11px] text-white/60 md:block">
@@ -49,7 +49,7 @@ export function AppPreview() {
                   <p className="flex items-center gap-1.5 text-[13px] font-semibold"><CheckCircle2 className="size-4" />Today’s 10 actions</p>
                   <ol className="mt-2 grid gap-1.5 md:grid-cols-2">
                     {ACTIONS.map(([k, a, b], i) => (
-                      <li key={a} className="flex gap-2 rounded-lg bg-[#f7f5f1] px-2.5 py-2 text-[12px]">
+                      <li key={a} className="flex gap-2 rounded-lg bg-[#f6f7fb] px-2.5 py-2 text-[12px]">
                         <span className="grid size-4 shrink-0 place-items-center rounded-full border border-ink/20 text-[9px]">{i + 1}</span>
                         <span className="min-w-0"><span className="mr-1 rounded bg-ink/5 px-1 text-[9px] uppercase text-ink-soft">{k}</span>{a}<span className="block truncate text-[10px] text-ink-soft">{b}</span></span>
                       </li>

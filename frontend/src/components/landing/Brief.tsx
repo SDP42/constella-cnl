@@ -3,9 +3,9 @@ import { easeOut, range, useSectionProgress } from './useSectionProgress'
 
 /** The brief, straight from PS1, as three problems and one goal. Light sticky stage (220vh), CSS-only motion. */
 const PROBLEMS = [
-  { icon: Layers3, t: 'Every division sees a slice', d: 'A partner buys across divisions and sales teams, and each team sees only its own part of the account.', tone: '#3E5C76' },
-  { icon: Puzzle, t: 'Solutions go unspotted', d: 'There is no systematic way to see when several products together form a solution or an upsell.', tone: '#C2553D' },
-  { icon: Users, t: 'Headcount can’t keep pace', d: 'The portfolio grows faster than CNL can hire salespeople to sell it.', tone: '#6B4E71' },
+  { icon: Layers3, t: 'Every division sees a slice', d: 'A partner buys across divisions and sales teams, and each team sees only its own part of the account.', tone: '#2B4BFF' },
+  { icon: Puzzle, t: 'Solutions go unspotted', d: 'There is no systematic way to see when several products together form a solution or an upsell.', tone: '#FF5A3C' },
+  { icon: Users, t: 'Headcount can’t keep pace', d: 'The portfolio grows faster than CNL can hire salespeople to sell it.', tone: '#7B5CFF' },
 ]
 
 export function Brief() {

@@ -13,11 +13,11 @@ export default function Annuity() {
       {!x ? <Loading rows={6} /> : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-            <Stat label="Annuity ARR" value={inr(x.arr)} sub={`was ${inr(x.arr_prev)} a year ago`} tone="#3f7d5c" icon={<Repeat className="size-4" />} />
-            <Stat label="Net revenue retention" value={pct(x.nrr)} sub="same partners, this year vs last" tone="#a16207" />
-            <Stat label="Attach rate" value={pct(x.attach_rate)} sub="installed base with a service plan" tone="#3e5c76" />
-            <Stat label="Partners on annuity" value={x.partners_with_annuity} sub={`of ${x.partners_with_installed_base} with installed base`} tone="#6b4e71" />
-            <Stat label="Renewals in 90 days" value={x.renewals_due_90d} sub="auto-quoted by the renewal playbook" tone="#c2553d" />
+            <Stat label="Annuity ARR" value={inr(x.arr)} sub={`was ${inr(x.arr_prev)} a year ago`} tone="#0c8f7a" icon={<Repeat className="size-4" />} />
+            <Stat label="Net revenue retention" value={pct(x.nrr)} sub="same partners, this year vs last" tone="#2b4bff" />
+            <Stat label="Attach rate" value={pct(x.attach_rate)} sub="installed base with a service plan" tone="#2b4bff" />
+            <Stat label="Partners on annuity" value={x.partners_with_annuity} sub={`of ${x.partners_with_installed_base} with installed base`} tone="#7b5cff" />
+            <Stat label="Renewals in 90 days" value={x.renewals_due_90d} sub="auto-quoted by the renewal playbook" tone="#ff5a3c" />
           </div>
           <div className="mt-4 grid gap-4 xl:grid-cols-2">
             <Card title="ARR by service line">
@@ -26,8 +26,8 @@ export default function Annuity() {
                   <BarChart data={x.by_category} layout="vertical" margin={{ left: 20 }}>
                     <XAxis type="number" hide />
                     <YAxis type="category" dataKey="label" width={170} tick={{ fill: CHART.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={(v: any) => inr(v)} cursor={{ fill: 'rgba(28,25,23,.04)' }} />
-                    <RBar isAnimationActive={false} dataKey="arr" fill="#3f7d5c" radius={[0, 8, 8, 0]} />
+                    <Tooltip formatter={(v: any) => inr(v)} cursor={{ fill: 'rgba(11,16,38,.04)' }} />
+                    <RBar isAnimationActive={false} dataKey="arr" fill="#0c8f7a" radius={[0, 8, 8, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

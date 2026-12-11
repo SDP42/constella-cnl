@@ -33,7 +33,7 @@ function Universe({ data, hovered, setHovered }: { data: any; hovered: string | 
         if (!a || !b) return null
         const active = hovered && (e.source === hovered || e.target === hovered)
         const mid = a.clone().add(b).multiplyScalar(0.25)
-        return <QuadraticBezierLine key={i} start={a} end={b} mid={mid} color={e.cross_division ? '#a16207' : '#78716c'} lineWidth={active ? 2.4 : 0.8} transparent opacity={hovered ? (active ? 0.95 : 0.06) : 0.28} />
+        return <QuadraticBezierLine key={i} start={a} end={b} mid={mid} color={e.cross_division ? '#2b4bff' : '#6b7392'} lineWidth={active ? 2.4 : 0.8} transparent opacity={hovered ? (active ? 0.95 : 0.06) : 0.28} />
       })}
       {data.nodes.map((n: any) => (
         <mesh key={n.id} position={pos[n.id]} onPointerOver={(e) => { e.stopPropagation(); setHovered(n.id) }} onPointerOut={() => setHovered(null)}>

@@ -50,7 +50,7 @@ export default function Impact() {
       </button>
       <DataBadge kind="synthetic" source={x.label} /></div>}>
       <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
-        <div className="relative overflow-hidden rounded-3xl bg-night shadow-[0_30px_80px_-30px_rgba(12,10,9,0.6)] ring-1 ring-ink/10">
+        <div className="relative overflow-hidden rounded-3xl bg-night shadow-[0_30px_80px_-30px_rgba(7,11,31,0.6)] ring-1 ring-ink/10">
           <Suspense fallback={<div className="grid h-[560px] place-items-center text-sm text-white/60">Loading the twin…</div>}>
             <ImpactTwin cities={x.cities} hubs={x.hubs} lever={lever} silo={silo} className="h-[560px] w-full" />
           </Suspense>
@@ -134,7 +134,7 @@ export default function Impact() {
               ))}
             </div>
             <div className="grid content-start gap-3">
-              <div className="rounded-2xl bg-gradient-to-br from-[#1C1917] to-[#2B2420] p-5 text-white">
+              <div className="rounded-2xl bg-gradient-to-br from-[#0B1026] to-[#141A3A] p-5 text-white">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-gold-bright/90">New revenue for CNL</p>
                 <p className="mt-1 text-3xl font-semibold tracking-tight"><span className="num">{inr(revenue)}</span></p>
                 <p className="text-xs text-white/60">AMC ARR won + pipeline unblocked</p>

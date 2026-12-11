@@ -4,7 +4,7 @@ import { inr, pct } from '@/lib/format'
 import { Bar, Card, DataBadge, HScroll, Loading, Page, Reasoning, useApi } from '../kit'
 import { DIV_COLORS_MAP } from '../theme'
 
-const STATE_TONE: Record<string, string> = { out: '#7a1b12', low: '#b42318', overstock: '#b45309', healthy: '#3f7d5c', no_recent_demand: '#78716c', none: '#78716c' }
+const STATE_TONE: Record<string, string> = { out: '#7a1b12', low: '#d92d3f', overstock: '#c2620a', healthy: '#0c8f7a', no_recent_demand: '#6b7392', none: '#6b7392' }
 
 export default function OpsHub() {
   const d = useApi<any>(['ops'], '/api/ops/overview')
@@ -57,7 +57,7 @@ export default function OpsHub() {
                 <div key={p.project}>
                   <div className="flex items-start justify-between gap-2 text-sm"><b className="leading-snug">{p.project}</b><span className="num shrink-0">{inr(p.value)}</span></div>
                   <div className="mt-2 flex gap-1">
-                    {p.milestones.map((m: any) => <span key={m.milestone} title={`${m.milestone} — ${m.status} (due ${m.due})`} className="h-2.5 flex-1 rounded-full" style={{ background: m.status === 'billed' ? '#3f7d5c' : m.status === 'in progress' ? '#c99a2e' : '#e7e5e4' }} />)}
+                    {p.milestones.map((m: any) => <span key={m.milestone} title={`${m.milestone} — ${m.status} (due ${m.due})`} className="h-2.5 flex-1 rounded-full" style={{ background: m.status === 'billed' ? '#0c8f7a' : m.status === 'in progress' ? '#e59a00' : '#e3e7f2' }} />)}
                   </div>
                   <div className="mt-1 flex justify-between text-[11px] text-ink-soft"><span>Billed {pct(p.billed_pct)} · collected {pct(p.collected_pct)}</span><span className={p.risk === 'On track' ? 'text-spec-svc' : 'text-warn'}>{p.risk}</span></div>
                 </div>
@@ -88,7 +88,7 @@ export default function OpsHub() {
             {x.mdf.map((m: any) => (
               <div key={m.brand} className="grid grid-cols-[110px_1fr_auto] items-center gap-3 text-sm">
                 <span className="truncate font-medium">{m.brand}</span>
-                <Bar value={m.allocation} max={x.mdf[0].allocation} color="#a16207" />
+                <Bar value={m.allocation} max={x.mdf[0].allocation} color="#2b4bff" />
                 <span className="num text-xs">{inr(m.allocation)} → {inr(m.expected_revenue)}</span>
               </div>
             ))}

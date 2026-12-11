@@ -19,12 +19,12 @@ export default function Command() {
       {!x ? <Loading rows={6} /> : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <Stat label="Open pipeline" value={inr(x.kpis.pipeline_value)} sub={`${x.kpis.open_opps} opportunities`} tone="#3e5c76" />
-            <Stat label="Annuity in pipe" value={inr(x.kpis.pipeline_annuity)} sub="per year, recurring" tone="#3f7d5c" />
-            <Stat label="Won" value={inr(x.kpis.won_value)} sub={`${x.kpis.won} deals · ${pct(x.kpis.win_rate)} win rate`} tone="#c99a2e" icon={<Trophy className="size-4" />} />
-            <Stat label="Past SLA" value={<CountUp to={x.kpis.sla_breached} />} sub="escalation ladder active" tone="#b42318" icon={<AlertTriangle className="size-4" />} />
-            <Stat label="Idle cost / day" value={inr(x.kpis.cost_of_delay_per_day)} sub="decaying value-at-stake" tone="#b45309" icon={<Hourglass className="size-4" />} />
-            <Stat label="Cross-division deals" value={<CountUp to={x.kpis.cross_division_deals} />} sub={`${x.kpis.nurture_auto} in zero-touch nurture`} tone="#6b4e71" icon={<GitMerge className="size-4" />} />
+            <Stat label="Open pipeline" value={inr(x.kpis.pipeline_value)} sub={`${x.kpis.open_opps} opportunities`} tone="#2b4bff" />
+            <Stat label="Annuity in pipe" value={inr(x.kpis.pipeline_annuity)} sub="per year, recurring" tone="#0c8f7a" />
+            <Stat label="Won" value={inr(x.kpis.won_value)} sub={`${x.kpis.won} deals · ${pct(x.kpis.win_rate)} win rate`} tone="#e59a00" icon={<Trophy className="size-4" />} />
+            <Stat label="Past SLA" value={<CountUp to={x.kpis.sla_breached} />} sub="escalation ladder active" tone="#d92d3f" icon={<AlertTriangle className="size-4" />} />
+            <Stat label="Idle cost / day" value={inr(x.kpis.cost_of_delay_per_day)} sub="decaying value-at-stake" tone="#c2620a" icon={<Hourglass className="size-4" />} />
+            <Stat label="Cross-division deals" value={<CountUp to={x.kpis.cross_division_deals} />} sub={`${x.kpis.nurture_auto} in zero-touch nurture`} tone="#7b5cff" icon={<GitMerge className="size-4" />} />
           </div>
 
           <div className="mt-4 grid gap-4 xl:grid-cols-3">
@@ -34,7 +34,7 @@ export default function Command() {
                   <div key={f.stage}>
                     <div className="mb-1 flex justify-between text-xs"><span className="capitalize">{f.stage}</span><span className="num">{f.count}</span></div>
                     <div className="h-7 overflow-hidden rounded-lg bg-ink/5">
-                      <div className="h-full rounded-lg" style={{ width: `${(f.count / Math.max(1, x.funnel[0].count)) * 100}%`, background: `linear-gradient(90deg, #c99a2e, ${i > 3 ? '#3f7d5c' : '#a16207'})`, opacity: 1 - i * 0.08 }} />
+                      <div className="h-full rounded-lg" style={{ width: `${(f.count / Math.max(1, x.funnel[0].count)) * 100}%`, background: `linear-gradient(90deg, #e59a00, ${i > 3 ? '#0c8f7a' : '#2b4bff'})`, opacity: 1 - i * 0.08 }} />
                     </div>
                   </div>
                 ))}
@@ -46,7 +46,7 @@ export default function Command() {
                   <BarChart data={x.by_division.filter((b: any) => b.division !== '—')} layout="vertical" margin={{ left: 10, right: 16 }}>
                     <XAxis type="number" hide />
                     <YAxis type="category" dataKey="division" width={50} tick={{ fill: CHART.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
-                    <Tooltip formatter={(v: any) => inr(v)} labelFormatter={(l: any) => DIV_NAME[String(l)] ?? l} cursor={{ fill: 'rgba(28,25,23,.04)' }} />
+                    <Tooltip formatter={(v: any) => inr(v)} labelFormatter={(l: any) => DIV_NAME[String(l)] ?? l} cursor={{ fill: 'rgba(11,16,38,.04)' }} />
                     <RBar isAnimationActive={false} dataKey="value" radius={[0, 8, 8, 0]}>
                       {x.by_division.filter((b: any) => b.division !== '—').map((b: any) => <Cell key={b.division} fill={DIV_COLORS_MAP[b.division] ?? '#999'} />)}
                     </RBar>
@@ -82,7 +82,7 @@ export default function Command() {
                   {x.reps.slice(0, 20).map((r: any) => (
                     <div key={r.id} className="grid grid-cols-[1fr_90px_40px] items-center gap-3 text-sm">
                       <span className="truncate">{r.name}<span className="ml-1.5 text-[11px] text-ink-soft">{r.division} · {r.region}</span></span>
-                      <Bar value={r.utilisation} max={1.2} color={r.utilisation > 1 ? '#b42318' : r.utilisation > 0.8 ? '#b45309' : '#3f7d5c'} />
+                      <Bar value={r.utilisation} max={1.2} color={r.utilisation > 1 ? '#d92d3f' : r.utilisation > 0.8 ? '#c2620a' : '#0c8f7a'} />
                       <span className="num text-right text-xs">{Math.round(r.utilisation * 100)}%</span>
                     </div>
                   ))}

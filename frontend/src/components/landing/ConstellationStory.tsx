@@ -21,7 +21,7 @@ const SCENES: { a: number; b: number; k: string; h: string; gold: string; anim: 
   { a: 0.68, b: 0.81, k: '04 · Annuity', h: 'Turn one-time deals into recurring revenue.', gold: 'recurring', anim: 'curtain' },
   { a: 0.88, b: 1.01, k: '05 · Scale', h: 'More revenue per partner. Zero extra hires.', gold: 'Zero', anim: 'rise' },
 ]
-const DIV_LABELS = [['Enterprise', '#5f86b0'], ['Brands', '#e0b13e'], ['Gadgets', '#e0694e'], ['Consumer & AI', '#9a72a3'], ['Annuity', '#5aa57c']]
+const DIV_LABELS = [['Enterprise', '#6e86ff'], ['Brands', '#ffb020'], ['Gadgets', '#ff7a5c'], ['Consumer & AI', '#9b82ff'], ['Annuity', '#2fbfa5']]
 
 function Headline({ text, gold, t, anim }: { text: string; gold: string; t: number; anim: Anim }) {
   const words = text.split(' ')
@@ -32,7 +32,7 @@ function Headline({ text, gold, t, anim }: { text: string; gold: string; t: numb
           const wt = range(t, i * 0.08, i * 0.08 + 0.5)
           return (
             <span key={i} className="mr-[0.22em] inline-block overflow-hidden pb-[0.08em] align-bottom">
-              <span className="inline-block" style={{ transform: `translateY(${(1 - wt) * 110}%)`, filter: `blur(${(1 - wt) * 8}px)`, color: w === gold ? '#f5b700' : undefined }}>{w}</span>
+              <span className="inline-block" style={{ transform: `translateY(${(1 - wt) * 110}%)`, filter: `blur(${(1 - wt) * 8}px)`, color: w === gold ? '#ff5a3c' : undefined }}>{w}</span>
             </span>
           )
         })}
@@ -42,7 +42,7 @@ function Headline({ text, gold, t, anim }: { text: string; gold: string; t: numb
   const clip = anim === 'wipe' ? `inset(0 ${(1 - t) * 100}% 0 0)` : `inset(0 0 ${(1 - t) * 100}% 0)`
   return (
     <h2 className="text-[clamp(2.2rem,4.8vw,4.8rem)] font-medium leading-[0.98] tracking-[-0.03em]" style={{ clipPath: clip, WebkitClipPath: clip }}>
-      {words.map((w, i) => <span key={i} className="mr-[0.22em] inline-block" style={{ color: w === gold ? '#f5b700' : undefined }}>{w}</span>)}
+      {words.map((w, i) => <span key={i} className="mr-[0.22em] inline-block" style={{ color: w === gold ? '#ff5a3c' : undefined }}>{w}</span>)}
     </h2>
   )
 }
@@ -118,7 +118,7 @@ export function ConstellationStory({ annuity }: { annuity?: number }) {
           return (
             <div className="pointer-events-none absolute inset-x-0 bottom-[10vh] mx-auto max-w-6xl px-[6vw] md:px-10">
               <svg viewBox="0 0 1000 120" className="h-24 w-full" preserveAspectRatio="none" aria-hidden>
-                <path d="M0 110 C 160 106, 260 96, 380 84 S 600 52, 720 40 S 900 16, 1000 8" fill="none" stroke="#f5b700" strokeWidth="2.5"
+                <path d="M0 110 C 160 106, 260 96, 380 84 S 600 52, 720 40 S 900 16, 1000 8" fill="none" stroke="#ff5a3c" strokeWidth="2.5"
                   pathLength={1} strokeDasharray="1" strokeDashoffset={1 - t} />
               </svg>
               <div className="mt-2 flex items-baseline gap-3" style={{ filter: `blur(${(1 - t) * 10}px)`, opacity: t }}>

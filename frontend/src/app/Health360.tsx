@@ -24,8 +24,8 @@ export function Health360({ accountId }: { accountId: number | string }) {
           <div className="h-60">
             <ResponsiveContainer>
               <RadarChart data={Object.entries(x.components).map(([k, c]: [string, any]) => ({ k: SHORT[k] ?? k, v: c.score }))} outerRadius="68%">
-                <PolarGrid stroke="rgba(28,25,23,0.10)" />
-                <PolarAngleAxis dataKey="k" tick={{ fontSize: 10, fill: '#57534e' }} />
+                <PolarGrid stroke="rgba(11,16,38,0.10)" />
+                <PolarAngleAxis dataKey="k" tick={{ fontSize: 10, fill: '#4a5272' }} />
                 <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
                 <Radar dataKey="v" stroke={TONES.gold} strokeWidth={2} fill={TONES.goldFill} fillOpacity={0.3} isAnimationActive />
               </RadarChart>

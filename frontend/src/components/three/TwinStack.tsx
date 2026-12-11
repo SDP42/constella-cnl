@@ -62,7 +62,7 @@ function Stack({ layers, annuity, onHover, hovered }: { layers: TwinLayer[]; ann
         {annuity && (
           <mesh ref={ring} position={[0, 0, 0]} rotation={[Math.PI / 2.3, 0, 0]}>
             <torusGeometry args={[2.05, 0.022, 16, 160]} />
-            <meshStandardMaterial color="#3f7d5c" metalness={0.6} roughness={0.3} />
+            <meshStandardMaterial color="#0c8f7a" metalness={0.6} roughness={0.3} />
           </mesh>
         )}
       </group>

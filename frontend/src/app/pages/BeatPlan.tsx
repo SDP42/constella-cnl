@@ -28,11 +28,11 @@ export default function BeatPlan() {
     m.on('load', () => {
       const line = [[x.branch.lng, x.branch.lat], ...x.stops.map((s: any) => [s.lng, s.lat])]
       m.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } } as any })
-      m.addLayer({ id: 'route-glow', type: 'line', source: 'route', paint: { 'line-color': '#F5B700', 'line-width': 10, 'line-opacity': 0.25, 'line-blur': 4 } })
-      m.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#F5B700', 'line-width': 3, 'line-dasharray': [2, 1.2] } })
+      m.addLayer({ id: 'route-glow', type: 'line', source: 'route', paint: { 'line-color': '#FF5A3C', 'line-width': 10, 'line-opacity': 0.25, 'line-blur': 4 } })
+      m.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#FF5A3C', 'line-width': 3, 'line-dasharray': [2, 1.2] } })
       const mk = (html: string, ll: [number, number]) => { const el = document.createElement('div'); el.innerHTML = html; new maplibregl.Marker({ element: el }).setLngLat(ll).addTo(m) }
-      mk('<div style="background:#0C0A09;color:#fff;border-radius:999px;padding:4px 10px;font:600 11px DM Sans;box-shadow:0 4px 14px #0006">CNL branch</div>', [x.branch.lng, x.branch.lat])
-      x.stops.forEach((s: any) => mk(`<div style="width:28px;height:28px;border-radius:999px;background:#F5B700;color:#1C1917;display:grid;place-items:center;font:700 12px DM Sans;border:2px solid #fff;box-shadow:0 4px 14px #0006">${s.seq}</div>`, [s.lng, s.lat]))
+      mk('<div style="background:#070B1F;color:#fff;border-radius:999px;padding:4px 10px;font:600 11px DM Sans;box-shadow:0 4px 14px #0006">CNL branch</div>', [x.branch.lng, x.branch.lat])
+      x.stops.forEach((s: any) => mk(`<div style="width:28px;height:28px;border-radius:999px;background:#FF5A3C;color:#0B1026;display:grid;place-items:center;font:700 12px DM Sans;border:2px solid #fff;box-shadow:0 4px 14px #0006">${s.seq}</div>`, [s.lng, s.lat]))
       const b = new maplibregl.LngLatBounds()
       line.forEach((c: any) => b.extend(c))
       m.fitBounds(b, { padding: 70, pitch: 45, duration: 2200 })
@@ -48,9 +48,9 @@ export default function BeatPlan() {
     <Page kicker={`Work · field day · ${x.rep.name} · ${x.city}`} title="Today's beat plan">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Visits" value={sm.visits} sub={`finish by ${sm.finish}`} icon={<MapPin className="size-4" />} />
-        <Stat label="Pipeline on the road" value={inr(sm.pipeline)} sub="value-at-stake of stops" tone="#A16207" />
+        <Stat label="Pipeline on the road" value={inr(sm.pipeline)} sub="value-at-stake of stops" tone="#2B4BFF" />
         <Stat label="Drive" value={`${sm.km} km`} sub="road-adjusted" icon={<Car className="size-4" />} />
-        <Stat label="Saved by routing" value={`${sm.km_saved_vs_list_order} km`} sub="vs visiting in list order" tone="#3F7D5C" icon={<Route className="size-4" />} />
+        <Stat label="Saved by routing" value={`${sm.km_saved_vs_list_order} km`} sub="vs visiting in list order" tone="#0C8F7A" icon={<Route className="size-4" />} />
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="relative h-[62vh] min-h-[440px] overflow-hidden rounded-[26px] bg-night"><div ref={box} style={{ position: 'absolute', inset: 0 }} /></div>

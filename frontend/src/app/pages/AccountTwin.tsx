@@ -50,10 +50,10 @@ export default function AccountTwin() {
         </Card>
         <div className="grid content-start gap-3">
           <div className="grid grid-cols-2 gap-3">
-            <Stat label="12m spend with CNL" value={inr(a.spend_12m)} tone="#3e5c76" />
-            <Stat label="Wallet share" value={pct(a.wallet_share)} sub={`of ~${inr(a.est_annual_tech_spend)} est. tech spend`} tone="#c99a2e" />
-            <Stat label="Leakage" value={inr(t.leakage)} sub="spend going to other distributors (est.)" tone="#c2553d" />
-            <Stat label="Credit headroom" value={inr(a.credit_headroom)} sub={`${a.avg_payment_days} avg payment days`} tone="#3f7d5c" />
+            <Stat label="12m spend with CNL" value={inr(a.spend_12m)} tone="#2b4bff" />
+            <Stat label="Wallet share" value={pct(a.wallet_share)} sub={`of ~${inr(a.est_annual_tech_spend)} est. tech spend`} tone="#e59a00" />
+            <Stat label="Leakage" value={inr(t.leakage)} sub="spend going to other distributors (est.)" tone="#ff5a3c" />
+            <Stat label="Credit headroom" value={inr(a.credit_headroom)} sub={`${a.avg_payment_days} avg payment days`} tone="#0c8f7a" />
           </div>
           <Card title="Whitespace" sub="What this partner is likely to buy next (gradient-boosted propensity, 120-day horizon)">
             <Reasoning how="Probability that the partner places a first order in the category within 120 days, from the gradient-boosted model. 'Peers' = share of partners with the same type and industry who already buy it." why="Wallet share grows fastest where the partner already behaves like peers who buy more — that is the safest cross-sell conversation." />

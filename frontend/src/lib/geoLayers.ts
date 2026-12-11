@@ -30,7 +30,7 @@ export const GIBS_GLOBE = {
 }
 
 export const POI_COLORS: Record<string, string> = {
-  school: '#F5B700', college: '#6B4E71', university: '#3E5C76', hospital: '#C2553D', clinic: '#E28B6D', townhall: '#3F7D5C',
+  school: '#FF5A3C', college: '#7B5CFF', university: '#2B4BFF', hospital: '#FF5A3C', clinic: '#E28B6D', townhall: '#0C8F7A',
 }
 
 /** Overpass from the browser (the public endpoint serves browser tools, not servers). Only a radius + centre is sent. */

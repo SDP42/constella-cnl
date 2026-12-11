@@ -20,7 +20,7 @@ export default function Proposal() {
         </div>
         {q.isError && <div className="pane p-8 text-center">This proposal link has expired or is invalid. Please ask your Creative Newtech contact for a new one.</div>}
         {p && (
-          <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-40px_rgba(28,25,23,.4)]">
+          <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-40px_rgba(11,16,38,.4)]">
             <div className="relative overflow-hidden bg-night px-8 py-10 text-white">
               <span aria-hidden className="absolute -right-16 -top-20 size-72 rounded-full bg-gold-bright/30 blur-3xl" />
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/55">Proposal for {p.partner} · {p.city}</p>

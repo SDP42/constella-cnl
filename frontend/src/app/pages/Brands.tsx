@@ -22,7 +22,7 @@ export default function Brands() {
                 {b.growth != null && <span className={`num rounded-full px-2 py-0.5 text-xs ${b.growth >= 0 ? 'bg-spec-svc/10 text-spec-svc' : 'bg-danger/10 text-danger'}`}>{b.growth >= 0 ? '+' : ''}{pct(b.growth)}</span>}
               </div>
               <div className="mt-4 num text-2xl font-semibold">{inr(b.revenue_12m)}</div>
-              <Bar value={b.revenue_12m} max={max} color="#a16207" />
+              <Bar value={b.revenue_12m} max={max} color="#2b4bff" />
               <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
                 <div><div className="num text-base font-semibold">{b.partners}</div><div className="text-ink-soft">partners</div></div>
                 <div><div className="num text-base font-semibold">{pct(b.penetration)}</div><div className="text-ink-soft">penetration</div></div>

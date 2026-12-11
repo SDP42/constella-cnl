@@ -9,11 +9,11 @@ export default function DataUnifier() {
   return (
     <Page kicker="Model the data · collect, clean, unify" title="Data unifier">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Stat label="Raw division records" value={r.records} tone="#3e5c76" />
-        <Stat label="Golden partners" value={r.golden_accounts} sub={`${r.duplicates_collapsed} duplicates collapsed`} tone="#a16207" />
-        <Stat label="Match precision" value={pct(r.precision, 1)} tone="#3f7d5c" />
-        <Stat label="Match recall" value={pct(r.recall, 1)} tone="#6b4e71" />
-        <Stat label="Missing GSTIN" value={pct(x.quality.missing_gstin_pct)} sub="resolved by fuzzy match" tone="#c2553d" />
+        <Stat label="Raw division records" value={r.records} tone="#2b4bff" />
+        <Stat label="Golden partners" value={r.golden_accounts} sub={`${r.duplicates_collapsed} duplicates collapsed`} tone="#2b4bff" />
+        <Stat label="Match precision" value={pct(r.precision, 1)} tone="#0c8f7a" />
+        <Stat label="Match recall" value={pct(r.recall, 1)} tone="#7b5cff" />
+        <Stat label="Missing GSTIN" value={pct(x.quality.missing_gstin_pct)} sub="resolved by fuzzy match" tone="#ff5a3c" />
       </div>
       <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_1.4fr]">
         <div className="space-y-4">

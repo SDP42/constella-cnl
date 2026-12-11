@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { MotionConfig } from 'motion/react'
 import { Toaster } from 'sonner'
 import Landing from '@/pages/Landing'
 
@@ -11,9 +12,10 @@ const qc = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: 
 
 export default function App() {
   return (
+    <MotionConfig reducedMotion="user">
     <QueryClientProvider client={qc}>
       <BrowserRouter>
-        <Suspense fallback={<div className="grid min-h-dvh place-items-center caps">Assembling…</div>}>
+        <Suspense fallback={<div className="grid min-h-dvh place-items-center bg-porcelain"><span className="caps flex items-center gap-2"><span className="size-2 animate-ping rounded-full bg-cobalt" />Assembling…</span></div>}>
           <Routes>
             <Route path="/" element={<Landing />} />
             <Route path="/app/*" element={<AppRoutes />} />
@@ -22,7 +24,8 @@ export default function App() {
           </Routes>
         </Suspense>
       </BrowserRouter>
-      <Toaster position="bottom-right" toastOptions={{ className: "pane !rounded-2xl" }} />
+      <Toaster position="bottom-right" toastOptions={{ className: "pane !rounded-2xl !font-sans" }} />
     </QueryClientProvider>
+    </MotionConfig>
   )
 }

@@ -36,11 +36,11 @@ function Fy29() {
                 <YAxis yAxisId="l" tickFormatter={(v) => inr(v, 0)} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={70} />
                 <YAxis yAxisId="r" orientation="right" domain={[0, 0.6]} tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip formatter={(v: any, k: any) => (k === 'brand_share' ? pct(v) : inr(v))} />
-                <RBar isAnimationActive={false} yAxisId="l" dataKey="baseline" fill="#d6d3d1" radius={[6, 6, 0, 0]} name="Without Constella" />
-                <RBar isAnimationActive={false} yAxisId="l" dataKey="revenue" fill="#a16207" radius={[6, 6, 0, 0]} name="With Constella" />
-                <Line isAnimationActive={false} yAxisId="r" dataKey="brand_share" stroke="#3f7d5c" strokeWidth={2.5} dot={{ r: 4 }} name="Brand share" />
-                <ReferenceLine yAxisId="l" y={x.target_revenue} stroke="#1c1917" strokeDasharray="4 4" label={{ value: '₹6,000 Cr goal', fill: '#1c1917', fontSize: 11, position: 'insideTopLeft' }} />
-                <ReferenceLine yAxisId="r" y={0.4} stroke="#3f7d5c" strokeDasharray="2 4" />
+                <RBar isAnimationActive={false} yAxisId="l" dataKey="baseline" fill="#d5dae8" radius={[6, 6, 0, 0]} name="Without Constella" />
+                <RBar isAnimationActive={false} yAxisId="l" dataKey="revenue" fill="#2b4bff" radius={[6, 6, 0, 0]} name="With Constella" />
+                <Line isAnimationActive={false} yAxisId="r" dataKey="brand_share" stroke="#0c8f7a" strokeWidth={2.5} dot={{ r: 4 }} name="Brand share" />
+                <ReferenceLine yAxisId="l" y={x.target_revenue} stroke="#0b1026" strokeDasharray="4 4" label={{ value: '₹6,000 Cr goal', fill: '#0b1026', fontSize: 11, position: 'insideTopLeft' }} />
+                <ReferenceLine yAxisId="r" y={0.4} stroke="#0c8f7a" strokeDasharray="2 4" />
               </ComposedChart>
             </ResponsiveContainer>
           )}
@@ -62,10 +62,10 @@ export default function Insights() {
   return (
     <Page kicker="Business intelligence · predictive" title="BI & forecast">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Revenue (12m, sample)" value={inr(x.kpis.revenue_12m)} sub={`${pct(x.kpis.growth_yoy)} YoY`} tone="#3e5c76" />
-        <Stat label="Next 6 months (forecast)" value={inr(x.kpis.next_6m_forecast)} sub={`back-test MAPE ${pct(x.forecast.backtest_mape)}`} tone="#a16207" />
-        <Stat label="Brand-business share" value={pct(x.kpis.brand_share_latest)} sub="target 40% by FY29" tone="#3f7d5c" />
-        <Stat label="Partners at churn risk" value={x.kpis.high_churn_risk} sub={`model AUC ${x.kpis.churn_model_auc}`} tone="#c2553d" />
+        <Stat label="Revenue (12m, sample)" value={inr(x.kpis.revenue_12m)} sub={`${pct(x.kpis.growth_yoy)} YoY`} tone="#2b4bff" />
+        <Stat label="Next 6 months (forecast)" value={inr(x.kpis.next_6m_forecast)} sub={`back-test MAPE ${pct(x.forecast.backtest_mape)}`} tone="#2b4bff" />
+        <Stat label="Brand-business share" value={pct(x.kpis.brand_share_latest)} sub="target 40% by FY29" tone="#0c8f7a" />
+        <Stat label="Partners at churn risk" value={x.kpis.high_churn_risk} sub={`model AUC ${x.kpis.churn_model_auc}`} tone="#ff5a3c" />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.6fr_1fr]">
@@ -78,9 +78,9 @@ export default function Insights() {
                 <XAxis dataKey="month" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={24} />
                 <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={64} />
                 <Tooltip formatter={(v: any) => (Array.isArray(v) ? `${inr(v[0])} – ${inr(v[1])}` : inr(v))} />
-                <Area isAnimationActive={false} dataKey="band" stroke="none" fill="#c99a2e" fillOpacity={0.18} name="80% interval" />
-                <Area isAnimationActive={false} dataKey="actual" stroke="#1c1917" fill="#1c1917" fillOpacity={0.06} strokeWidth={2} name="Actual" />
-                <Area isAnimationActive={false} dataKey="forecast" stroke="#a16207" fill="none" strokeWidth={2.5} strokeDasharray="6 4" name="Forecast" />
+                <Area isAnimationActive={false} dataKey="band" stroke="none" fill="#e59a00" fillOpacity={0.18} name="80% interval" />
+                <Area isAnimationActive={false} dataKey="actual" stroke="#0b1026" fill="#0b1026" fillOpacity={0.06} strokeWidth={2} name="Actual" />
+                <Area isAnimationActive={false} dataKey="forecast" stroke="#2b4bff" fill="none" strokeWidth={2.5} strokeDasharray="6 4" name="Forecast" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -93,8 +93,8 @@ export default function Insights() {
                 <XAxis dataKey="month" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={30} />
                 <YAxis domain={[0, 0.5]} tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={40} />
                 <Tooltip formatter={(v: any) => pct(v, 1)} />
-                <ReferenceLine y={0.4} stroke="#3f7d5c" strokeDasharray="4 4" label={{ value: 'FY29 target', fontSize: 11, fill: '#3f7d5c', position: 'insideTopRight' }} />
-                <Area isAnimationActive={false} dataKey="brand_share" stroke="#3f7d5c" fill="#3f7d5c" fillOpacity={0.15} strokeWidth={2} />
+                <ReferenceLine y={0.4} stroke="#0c8f7a" strokeDasharray="4 4" label={{ value: 'FY29 target', fontSize: 11, fill: '#0c8f7a', position: 'insideTopRight' }} />
+                <Area isAnimationActive={false} dataKey="brand_share" stroke="#0c8f7a" fill="#0c8f7a" fillOpacity={0.15} strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -117,7 +117,7 @@ export default function Insights() {
                       return (
                         <td key={dv} className="p-0.5">
                           <div className="num grid h-9 place-items-center rounded-lg text-[11px]" title={`${titleCase(v)} × ${DIV_NAME[dv]}: ${pct(val)}`}
-                            style={{ background: `${DIV_COLORS_MAP[dv]}${Math.round(12 + val * 220).toString(16).padStart(2, '0')}`, color: val > 0.55 ? '#fff' : '#1c1917' }}>{pct(val)}</div>
+                            style={{ background: `${DIV_COLORS_MAP[dv]}${Math.round(12 + val * 220).toString(16).padStart(2, '0')}`, color: val > 0.55 ? '#fff' : '#0b1026' }}>{pct(val)}</div>
                         </td>
                       )
                     })}
