@@ -1,6 +1,7 @@
 import { Lock } from 'lucide-react'
 import { inr, pct } from '@/lib/format'
 import { Card, KindPill, Loading, Page, Stat, useApi } from '../kit'
+import { PartnerProjects } from '../partner/PartnerProjects'
 import { PartnerRebates } from '../partner/PartnerRebates'
 import { PartnerService } from '../partner/PartnerService'
 
@@ -33,6 +34,7 @@ export default function Partner() {
           </Card>
         ))}
       </div>
+      <PartnerProjects />
       <PartnerRebates />
       <PartnerService accountId={t.account.id} />
     </Page>
