@@ -335,3 +335,4 @@ class ErasureRequest(SQLModel, table=True):
 
 # ---------------------------------------------------------------- expansion (registered here so init_db sees them)
 from app.models_ext.platform import BusinessRule, EntityEvent  # noqa: E402, F401
+from app.models_ext.stock import SkuCompatibility, StockLevel, Warehouse  # noqa: E402, F401
