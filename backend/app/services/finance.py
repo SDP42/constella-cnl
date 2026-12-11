@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 
 from app.data import catalog as C
+from app.services import rules
 
-FINANCE_COST = 0.12  # annual cost of capital tied up in receivables
-FREIGHT_PCT = 0.012
-MARGIN_FLOOR = 0.025  # pocket margin below which only the CFO can approve
+# Thresholds (cost of capital, freight, margin floor, discount limits) are configurable business rules:
+# see services/rules.py for the keys and their defaults.
 
 
 def credit_scores(accounts: pd.DataFrame, tx: pd.DataFrame, churn: pd.DataFrame | None, now: date) -> pd.DataFrame:
@@ -57,7 +57,7 @@ def nwc_simulator(dso: float, dio: float, dpo: float, annual_revenue: float, bas
     per_day = annual_revenue / 365
     released = (base_nwc - nwc) * per_day
     return {"nwc_days": round(nwc, 1), "base_nwc_days": round(base_nwc, 1), "cash_released": round(released),
-            "interest_saved": round(released * FINANCE_COST), "per_day_value": round(per_day),
+            "interest_saved": round(released * rules.get("finance.cost_of_capital")), "per_day_value": round(per_day),
             "components": {"dso": dso, "dio": dio, "dpo": dpo}}
 
 
@@ -65,8 +65,8 @@ def waterfall(list_value: float, margin_pct: float, discount_pct: float, scheme_
     gross = list_value * margin_pct
     discount = list_value * discount_pct
     rebate = list_value * scheme_rebate_pct  # back-end rebate from the brand improves pocket margin
-    freight = list_value * FREIGHT_PCT
-    credit = list_value * (1 - discount_pct) * FINANCE_COST * credit_days / 365
+    freight = list_value * rules.get("finance.freight_pct")
+    credit = list_value * (1 - discount_pct) * rules.get("finance.cost_of_capital") * credit_days / 365
     pocket = gross - discount + rebate - freight - credit
     steps = [
         {"step": "List gross margin", "value": round(gross)},
@@ -81,11 +81,11 @@ def waterfall(list_value: float, margin_pct: float, discount_pct: float, scheme_
 
 def approval_for(discount_pct: float, pocket_pct: float) -> tuple[str, bool]:
     """Returns (approver_role, auto_approve)."""
-    if pocket_pct < MARGIN_FLOOR:
+    if pocket_pct < rules.get("dealdesk.margin_floor"):
         return "cfo", False
-    if discount_pct <= 0.03:
+    if discount_pct <= rules.get("dealdesk.rep_auto_max_discount"):
         return "rep", True
-    if discount_pct <= 0.06:
+    if discount_pct <= rules.get("dealdesk.head_max_discount"):
         return "head", False
     return "cfo", False
 
