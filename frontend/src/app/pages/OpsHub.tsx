@@ -1,7 +1,7 @@
 import { AlertTriangle, Boxes, FileText, Megaphone, PackageCheck, Wrench } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { inr, pct } from '@/lib/format'
-import { Bar, Card, HScroll, Loading, Page, Reasoning, useApi } from '../kit'
+import { Bar, Card, DataBadge, HScroll, Loading, Page, Reasoning, useApi } from '../kit'
 import { DIV_COLORS_MAP } from '../theme'
 
 const STATE_TONE: Record<string, string> = { low: '#b42318', overstock: '#b45309', healthy: '#3f7d5c' }
@@ -12,12 +12,13 @@ export default function OpsHub() {
   if (!x) return <Page title="Operations hub"><Loading rows={8} /></Page>
   const low = x.inventory.filter((i: any) => i.state === 'low').length
   const over = x.inventory.filter((i: any) => i.state === 'overstock').length
+  const badge = (feed: string) => <DataBadge kind={x.provenance?.[feed]?.kind ?? 'illustrative'} source={x.provenance?.[feed]?.source} />
   return (
     <Page kicker="Supply, projects, tenders, service, co-marketing" title="Operations hub">
-      <p className="-mt-3 mb-5 rounded-xl bg-ink/[0.03] px-4 py-2 text-xs text-ink-soft">{x.note}</p>
+      <p className="-mt-3 mb-5 flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-2 text-xs text-amber-900 ring-1 ring-amber-200"><AlertTriangle className="mt-0.5 size-3.5 shrink-0" />{x.note}</p>
 
       <Card title={<span className="flex items-center gap-2"><Boxes className="size-4" />Stock-aware selling</span>}
-        sub={`${low} categories short, ${over} overstocked — recommendations shift with stock`}>
+        sub={`${low} categories short, ${over} overstocked (placeholder stock levels)`} right={badge('inventory')}>
         <HScroll>
           {x.inventory.map((i: any) => (
             <div key={i.category} className="w-56 shrink-0 rounded-2xl border border-ink/5 bg-white/80 p-4">
@@ -31,11 +32,11 @@ export default function OpsHub() {
             </div>
           ))}
         </HScroll>
-        <Reasoning how="Days of cover = units on hand ÷ average daily units sold over the last 90 days. Overstocked categories are pushed to the partners the model rates most likely to buy them; short categories are suppressed from campaigns." why="Recommending what CNL cannot ship burns trust; clearing aged stock frees working capital — CNL's binding constraint." />
+        <Reasoning how="Today the days of cover are seeded placeholders: no warehouse stock is connected. The daily sales rate is real (synthetic transactions, last 90 days), and the push targets are real model scores. Once StockSense loads stock snapshots, days of cover = units on hand ÷ average daily units sold." source={x.provenance?.inventory?.source} why="Recommending what CNL cannot ship burns trust; clearing aged stock frees working capital — CNL's binding constraint." />
       </Card>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.3fr_1fr]">
-        <Card title={<span className="flex items-center gap-2"><FileText className="size-4" />GeM & government tenders</span>} sub="Open tenders matched to the system integrators best placed to win them" pad={false}>
+        <Card title={<span className="flex items-center gap-2"><FileText className="size-4" />GeM & government tenders</span>} sub="Open tenders matched to the system integrators best placed to win them" right={badge('tenders')} pad={false}>
           <ul className="divide-y divide-ink/5">
             {x.tenders.map((t: any) => (
               <li key={t.id} className="grid gap-2 px-5 py-3 md:grid-cols-[1fr_auto]">
@@ -50,7 +51,7 @@ export default function OpsHub() {
           </ul>
         </Card>
         <div className="space-y-4">
-          <Card title={<span className="flex items-center gap-2"><PackageCheck className="size-4" />SI project tracker</span>} sub="Milestone billing for system-integration projects">
+          <Card title={<span className="flex items-center gap-2"><PackageCheck className="size-4" />SI project tracker</span>} sub="Milestone billing for system-integration projects" right={badge('projects')}>
             <div className="space-y-4">
               {x.projects.map((p: any) => (
                 <div key={p.project}>
@@ -67,7 +68,7 @@ export default function OpsHub() {
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <Card title={<span className="flex items-center gap-2"><Wrench className="size-4" />Returns & warranty signals</span>} sub="RMA rate by brand × category across the installed base" pad={false}>
+        <Card title={<span className="flex items-center gap-2"><Wrench className="size-4" />Returns & warranty signals</span>} sub="RMA rate by brand × category across the installed base" right={badge('rma')} pad={false}>
           <table className="w-full text-sm">
             <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="px-5 py-2">Line</th><th className="text-right">Installed</th><th className="text-right">RMA</th><th className="px-5">Play</th></tr></thead>
             <tbody>
@@ -82,7 +83,7 @@ export default function OpsHub() {
             </tbody>
           </table>
         </Card>
-        <Card title={<span className="flex items-center gap-2"><Megaphone className="size-4" />Co-marketing (MDF) planner</span>} sub="₹2.5 Cr of brand funds allocated where whitespace × growth is highest">
+        <Card title={<span className="flex items-center gap-2"><Megaphone className="size-4" />Co-marketing (MDF) planner</span>} sub="₹2.5 Cr of brand funds allocated where whitespace × growth is highest" right={badge('mdf')}>
           <div className="space-y-2.5">
             {x.mdf.map((m: any) => (
               <div key={m.brand} className="grid grid-cols-[110px_1fr_auto] items-center gap-3 text-sm">
