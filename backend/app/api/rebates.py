@@ -62,7 +62,19 @@ def mine(s: Session = Depends(get_session), p: Principal = Depends(current_princ
         raise HTTPException(403, "partner workspace only")
     ids = {p.account_id}
     claims = s.exec(select(RebateClaim).where(RebateClaim.account_id == p.account_id)).all()
-    return {"running": R.accruals(s, ids), "unclaimed": R.missed(s, ids), "claims": [c.model_dump() for c in claims]}
+    schemes = R.load_schemes(s)
+    running = R.accruals(s, ids)
+    have = {r["scheme_id"] for r in running}
+    start, end = R.quarter_of(R.state.now.date())
+    for sc in schemes:  # schemes with no purchase yet this quarter: show the distance to the first slab
+        if sc["id"] not in have and sc["slabs"]:
+            thr, rate = sc["slabs"][0]
+            running.append({"scheme_id": sc["id"], "scheme": sc["name"], "brand": sc["brand"], "account_id": p.account_id,
+                            "period_start": start, "period_end": end, "running": True, "turnover": 0, "rate": 0.0,
+                            "accrued": 0, "next_threshold": thr, "next_rate": rate, "gap_to_next": round(thr),
+                            "gain_at_next": round(thr * rate), "is_synthetic": sc.get("is_synthetic", True)})
+    return {"running": running, "unclaimed": R.missed(s, ids), "claims": [c.model_dump() for c in claims],
+            "slabs": {sc["id"]: sc["slabs"] for sc in schemes}}
 
 
 @router.get("/claims")

@@ -4,6 +4,7 @@ import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { inr, pct } from '@/lib/format'
 import { Card, Empty, Loading, useApi } from '../kit'
+import { SlabMeter } from '../viz'
 
 /** Partner's own scheme progress, unclaimed rebates (one-click claim) and claim status. */
 export function PartnerRebates() {
@@ -30,8 +31,12 @@ export function PartnerRebates() {
           </div>
           <div>
             <p className="label mb-2">This quarter so far</p>
-            {x.running.length === 0 ? <Empty>No scheme purchases this quarter yet.</Empty> : x.running.map((a: any) => (
-              <div key={a.scheme_id} className="mb-2 text-sm"><b>{a.brand}</b>: {inr(a.turnover)} · {pct(a.rate, 1)} rebate{a.gap_to_next ? <span className="text-xs text-ink-soft"> · {inr(a.gap_to_next)} more unlocks {pct(a.next_rate, 1)}</span> : <span className="text-xs text-spec-svc"> · top slab</span>}</div>))}
+            {x.running.length === 0 ? <Empty>No active schemes.</Empty> : x.running.map((a: any) => (
+              <div key={a.scheme_id} className="mb-3 text-sm">
+                <div className="flex items-baseline justify-between gap-2"><b>{a.brand}</b><span className="num text-xs">{inr(a.turnover)} · {pct(a.rate, 1)}</span></div>
+                <div className="mt-1.5"><SlabMeter turnover={a.turnover} slabs={x.slabs?.[a.scheme_id] ?? []} /></div>
+                <p className="text-xs text-ink-soft">{a.gap_to_next ? `${inr(a.gap_to_next)} more unlocks ${pct(a.next_rate, 1)} (≈ ${inr(a.gain_at_next)})` : 'Top slab reached'}</p>
+              </div>))}
           </div>
         </div>
       )}
