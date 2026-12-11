@@ -305,7 +305,13 @@ def shortages(s: Session, limit: int = 30) -> dict[str, Any]:
                 b["opportunities"] += 1
                 b["value"] += o.est_value / max(1, len(o.categories))
     blocked_list = sorted(blocked.values(), key=lambda x: -x["value"])
-    return {"short": short[:limit], "short_total": len(short),
+    hubs: dict[str, dict[str, Any]] = {}
+    for x in lv:  # state mix per hub, for the hub health chart
+        h = hubs.setdefault(x["warehouse"], {"warehouse": x["warehouse"], "region": x["region"], "out": 0, "low": 0,
+                                             "healthy": 0, "overstock": 0, "no_recent_demand": 0, "none": 0, "free_units": 0})
+        h[x["state"]] += 1
+        h["free_units"] += x["free"]
+    return {"short": short[:limit], "short_total": len(short), "hubs": sorted(hubs.values(), key=lambda h: h["warehouse"]),
             "network_out_skus": sorted(k for k, v in net.items() if v == 0),
             "blocked": [{**b, "value": round(b["value"])} for b in blocked_list[:limit]],
             "blocked_value": round(sum(b["value"] for b in blocked_list)),

@@ -2,6 +2,7 @@ import { PackageSearch, PackageX, Warehouse } from 'lucide-react'
 import { useState } from 'react'
 import { inr, pct } from '@/lib/format'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, Stat, useApi } from '../kit'
+import { Ring, StackBar, TONES } from '../viz'
 
 const TONE: Record<string, string> = { out: 'bg-red-50 text-red-700', low: 'bg-amber-50 text-amber-800', healthy: 'bg-emerald-50 text-emerald-800', overstock: 'bg-sky-50 text-sky-800', no_recent_demand: 'bg-ink/5 text-ink-soft', none: 'bg-ink/5 text-ink-soft' }
 const STATES = ['', 'out', 'low', 'healthy', 'overstock', 'no_recent_demand']
@@ -42,6 +43,26 @@ export default function Stock() {
         <Stat label="Pipeline blocked by stock" value={inr(x.blocked_value)} sub="open opportunities whose quoted SKU is out everywhere" icon={<PackageSearch className="size-4" />} />
         <Stat label="SKUs out across the network" value={x.network_out_skus.length} sub="no free unit in any hub" icon={<Warehouse className="size-4" />} />
       </div>
+
+      {x.hubs?.length > 0 && (
+        <Card className="mt-4" title="Hub health" sub="Share of each hub's SKUs with healthy cover, and the full state mix">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {x.hubs.map((h: any) => {
+              const n = h.out + h.low + h.healthy + h.overstock + h.no_recent_demand + h.none
+              const ok = h.healthy / Math.max(1, n)
+              return (
+                <div key={h.warehouse} className="rounded-2xl bg-gradient-to-br from-white to-pearl p-4 ring-1 ring-ink/5">
+                  <Ring value={ok} color={ok > 0.5 ? TONES.sage : ok > 0.35 ? TONES.gold : TONES.terracotta} label={h.warehouse.replace('WH-', '')} sub={`${h.region} · ${h.free_units.toLocaleString('en-IN')} free units`} />
+                  <div className="mt-3"><StackBar parts={[
+                    { label: 'Out', value: h.out, color: TONES.danger }, { label: 'Low', value: h.low, color: TONES.goldFill },
+                    { label: 'Healthy', value: h.healthy, color: TONES.sage }, { label: 'Overstock', value: h.overstock, color: TONES.slate },
+                    { label: 'No demand', value: h.no_recent_demand + h.none, color: TONES.stone }]} legend /></div>
+                </div>
+              )
+            })}
+          </div>
+        </Card>
+      )}
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <Card title="Shortages and their validated substitutes" sub="Click a row to see what could replace it" pad={false}>
