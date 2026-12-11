@@ -400,8 +400,11 @@ def compose(body: ComposeIn, s: Session = Depends(get_session), p: Principal = D
         ann_lines.append({"category": x["category"], "label": spec["label"], "qty": qty, "annual": round(annual),
                           "margin_pct": spec["margin"], "period_months": spec["recurring"]})
     headroom = max(0.0, acc.credit_limit - acc.credit_used)
-    return {"account": {"id": acc.id, "name": acc.name, "credit_headroom": headroom}, "solution": sol,
-            "lines": lines, "annuity": ann_lines,
+    from app.services import stock as stock_svc
+
+    stock_check = stock_svc.check_bom(s, lines, acc.region)  # StockSense: adds sku/availability/substitute to lines
+    return {"account": {"id": acc.id, "name": acc.name, "region": acc.region, "credit_headroom": headroom}, "solution": sol,
+            "lines": lines, "annuity": ann_lines, "stock": stock_check,
             "totals": {"hardware": round(total), "gross_profit": round(gp), "gp_pct": round(gp / max(1, total), 4),
                        "arr": round(arr), "three_year_value": round(total + 3 * arr),
                        "fits_credit": total <= headroom,
