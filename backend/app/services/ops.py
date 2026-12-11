@@ -8,7 +8,7 @@ from typing import Any
 from sqlmodel import Session, select
 
 from app.data import catalog as C
-from app.models import OPEN_STATUSES, Account, Opportunity, OpportunityEvent, OppStatus, SalesRep
+from app.models import OPEN_STATUSES, Account, OppKind, Opportunity, OpportunityEvent, OppStatus, SalesRep
 from app.routing.engine import ESCALATION_LABELS, Router, cost_of_delay, sla_due
 from app.state import state
 
@@ -162,3 +162,29 @@ def sla_sweep(s: Session) -> list[dict[str, Any]]:
 
 def now_iso() -> datetime:
     return state.now
+
+
+def create_routed_opportunity(s: Session, acc: Account, *, title: str, kind: OppKind, categories: list[str],
+                              est_value: float, est_margin: float, probability: float, why: list[str], actor: str,
+                              origin: str, est_annuity: float = 0.0, extra: dict[str, Any] | None = None) -> Opportunity:
+    """Create an opportunity from a feature (ServicePulse, ChannelGuard, ...) and route it like any detected one:
+    lead rep + assists from the router, SLA clock started, automations fired. Caller commits."""
+    from app.services import automation
+
+    o = Opportunity(account_id=acc.id, title=title, kind=kind, categories=categories, est_value=round(est_value, -2),
+                    est_margin=round(est_margin, -1), est_annuity=round(est_annuity, -2), probability=round(probability, 3),
+                    score=round(probability * est_value * (est_margin / max(1.0, est_value)), 2),
+                    explanation={"why": why, "origin": origin, **(extra or {}),
+                                 "divisions": sorted({C.CATEGORIES[c]["div"] for c in categories if c in C.CATEGORIES})},
+                    created_at=state.now, in_holdout=acc.in_holdout)
+    s.add(o)
+    s.flush()
+    route = make_router(s).route({"account_id": acc.id, "categories": categories, "kind": kind.value, "est_value": o.est_value})
+    o.lead_rep_id, o.lead_division, o.assists = route["lead_rep_id"], route["lead_division"], route["assists"]
+    o.explanation = {**o.explanation, "routing": route["routing"]}
+    o.status, o.assigned_at, o.due_by = OppStatus.ASSIGNED, state.now, sla_due(state.now, accepted=False)
+    add_event(s, o, actor, "detected", f"Opportunity created by {origin}")
+    lead = s.get(SalesRep, o.lead_rep_id) if o.lead_rep_id else None
+    add_event(s, o, "Router", "assigned", f"Assigned to {lead.name if lead else '—'} ({o.lead_division})")
+    automation.fire(s, "opp_created", o)
+    return o
