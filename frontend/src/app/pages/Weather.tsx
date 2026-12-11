@@ -71,15 +71,19 @@ export default function Weather() {
         <>
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="feature mb-5 flex flex-wrap items-center gap-4 rounded-[18px] p-5">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-polaris">Today’s outlook</span>
-            <p className="text-lg">{regs.filter((r) => r.sky === 'sunny' || r.sky === 'partly').length} of {regs.length} regions fair.
-              {worst && <> Worst in the <b>{worst.region}</b>: {SKY[worst.sky].label.toLowerCase()}, {worst.slipping} deals worth {inr(worst.slip_value)} slipping.</>}</p>
+            <p className="text-lg">{regs.length === 1 && worst
+              ? <>Your region, the <b>{worst.region}</b>, is {SKY[worst.sky].label.toLowerCase()}: {worst.slipping} deals worth {inr(worst.slip_value)} need attention.</>
+              : <>{regs.filter((r) => r.sky === 'sunny' || r.sky === 'partly').length} of {regs.length} regions fair.
+              {worst && <> Worst in the <b>{worst.region}</b>: {SKY[worst.sky].label.toLowerCase()}, {worst.slipping} deals worth {inr(worst.slip_value)} slipping.</>}</>}</p>
           </motion.div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div className={`grid gap-4 ${regs.length >= 4 ? 'md:grid-cols-2 xl:grid-cols-4' : regs.length === 3 ? 'md:grid-cols-3' : regs.length === 2 ? 'md:grid-cols-2' : ''}`}>
             {regs.map((r, i) => {
               const k = SKY[r.sky]
               return (
                 <motion.div key={r.region} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}
-                  className="pane relative overflow-hidden p-5" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${k.tone}1f, transparent 60%), linear-gradient(180deg,#151a38,#0e1128)` }}>
+                  className="pane @container relative overflow-hidden p-5" style={{ background: `radial-gradient(120% 80% at 50% 0%, ${k.tone}1f, transparent 60%), linear-gradient(180deg,#151a38,#0e1128)` }}>
+                  <div className="grid gap-6 @3xl:grid-cols-[minmax(260px,1fr)_minmax(0,1.6fr)] @3xl:items-start">
+                  <div>
                   <div className="flex items-start justify-between">
                     <div>
                       <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-dust">{r.region}</p>
@@ -94,17 +98,19 @@ export default function Weather() {
                     <div><dt className="text-[10px] uppercase tracking-wider text-dust">Rain</dt><dd className="num mt-0.5 text-sm">{pct(r.rain, 0)}</dd></div>
                     <div><dt className="text-[10px] uppercase tracking-wider text-dust" title="Competitor quotes heard in the last 60 days">Wind</dt><dd className="num mt-0.5 whitespace-nowrap text-sm">{r.wind}</dd></div>
                   </dl>
+                  </div>
                   {r.storms.length > 0 && (
-                    <div className="mt-3 space-y-1">
+                    <div className="mt-3 space-y-1 @3xl:mt-0 @3xl:rounded-2xl @3xl:border @3xl:border-star/[0.06] @3xl:bg-star/[0.02] @3xl:p-4">
                       <p className="label">Deals in the storm</p>
                       {r.storms.map((s: any) => (
-                        <button key={s.id} onClick={() => setOpen(s.id)} className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-star/[0.05]">
+                        <button key={s.id} onClick={() => setOpen(s.id)} className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-star/[0.05] @3xl:py-2.5 @3xl:text-sm">
                           <span className="min-w-0 truncate">{s.account}<span className="block truncate text-[10.5px] text-dust">{s.why}</span></span>
                           <span className="num shrink-0 text-polaris">{inr(s.value)}</span>
                         </button>
                       ))}
                     </div>
                   )}
+                  </div>
                 </motion.div>
               )
             })}

@@ -15,18 +15,19 @@ function Nwc() {
   const [dpo, setDpo] = useState(55)
   const d = useApi<any>(['nwc', dso, dio, dpo], `/api/bi/nwc?dso=${dso}&dio=${dio}&dpo=${dpo}`, { placeholderData: (p: any) => p })
   const x = d.data
+  if (d.isError) return null // company-wide finance: only seats with finance access see it
   return (
-    <Card title="Working-capital simulator" sub="Calibrated to CNL's disclosed 45 net working-capital days (H1 FY27)">
-      <div className="grid gap-6 md:grid-cols-[1fr_220px]">
-        <div className="space-y-5">
+    <Card className="mt-4" title="Working-capital simulator" sub="Calibrated to CNL's disclosed 45 net working-capital days (H1 FY27)">
+      <div className="grid gap-6 lg:grid-cols-[1fr_300px] lg:items-center">
+        <div className="grid gap-6 md:grid-cols-3">
           {[['Debtor days (DSO)', dso, setDso], ['Inventory days (DIO)', dio, setDio], ['Creditor days (DPO)', dpo, setDpo]].map(([l, v, set]: any) => (
             <div key={l}>
-              <div className="mb-2 flex justify-between text-sm"><span>{l}</span><span className="num font-medium">{v} d</span></div>
+              <div className="mb-3 flex items-baseline justify-between gap-3 text-sm"><span className="text-dust">{l}</span><span className="num text-2xl font-semibold text-star">{v}<span className="text-sm text-dust"> d</span></span></div>
               <Slider value={[v]} min={10} max={120} step={1} onValueChange={(vv) => set(vv[0])} aria-label={l} />
             </div>
           ))}
         </div>
-        {x && (
+        {!x ? <Loading rows={3} /> : (
           <div className="flex flex-col justify-center rounded-2xl feature p-5 text-star">
             <p className="font-mono text-[11px] uppercase tracking-widest text-star/60">Net working capital</p>
             <p className="num mt-1 text-4xl font-semibold">{x.nwc_days} <span className="text-lg text-star/60">days</span></p>
@@ -89,11 +90,12 @@ export default function CreditCash() {
               </table>
             </Card>
           </div>
-          <div className="mt-4 grid gap-4 xl:grid-cols-[1.3fr_1fr]">
+          <Nwc />
+          <div className="mt-4">
             <Card title={`Collections worklist${user.role === 'rep' ? ' — your territory' : ''}`} sub="Ranked by overdue × (1 + churn risk): chase what is both large and likely to walk away" pad={false}>
               {!wl.data ? <div className="p-5"><Loading /></div> : (
-                <ul className="divide-y divide-ink/5">
-                  {wl.data.slice(0, 10).map((w) => (
+                <ul className="grid divide-star/[0.05] lg:grid-cols-2 lg:[&>li:nth-child(odd)]:border-r lg:[&>li]:border-b [&>li]:border-star/[0.05]">
+                  {wl.data.slice(0, 12).map((w) => (
                     <li key={w.account_id} className="grid grid-cols-[1fr_auto] items-center gap-3 px-5 py-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2"><span className="font-medium">{w.name}</span><span className="rounded-full px-1.5 text-[10px] font-semibold text-white" style={{ background: GRADE_COLOR[w.grade] }}>{w.grade}</span></div>
@@ -106,7 +108,6 @@ export default function CreditCash() {
               )}
               <div className="px-5 pb-4"><Reasoning how="Receivable ≈ monthly spend × payment days ÷ 30; overdue = the share beyond 45-day standard terms. Actions escalate from WhatsApp reminder to early-payment discount to order hold." why="CNL's debtor days rose from ~50 to ~79 over two years (Screener). Collections that run from a ranked list recover more cash with the same team." /></div>
             </Card>
-            <Nwc />
           </div>
         </>
       )}
