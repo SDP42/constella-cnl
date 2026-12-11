@@ -14,7 +14,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session
 
-from app.api import accounts, agent, automation, finance, geo, insights, labs, opportunities, platform
+from app.api import accounts, agent, automation, finance, geo, governance, insights, labs, opportunities, platform
 from app.core.config import get_settings
 from app.core.db import engine, init_db
 from app.core import respcache
@@ -35,7 +35,10 @@ async def lifespan(_: FastAPI):
     else:
         init_db()
         await asyncio.to_thread(pipeline.warm)
-    from app.services import scheduler
+    from app.services import rules, scheduler
+
+    with Session(engine) as s:
+        rules.ensure_defaults(s)  # databases made before business rules existed get today's defaults
 
     if settings.lite:
         # small hosts (0.1 CPU): compute the heavy pages once, one at a time, before users ask for them
@@ -191,6 +194,7 @@ app.include_router(insights.router)
 app.include_router(finance.router)
 app.include_router(labs.router)
 app.include_router(geo.router)
+app.include_router(governance.router)
 
 
 @app.get("/api/health", tags=["platform"])

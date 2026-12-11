@@ -100,6 +100,9 @@ def build(verbose: bool = True) -> dict[str, Any]:
         from app.services import automation
 
         automation.seed_rules(s)
+        from app.services import rules
+
+        rules.ensure_defaults(s)
         fresh = s.exec(select(Opportunity).where(Opportunity.created_at > settings.demo_now - timedelta(days=3),
                                                  Opportunity.in_holdout == False)).all()  # noqa: E712
         for o in fresh:
