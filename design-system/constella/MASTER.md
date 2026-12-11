@@ -1,3 +1,50 @@
+# Constella — Design System (MASTER, v6 "The Observatory")
+
+> v6 supersedes everything below. Chosen 2026-12-11 after studying 20+ of the owner's own SDP42 projects (OHMEN,
+> FleetPulse, OpsDesk, Vyapar, Grip Guild, Elevate, stadium portfolio, guestexperience, driftward, isacaps, parallel,
+> agentx, east-coast-freight-desk…). Their shared level: one creative north star that is the product, the brand and the
+> UI; named rules; signature instrument components; a cinematic 3D landing; grotesk display + italic serif accents.
+
+## Creative North Star: "Every partner is a star."
+CNL's partner network is a night sky and Constella is the observatory.
+- **Brightness (magnitude)** = 12-month spend. **Spectrum** = the partner's division mix.
+- **Absorption lines** (dark gaps in the spectrum) = divisions the partner buys elsewhere: the wallet gap.
+- **A constellation** = a solution: products joined into one integrated offer.
+- **Morning brief** = three stars worth your time today. **Impact twin** = the sky before and after.
+
+## Colour
+| Token | Hex | Role |
+|---|---|---|
+| sky / void | `#070918` / `#05061a` | ground |
+| dome / dome-2 / dome-3 | `#0e1128` / `#151a38` / `#1c2246` | surfaces (opaque; no glass on content) |
+| star | `#ece4d6` | text (starlight ivory) |
+| dust | `#aba6bc` | secondary text (≥ 7:1 on sky) |
+| **polaris** | `#f6c66b` | the one accent: primary action, focus, "the thing you are looking at" |
+| ice | `#8fb8ff` | selection, info, synthetic-data badge |
+| good / caution / alert | `#5fddb8` / `#ffb45e` / `#ff6b7a` | state |
+
+**Stellar classes (divisions):** EB `#7c9bff` · HON `#f6c66b` · FMSG `#ff8a65` · FMCT `#c39bff` · SVC `#5fddb8`.
+
+Implementation note: Tailwind's `white` is re-pointed to the dome surface and `ink` to starlight, so `bg-white`
+is a panel and `text-ink` is ivory everywhere.
+
+## Type
+Instrument Sans (UI + display, 600, −0.045em at display sizes) · **Instrument Serif italic** for one accent word per
+heading (page titles accent their last word in polaris) · JetBrains Mono for every figure, ID and label.
+
+## Named rules
+- **The Starlight Rule.** Only data glows (stars, status dots, the active nav star). Panels never glow.
+- **The Spectrum Rule.** Division colours appear only for divisions.
+- **No grids, no glass on content, no stripes.** Texture is star dust only (body::before, drifting, off under reduced motion).
+- **Honest data.** Synthetic/illustrative badges stay on every screen; neutral wording (never "fraud").
+
+## Motion
+Focus-pull reveals (blur 6px → 0, rise 18px, 0.7s expo-out) on every card; page titles rise word by word; route change
+is a focus pull; nav active state is a sprung polaris pill; counts roll up when seen; ZoomPan on diagrams; Lenis +
+GSAP only on the landing. `MotionConfig reducedMotion="user"` everywhere.
+
+---
+
 # Constella — Design System (MASTER, v4 "Night Atlas · Stone & Gold")
 
 > v4 supersedes v3 below. Chosen after user feedback (no grids, no Bauhaus/retro, no glass prism, "realistic").
