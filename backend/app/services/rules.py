@@ -64,6 +64,11 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                                    "description": "A claim within this share of the recomputed accrual counts as matching"},
     "rebate.lookback_quarters": {"value": 2, "unit": "quarters", "min": 1, "max": 8,
                                  "description": "Closed quarters checked for eligible but unclaimed rebates"},
+    "channel.duplicate_threshold": {"value": 0.72, "unit": "similarity 0-1", "min": 0.3, "max": 0.99,
+                                    "description": "Registrations this similar to another partner's are sent to "
+                                                   "conflict review"},
+    "channel.protection_days": {"value": 90, "unit": "days", "min": 7, "max": 365,
+                                "description": "Deal protection granted to an approved registration"},
 }
 
 _cache: dict[str, list[BusinessRule]] | None = None
