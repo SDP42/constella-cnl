@@ -47,6 +47,19 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                                    "description": "Free stock above this many days of demand is flagged overstock"},
     "stock.transfer_days": {"value": 3, "unit": "days", "min": 0, "max": 30,
                             "description": "Assumed lead time to move stock between regional hubs"},
+    "service.standard_warranty_months": {"value": 12, "unit": "months", "min": 0, "max": 120,
+                                         "description": "Standard warranty term used to ESTIMATE warranty end when no "
+                                                        "warranty date is recorded"},
+    "service.warranty_alert_days": {"value": 90, "unit": "days", "min": 7, "max": 365,
+                                    "description": "Warranties ending within this many days (or ended within it) "
+                                                   "raise an AMC opportunity"},
+    "service.replacement_age_years": {"value": 5, "unit": "years", "min": 1, "max": 15,
+                                      "description": "Installed hardware older than this is a replacement candidate"},
+    "service.amc_probability": {"value": 0.35, "unit": "ratio", "min": 0.01, "max": 0.95,
+                                "description": "Assumed win probability for AMC and replacement offers "
+                                               "(no trained model for service yet)"},
+    "service.ticket_overdue_days": {"value": 7, "unit": "days", "min": 1, "max": 60,
+                                    "description": "An open ticket older than this is flagged unresolved"},
 }
 
 _cache: dict[str, list[BusinessRule]] | None = None
