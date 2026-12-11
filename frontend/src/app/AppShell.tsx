@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, BarChart3, Boxes, FastForward, Menu, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
+  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
   BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -15,6 +15,8 @@ import { homeFor, useAuth, type Role } from '@/lib/auth'
 import { MorningBrief } from './MorningBrief'
 import { useStickyColumns } from './stickyColumns'
 import { Copilot } from './Copilot'
+import { SEAT_ORDER, SEATS } from './relay/engine'
+import { useSwitchSeat } from './relay/seatSwitch'
 
 const ROLE_TONE: Record<Role, string> = { rep: '#7c9bff', head: '#f6c66b', architect: '#c39bff', steward: '#5fddb8', partner: '#ff8a65' }
 
@@ -23,6 +25,8 @@ const NAV: { group: string; items: NavItem[] }[] = [
   { group: 'Work', items: [
     { to: '/app/inbox', label: 'Mission inbox', icon: <Inbox className="size-4" />, roles: ['rep', 'head', 'architect'] },
     { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
+    { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
+    { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/accounts', label: 'Account twins', icon: <Building2 className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/channel', label: 'ChannelGuard', icon: <Swords className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
@@ -73,6 +77,10 @@ export function AppShell() {
   const [bell, setBell] = useState(false)
   const [keys, setKeys] = useState(false)
   const [drawer, setDrawer] = useState(false)
+  const [seats, setSeats] = useState(false)
+  const switchSeat = useSwitchSeat()
+  const waiting = useQuery({ queryKey: ['waiting', user.role], queryFn: () => api<any[]>('/api/dealdesk/requests'), enabled: user.role === 'head', refetchInterval: 15_000 })
+  const pending = (waiting.data ?? []).filter((r: any) => r.status === 'pending').length
   const inbox = useQuery({ queryKey: ['bell'], queryFn: () => api('/api/automation/outbox?limit=30'), refetchInterval: 20_000 })
   const mine = (inbox.data ?? []).filter((o: any) => o.channel === 'in_app' || o.to === user.name).slice(0, 12)
   const meta = useQuery({ queryKey: ['meta'], queryFn: () => api('/api/meta'), refetchInterval: 15_000 })
@@ -108,7 +116,7 @@ export function AppShell() {
   const initials = user.name.split(' ').map((w) => w[0]).join('')
   const outlet = useOutlet()
   const reduce = useReducedMotion()
-  useEffect(() => { setDrawer(false); setBell(false) }, [loc.pathname])
+  useEffect(() => { setDrawer(false); setBell(false); setSeats(false) }, [loc.pathname])
 
   const navList = (idPrefix: string) => (
     <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 [scrollbar-width:thin]" aria-label="Workspace" data-lenis-prevent>
@@ -197,6 +205,34 @@ export function AppShell() {
                 <FastForward className="size-3.5" />24h
               </button>
             )}
+            <div className="relative">
+              <button onClick={() => setSeats((v) => !v)} aria-label="Switch seat" aria-expanded={seats} className="btn-ghost flex h-10 items-center gap-2 rounded-full pl-1.5 pr-3 text-xs font-medium">
+                <span className="grid size-7 place-items-center rounded-full text-[10px] font-bold text-void" style={{ background: tone }}>{initials}</span>
+                <span className="hidden md:inline">Switch seat</span><Users className="size-3.5 text-dust" />
+                {pending > 0 && <span className="num rounded-full bg-polaris px-1.5 text-[10px] font-bold text-void" title="Requests waiting for your approval">{pending}</span>}
+              </button>
+              <AnimatePresence>
+                {seats && (
+                  <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: 0.2, ease: EASE }}
+                    className="absolute right-0 top-12 z-40 w-[300px] origin-top-right rounded-[18px] border border-star/10 bg-[#121634] p-2 shadow-2xl">
+                    <p className="px-3 pb-1 pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-dust">Sit in another seat</p>
+                    {SEAT_ORDER.map((k, i) => {
+                      const st = SEATS[k]
+                      const me = st.name === user.name
+                      return (
+                        <motion.button key={k} disabled={me} onClick={() => switchSeat(k, loc.pathname.startsWith('/app/relay') ? '/app/relay' : undefined)}
+                          initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }}
+                          className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left hover:bg-star/[0.05] disabled:opacity-100">
+                          <span className="grid size-8 place-items-center rounded-full text-[10px] font-bold text-void" style={{ background: st.tone, boxShadow: me ? `0 0 14px ${st.tone}` : undefined }}>{st.name.split(' ').map((w) => w[0]).join('')}</span>
+                          <span className="min-w-0 flex-1"><span className="block truncate text-sm font-medium">{st.name}{me && <span className="ml-1.5 text-[10px] text-polaris">you</span>}</span><span className="block truncate text-[11px] text-dust">{st.title}</span></span>
+                        </motion.button>
+                      )
+                    })}
+                    {user.role !== 'partner' && <button onClick={() => nav('/app/relay')} className="mt-1 w-full rounded-xl border border-polaris/25 px-3 py-2 text-xs font-medium text-polaris hover:bg-polaris/10">Watch requests travel between seats →</button>}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
             <div className="relative">
               <button onClick={() => setBell((v) => !v)} aria-label="Notifications" aria-expanded={bell} className="relative grid size-10 place-items-center btn-ghost rounded-full hover:text-polaris">
                 <Bell className="size-4" />{mine.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-polaris text-[9px] font-bold text-void ring-2 ring-sky">{mine.length}</span>}
