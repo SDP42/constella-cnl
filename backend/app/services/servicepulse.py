@@ -16,7 +16,6 @@ from __future__ import annotations
 from datetime import date, timedelta
 from typing import Any
 
-import pandas as pd
 from sqlmodel import Session, select
 
 from app.data import catalog as C
@@ -39,113 +38,121 @@ def warranty(a: InstalledAsset) -> tuple[date, str]:
     return _add_months(a.installed_on, int(rules.get("service.standard_warranty_months"))), "estimated"
 
 
-def _assets(s: Session, account_ids: set[int] | None) -> pd.DataFrame:
-    q = select(InstalledAsset).where(InstalledAsset.category.in_(list(C.ANNUITY_FOR)))
+def _assets(s: Session, account_ids: set[int] | None) -> list[dict[str, Any]]:
+    """Installed units in categories that have a service plan, with effective warranty end and its basis.
+    Plain dicts, not a DataFrame: candidates group ~thousands of rows into ~thousands of small groups, where pandas'
+    per-group overhead dominated (16-18 s at Render's 0.1 CPU)."""
+    ia = InstalledAsset
+    q = (select(ia.id, ia.account_id, ia.category, ia.installed_on, ia.qty, ia.warranty_end)
+         .where(ia.category.in_(list(C.ANNUITY_FOR))))
     if account_ids is not None:
-        q = q.where(InstalledAsset.account_id.in_(list(account_ids)))
-    rows = []
-    for a in s.exec(q).all():
-        end, basis = warranty(a)
-        rows.append({**a.model_dump(), "warranty_end_eff": end, "warranty_basis": basis})
-    return pd.DataFrame(rows)
+        q = q.where(ia.account_id.in_(list(account_ids)))
+    months = int(rules.get("service.standard_warranty_months"))
+    return [{"id": i, "account_id": aid, "category": cat, "installed_on": inst, "qty": qty,
+             "warranty_end_eff": w_end or _add_months(inst, months), "warranty_basis": "recorded" if w_end else "estimated"}
+            for i, aid, cat, inst, qty, w_end in s.exec(q).all()]
 
 
 def _covered(s: Session, account_ids: set[int] | None) -> set[tuple[int, str]]:
     """(account, plan category) pairs with a service-plan purchase in the last 12 months."""
     since = state.now.date() - timedelta(days=365)
     q = select(Transaction.account_id, Transaction.category).where(Transaction.category.in_(list(RECURRING_CATS)),
-                                                                   Transaction.tx_date > since)
+                                                                   Transaction.tx_date > since).distinct()
     if account_ids is not None:
         q = q.where(Transaction.account_id.in_(list(account_ids)))
     return set(s.exec(q).all())
 
 
-def _open_tickets(s: Session, account_ids: set[int] | None) -> pd.DataFrame:
-    q = select(ServiceTicket).where(ServiceTicket.status != "resolved")
+def _open_tickets(s: Session, account_ids: set[int] | None) -> list[tuple[int, Any]]:
+    """(asset_id, opened_at) for every open ticket."""
+    q = select(ServiceTicket.asset_id, ServiceTicket.opened_at).where(ServiceTicket.status != "resolved")
     if account_ids is not None:
         q = q.where(ServiceTicket.account_id.in_(list(account_ids)))
-    return pd.DataFrame([t.model_dump() for t in s.exec(q).all()])
+    return list(s.exec(q).all())
 
 
 def candidates(s: Session, account_ids: set[int] | None = None, kind: str | None = None) -> list[dict[str, Any]]:
     today = state.now.date()
     window = int(rules.get("service.warranty_alert_days"))
-    age_limit = int(rules.get("service.replacement_age_years")) * 365
+    age_years = int(rules.get("service.replacement_age_years"))
     prob = float(rules.get("service.amc_probability"))
-    overdue_days = int(rules.get("service.ticket_overdue_days"))
-    df = _assets(s, account_ids)
-    if df.empty:
+    overdue_cut = today - timedelta(days=int(rules.get("service.ticket_overdue_days")))
+    std_months = int(rules.get("service.standard_warranty_months"))
+    assets = _assets(s, account_ids)
+    if not assets:
         return []
     covered = _covered(s, account_ids)
-    tickets = _open_tickets(s, account_ids)
+    tickets: dict[int, list[date]] = {}
+    for asset_id, opened in _open_tickets(s, account_ids):
+        tickets.setdefault(asset_id, []).append(opened.date())
     names = {a.id: (a.name, a.city, a.region) for a in s.exec(select(Account)).all()}
     open_opps = {(o.account_id, o.explanation.get("service_key"))
                  for o in s.exec(select(Opportunity).where(Opportunity.status.in_([x.value for x in OPEN_STATUSES]))).all()
                  if o.explanation.get("origin") == "ServicePulse"}
+    groups: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    for a in assets:
+        groups.setdefault((a["account_id"], a["category"]), []).append(a)
+    lo, hi = today - timedelta(days=window), today + timedelta(days=window)
+    old_cut = today - timedelta(days=age_years * 365)
     out: list[dict[str, Any]] = []
-    for (aid, cat), g in df.groupby(["account_id", "category"]):
+    for (aid, cat), g in groups.items():
         plan = C.ANNUITY_FOR[cat]
         pspec, cspec = C.CATEGORIES[plan], C.CATEGORIES[cat]
-        tk = tickets[tickets["account_id"] == aid] if not tickets.empty else tickets
-        n_open = 0 if tk.empty else len(tk[tk["asset_id"].isin(g["id"])])
-        n_overdue = 0 if tk.empty else int((pd.to_datetime(tk[tk["asset_id"].isin(g["id"])]["opened_at"]).dt.date
-                                            < today - timedelta(days=overdue_days)).sum())
-        name, city, region = names.get(int(aid), ("", "", ""))
-        base = {"account_id": int(aid), "account": name, "city": city, "region": region, "category": cat,
+        opened = [d for a in g for d in tickets.get(a["id"], [])]
+        n_open, n_overdue = len(opened), sum(1 for d in opened if d < overdue_cut)
+        name, city, region = names.get(aid, ("", "", ""))
+        base = {"account_id": aid, "account": name, "city": city, "region": region, "category": cat,
                 "category_label": cspec["label"], "open_tickets": n_open, "overdue_tickets": n_overdue}
         # AMC: warranty ending (or just ended) inside the window, and no plan bought in 12 months
-        lo, hi = today - timedelta(days=window), today + timedelta(days=window)
-        exp = g[(g["warranty_end_eff"] >= lo) & (g["warranty_end_eff"] <= hi)]
-        if (kind in (None, "amc")) and not exp.empty and (int(aid), plan) not in covered:
-            units = int(exp["qty"].sum())
+        exp = [a for a in g if lo <= a["warranty_end_eff"] <= hi]
+        if kind in (None, "amc") and exp and (aid, plan) not in covered:
+            units = sum(a["qty"] for a in exp)
             annual = units * pspec["price"] * 12 / pspec["recurring"]
             key = f"amc:{cat}"
-            reasons = [f"{units} unit(s) of {cspec['label']} have warranty ending between {exp['warranty_end_eff'].min()} "
-                       f"and {exp['warranty_end_eff'].max()}",
+            w_lo, w_hi = min(a["warranty_end_eff"] for a in exp), max(a["warranty_end_eff"] for a in exp)
+            reasons = [f"{units} unit(s) of {cspec['label']} have warranty ending between {w_lo} and {w_hi}",
                        f"No {pspec['label']} bought in the last 12 months"]
-            basis = "recorded" if (exp["warranty_basis"] == "recorded").all() else "estimated"
+            basis = "recorded" if all(a["warranty_basis"] == "recorded" for a in exp) else "estimated"
             if basis == "estimated":
-                reasons.append(f"Warranty dates are ESTIMATED from the standard {int(rules.get('service.standard_warranty_months'))}"
+                reasons.append(f"Warranty dates are ESTIMATED from the standard {std_months}"
                                "-month term (no recorded warranty date)")
             if n_open:
                 reasons.append(f"{n_open} open service ticket(s) on this equipment ({n_overdue} overdue)")
             out.append({**base, "kind": "amc", "key": key, "plan": plan, "plan_label": pspec["label"], "units": units,
                         "annual_value": round(annual), "margin_pct": pspec["margin"], "probability": prob,
                         "expected_gp": round(annual * pspec["margin"] * prob), "warranty_basis": basis,
-                        "window": [str(exp["warranty_end_eff"].min()), str(exp["warranty_end_eff"].max())],
-                        "reasons": reasons, "asset_ids": [int(x) for x in exp["id"]],
-                        "has_open_opportunity": (int(aid), key) in open_opps})
-        old = g[pd.to_datetime(g["installed_on"]).dt.date < today - timedelta(days=age_limit)]
-        if (kind in (None, "replacement")) and not old.empty:
-            units = int(old["qty"].sum())
+                        "window": [str(w_lo), str(w_hi)], "reasons": reasons, "asset_ids": [a["id"] for a in exp],
+                        "has_open_opportunity": (aid, key) in open_opps})
+        old = [a for a in g if a["installed_on"] < old_cut]
+        if kind in (None, "replacement") and old:
+            units = sum(a["qty"] for a in old)
             value = units * cspec["price"]
             key = f"replace:{cat}"
-            reasons = [f"{units} unit(s) installed before {today - timedelta(days=age_limit)} "
-                       f"(older than {int(rules.get('service.replacement_age_years'))} years)"]
+            reasons = [f"{units} unit(s) installed before {old_cut} (older than {age_years} years)"]
             if n_open:
                 reasons.append(f"{n_open} open service ticket(s) on this equipment")
             out.append({**base, "kind": "replacement", "key": key, "plan": None, "plan_label": None, "units": units,
                         "annual_value": round(value), "margin_pct": cspec["margin"], "probability": prob,
                         "expected_gp": round(value * cspec["margin"] * prob), "warranty_basis": None,
-                        "window": [str(old["installed_on"].min()), str(old["installed_on"].max())],
-                        "reasons": reasons, "asset_ids": [int(x) for x in old["id"]],
-                        "has_open_opportunity": (int(aid), key) in open_opps})
-    out.sort(key=lambda x: (-x["overdue_tickets"], -x["expected_gp"]))
+                        "window": [str(min(a["installed_on"] for a in old)), str(max(a["installed_on"] for a in old))],
+                        "reasons": reasons, "asset_ids": [a["id"] for a in old],
+                        "has_open_opportunity": (aid, key) in open_opps})
+    out.sort(key=lambda x: (-x["overdue_tickets"], -x["expected_gp"], x["account_id"], x["category"], x["kind"] != "amc"))
     return out
 
 
 def summary(s: Session, account_ids: set[int] | None) -> dict[str, Any]:
     today = state.now.date()
     window = int(rules.get("service.warranty_alert_days"))
-    df = _assets(s, account_ids)
+    assets = _assets(s, account_ids)
     c = candidates(s, account_ids)
     tickets = s.exec(select(ServiceTicket) if account_ids is None
                      else select(ServiceTicket).where(ServiceTicket.account_id.in_(list(account_ids)))).all()
-    expiring = df[(df["warranty_end_eff"] >= today) & (df["warranty_end_eff"] <= today + timedelta(days=window))] if not df.empty else df
+    soon = today + timedelta(days=window)
     return {
-        "units_tracked": int(df["qty"].sum()) if not df.empty else 0,
-        "units_expiring": int(expiring["qty"].sum()) if not df.empty else 0,
-        "recorded_share": round(float((df["warranty_basis"] == "recorded").mean()), 3) if not df.empty else 0.0,
+        "units_tracked": sum(a["qty"] for a in assets),
+        "units_expiring": sum(a["qty"] for a in assets if today <= a["warranty_end_eff"] <= soon),
+        "recorded_share": round(sum(a["warranty_basis"] == "recorded" for a in assets) / len(assets), 3) if assets else 0.0,
         "amc_arr": sum(x["annual_value"] for x in c if x["kind"] == "amc"),
         "replacement_value": sum(x["annual_value"] for x in c if x["kind"] == "replacement"),
         "expected_gp": sum(x["expected_gp"] for x in c),
