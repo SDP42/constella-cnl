@@ -6,7 +6,10 @@ import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { inr, pct } from '@/lib/format'
+import { Bar as RBar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { CHART } from '../theme'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, Stat, useApi } from '../kit'
+import { SlabMeter, TONES } from '../viz'
 
 const VAL: Record<string, string> = { matches: 'bg-emerald-50 text-emerald-800', over_claim: 'bg-red-50 text-red-700', under_claim: 'bg-amber-50 text-amber-800', not_eligible: 'bg-ink/5 text-ink-soft' }
 
@@ -30,12 +33,36 @@ export default function Rebates() {
   if (sch.isError) return <Page title="RebateIQ"><Empty>Could not load RebateIQ: {(sch.error as Error).message}</Empty></Page>
   if (!sch.data) return <Page title="RebateIQ"><Loading rows={8} /></Page>
   const head = role === 'head'
+  const slabs: Record<string, number[][]> = Object.fromEntries(sch.data.schemes.map((s: any) => [s.id, s.slabs]))
+  const roiBy: Record<string, any> = Object.fromEntries(sch.data.roi.map((r: any) => [r.scheme_id, r]))
   return (
     <Page kicker="Schemes, accruals and claims" title="RebateIQ" actions={<DataBadge kind="synthetic" source="Scheme slabs are prototype assumptions, not CNL's brand programmes" />}>
       <div className="grid gap-3 md:grid-cols-3">
         <Stat label="Accrued this quarter" value={inr(acc.data?.accrued_total ?? 0)} sub={`${sch.data.schemes.length} active schemes · quarter from ${sch.data.current_quarter[0]}`} icon={<BadgePercent className="size-4" />} />
         <Stat label="Eligible but unclaimed" value={inr(missed.data?.unclaimed_total ?? 0)} sub={`${missed.data?.total ?? 0} partner-quarters in closed quarters`} icon={<BellRing className="size-4" />} />
         <Stat label="Claims awaiting decision" value={(claims.data?.items ?? []).filter((c: any) => c.status === 'submitted').length} sub="validated against CNL's own invoices" icon={<ReceiptText className="size-4" />} />
+      </div>
+
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        {sch.data.schemes.map((s: any) => {
+          const r = roiBy[s.id]
+          return (
+            <div key={s.id} className="relative overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-ink/5">
+              <div className="pointer-events-none absolute -right-6 -top-6 size-20 rounded-full bg-gold-bright/15 blur-xl" />
+              <p className="label">{s.brand}</p>
+              <p className="mt-0.5 line-clamp-1 text-sm font-medium" title={s.name}>{s.name}</p>
+              <ol className="mt-3 flex items-end gap-1" aria-label="Slab ladder">
+                {s.slabs.map((sl: number[], i: number) => (
+                  <li key={sl[0]} className="flex-1" title={`${inr(sl[0])} quarterly turnover → ${pct(sl[1], 1)}`}>
+                    <div className="rounded-t-md bg-gradient-to-t from-gold to-gold-bright" style={{ height: 10 + i * 12, opacity: 0.55 + i * 0.15 }} />
+                    <p className="num mt-1 text-center text-[10px]">{pct(sl[1], 1)}</p>
+                    <p className="num text-center text-[9px] text-ink-soft">{inr(sl[0], 0)}</p>
+                  </li>))}
+              </ol>
+              {r && <p className="mt-2 text-[11px] text-ink-soft"><span className="num font-semibold text-ink">{r.participants}</span> partners on a slab last quarter · cost <span className="num">{inr(r.rebate_cost)}</span></p>}
+            </div>
+          )
+        })}
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
@@ -72,12 +99,27 @@ export default function Rebates() {
             <tbody>{acc.data.items.map((a: any) => (
               <tr key={`${a.scheme_id}:${a.account_id}`} className="border-t border-ink/5"><td className="px-5 py-2">{a.account}</td><td className="text-xs">{a.scheme}</td>
                 <td className="num text-right">{inr(a.turnover)}</td><td className="num text-right">{pct(a.rate, 1)}</td><td className="num text-right">{inr(a.accrued)}</td>
-                <td className="num px-5 text-right text-xs">{a.gap_to_next ? `${inr(a.gap_to_next)} → +${inr(a.gain_at_next)}` : 'Top slab'}</td></tr>))}</tbody>
+                <td className="px-5 py-2"><div className="flex items-center justify-end gap-3"><SlabMeter compact turnover={a.turnover} slabs={slabs[a.scheme_id] ?? []} /><span className="num w-36 text-right text-xs">{a.gap_to_next ? `${inr(a.gap_to_next)} → +${inr(a.gain_at_next)}` : 'Top slab'}</span></div></td></tr>))}</tbody>
           </table></div>
         )}
       </Card>
 
       <Card className="mt-4" title="Scheme ROI (last closed quarter)" sub="Participants' brand gross profit change vs the quarter before, against rebate cost" pad={false}>
+        {sch.data.roi.length > 0 && (
+          <div className="h-56 px-3 pt-3">
+            <ResponsiveContainer>
+              <BarChart data={sch.data.roi.map((r: any) => ({ name: r.brand, cost: r.rebate_cost, gp: r.gp_change }))} margin={{ top: 4, right: 8, left: 8, bottom: 0 }}>
+                <CartesianGrid stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: CHART.axis }} tickLine={false} axisLine={false} />
+                <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fontSize: 10, fill: CHART.axis }} tickLine={false} axisLine={false} width={56} />
+                <Tooltip formatter={(v: any) => inr(v)} cursor={{ fill: 'rgba(161,98,7,0.06)' }} />
+                <Legend wrapperStyle={{ fontSize: 11 }} />
+                <RBar dataKey="cost" name="Rebate cost" fill={TONES.terracotta} radius={[6, 6, 0, 0]} />
+                <RBar dataKey="gp" name="GP change vs prior quarter" fill={TONES.sage} radius={[6, 6, 0, 0]} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        )}
         {sch.data.roi.length === 0 ? <div className="p-5"><Empty>No closed quarter with scheme turnover yet.</Empty></div> : (
           <table className="w-full text-sm">
             <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="px-5 py-2">Scheme</th><th className="text-right">Participants</th><th className="text-right">Rebate cost</th><th className="text-right">GP change</th><th className="text-right">ROI</th><th className="px-5 text-right">Margin impact</th></tr></thead>
