@@ -15,7 +15,7 @@ from app.api import accounts as acc_api
 from app.api import opportunities as opp_api
 from app.api import platform as plat_api
 from app.api.schemas import ComposeIn, PilotIn
-from app.core.security import Principal
+from app.core.security import Principal, can_see_account
 from app.data import catalog as C
 from app.models import Account
 
@@ -86,7 +86,8 @@ def run_tool(name: str, args: dict[str, Any], s: Session, p: Principal) -> dict[
     try:
         if name == "search_accounts":
             q = str(args["query"]).lower()
-            rows = [a for a in s.exec(select(Account)).all() if q in a.name.lower() or q in a.city.lower()]
+            rows = [a for a in s.exec(select(Account)).all()
+                    if (q in a.name.lower() or q in a.city.lower()) and can_see_account(p, a)]
             return {"results": [{"id": a.id, "name": a.name, "city": a.city, "type": a.account_type.value} for a in rows[:10]]}
         if name == "get_account_twin":
             return _compact_twin(acc_api.account_twin(int(args["account_id"]), s, p))
