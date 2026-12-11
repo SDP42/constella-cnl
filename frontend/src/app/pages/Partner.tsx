@@ -1,6 +1,7 @@
 import { Lock } from 'lucide-react'
 import { inr, pct } from '@/lib/format'
 import { Card, KindPill, Loading, Page, Stat, useApi } from '../kit'
+import { PartnerRebates } from '../partner/PartnerRebates'
 import { PartnerService } from '../partner/PartnerService'
 
 /** Vikram's view: one CNL face, every proposal in one place, only his own data. */
@@ -32,6 +33,7 @@ export default function Partner() {
           </Card>
         ))}
       </div>
+      <PartnerRebates />
       <PartnerService accountId={t.account.id} />
     </Page>
   )
