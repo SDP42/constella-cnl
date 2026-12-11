@@ -116,3 +116,25 @@ Measured with the same lite-mode probe as Phase 2a on macOS with 600 accounts:
 - Replace the catalogue-seeded schemes with CNL's actual brand programmes through the `scheme` and `scheme_slab` tables. No code change is needed.
 - Record warranty end dates at invoicing, so ServicePulse estimates fall away.
 - Revisit the deferred features once their source data exists. Re-measure memory after each, as before.
+
+## K. Pitch polish (added after the first report)
+
+- **Impact twin (`/app/impact`, nav: "Impact twin").**
+  - A 3D India (three.js) in the stone-and-gold palette.
+  - The four stock hubs appear as beacons, ringed by their healthy-cover share.
+  - Partner cities appear as gold lights, sized by the money one lever has found there. Arcs flow from each hub to the cities in its region.
+  - Six lever cards switch the map: AMC renewals, ageing refresh, unclaimed rebates, margin gap, stock-blocked pipeline, conflicts. Each card links to its screen.
+  - **Present** mode walks the levers every 7 s with a caption, for the pitch. Esc stops it.
+  - **What-if** sliders apply the viewer's own capture rates. Revenue, gross profit and partner rebates stay in separate totals, because they are different money.
+  - Backend: `GET /api/impact` only aggregates what the five services already compute. It is scoped by territory and blocked for partners.
+- **Visuals on the five pages.**
+  - StockSense: hub health rings and state-mix bars.
+  - ServicePulse: a warranty-expiry wave chart, split into recorded and estimated dates.
+  - RebateIQ: scheme slab ladders, slab-progress meters and a ROI chart. The partner card now shows progress toward the first slab of every active scheme.
+  - ChannelGuard: a similarity gauge, weighted signal bars and the registration pipeline.
+  - MarginLeak: a profit waterfall and a reason-code breakdown.
+- **Build-time bake.** `bake_routes.json` was re-recorded with the five new pages, the partner cards and the impact twin. Render therefore replays these responses instead of computing them on 0.1 CPU. Stale partner routes, which have returned 403 since Phase 2a, dropped out.
+- **Free-tier re-measure.**
+  - Peak RSS is 301–305 MB including `/api/impact`, up from 297 MB, so about 205 MB of headroom remains.
+  - The Vercel bundle grows by 7 kB for the twin and 11 kB for the page, because three.js was already shipped.
+  - 84 backend tests pass.
