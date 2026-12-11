@@ -70,7 +70,7 @@ export function ConstellationStory({ annuity }: { annuity?: number }) {
   }, [value])
 
   return (
-    <section ref={ref} id="story" className="relative h-[900vh] bg-night text-white" aria-label="How Constella turns silos into recurring revenue">
+    <section ref={ref} id="story" className="relative h-[900vh] bg-night text-star" aria-label="How Constella turns silos into recurring revenue">
       <div className="sticky top-0 h-dvh overflow-hidden">
         <div ref={canvasWrap} className="absolute inset-0 will-change-[filter,transform]">
           <Suspense fallback={null}><Constellation stage={stage} className="absolute inset-0" /></Suspense>
@@ -89,10 +89,10 @@ export function ConstellationStory({ annuity }: { annuity?: number }) {
             return (
               <div key={sc.k} className="absolute left-[6vw] top-0 w-[min(760px,88vw)] md:left-10"
                 style={{ opacity: 1 - tout, filter: `blur(${tout * 14}px)`, transform: `translate3d(${-tout * 60}px, ${-tout * 20}px, 0) scale(${1 + tout * 0.06})` }}>
-                <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-white/55" style={{ clipPath: `inset(0 ${(1 - tin) * 100}% 0 0)` }}>{sc.k}</p>
+                <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.16em] text-star/55" style={{ clipPath: `inset(0 ${(1 - tin) * 100}% 0 0)` }}>{sc.k}</p>
                 <Headline text={sc.h} gold={sc.gold} t={tin} anim={sc.anim} />
                 {i === 4 && (
-                  <a href="#seats" className="pointer-events-auto mt-8 inline-flex rounded-full bg-gold-bright px-7 py-3.5 text-base font-semibold text-ink transition-transform hover:scale-[1.04]"
+                  <a href="#seats" className="pointer-events-auto mt-8 inline-flex rounded-full bg-polaris px-7 py-3.5 text-base font-semibold text-void transition-transform hover:scale-[1.04]"
                     style={{ opacity: range(tin, 0.6, 1), transform: `translateY(${(1 - range(tin, 0.6, 1)) * 16}px)` }}>Open the twin</a>
                 )}
               </div>
@@ -123,7 +123,7 @@ export function ConstellationStory({ annuity }: { annuity?: number }) {
               </svg>
               <div className="mt-2 flex items-baseline gap-3" style={{ filter: `blur(${(1 - t) * 10}px)`, opacity: t }}>
                 <span className="num text-4xl font-semibold text-gold-bright">₹{(((annuity ?? 2.57e8) / 1e7) * t).toFixed(1)} Cr</span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/55">annuity found in the sample network</span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-star/55">annuity found in the sample network</span>
               </div>
             </div>
           )

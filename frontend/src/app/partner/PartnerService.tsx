@@ -39,7 +39,7 @@ export function PartnerService({ accountId }: { accountId: number }) {
         </select>
         <label htmlFor="t-sum" className="sr-only">Describe the issue</label>
         <input id="t-sum" required minLength={5} value={summary} onChange={(e) => setSummary(e.target.value)} placeholder="Describe the issue" className="h-9 rounded-xl border border-ink/10 bg-white px-3 text-sm" />
-        <button disabled={raise.isPending} className="h-9 rounded-full bg-ink px-4 text-sm font-medium text-white disabled:opacity-50">Raise ticket</button>
+        <button disabled={raise.isPending} className="h-9 rounded-full btn-polaris px-4 text-sm font-medium text-void disabled:opacity-50">Raise ticket</button>
       </form>
       {tickets.data?.items?.length > 0 && (
         <p className="mt-3 text-xs text-ink-soft">Your tickets: {tickets.data.items.map((t: any) => `#${t.id} ${t.status.replace('_', ' ')}`).join(' · ')}</p>

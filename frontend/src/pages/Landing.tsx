@@ -125,7 +125,7 @@ export default function Landing() {
               </button>
             ))}
           </nav>
-          <button onClick={() => scrollToId('seats')} className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-white transition-transform hover:scale-[1.03]">
+          <button onClick={() => scrollToId('seats')} className="rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void transition-transform hover:scale-[1.03]">
             Open workspace
           </button>
         </div>
@@ -146,8 +146,8 @@ export default function Landing() {
           <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-6xl items-center px-5">
             <div className="relative h-[60vh] w-full max-w-xl">
               {CHAPTERS.map((c, i) => (
-                <article key={c.k} className={`absolute inset-0 flex flex-col justify-center text-white transition-all duration-700 ease-out ${chapter === i ? 'translate-y-0 opacity-100 blur-0' : chapter > i ? '-translate-y-10 opacity-0 blur-sm' : 'translate-y-10 opacity-0 blur-sm'}`}>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/60">{c.k}</p>
+                <article key={c.k} className={`absolute inset-0 flex flex-col justify-center text-star transition-all duration-700 ease-out ${chapter === i ? 'translate-y-0 opacity-100 blur-0' : chapter > i ? '-translate-y-10 opacity-0 blur-sm' : 'translate-y-10 opacity-0 blur-sm'}`}>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-star/60">{c.k}</p>
                   {i === 0 ? (
                     <h1 className="mt-4 text-[clamp(2.6rem,6.6vw,6rem)] font-semibold leading-[0.95] tracking-tight">
                       One partner.<br />Every division.<br /><span className="spectrum-text italic">One view.</span>
@@ -155,14 +155,14 @@ export default function Landing() {
                   ) : (
                     <h2 className="mt-4 text-[clamp(2.2rem,5vw,4.4rem)] font-semibold leading-[1] tracking-tight">{c.t}</h2>
                   )}
-                  <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">{c.d}</p>
-                  {c.stat && <p className="mt-6 font-mono text-sm text-white/90"><span className="text-gold-bright">●</span> {c.stat}</p>}
+                  <p className="mt-5 max-w-md text-lg leading-relaxed text-star/75">{c.d}</p>
+                  {c.stat && <p className="mt-6 font-mono text-sm text-star/90"><span className="text-gold-bright">●</span> {c.stat}</p>}
                   {i === 0 && (
                     <div className="pointer-events-auto mt-8 flex gap-3">
                       <button onClick={() => scrollToId('seats')} className="flex items-center gap-2 rounded-full bg-white px-6 py-3.5 font-medium text-ink transition-transform hover:scale-[1.03]">
                         Choose a seat <ArrowRight className="size-4" />
                       </button>
-                      <span className="flex items-center gap-2 rounded-full border border-white/25 px-5 py-3.5 text-sm text-white/80">Scroll to fly in <ChevronDown className="size-4 animate-bounce" /></span>
+                      <span className="flex items-center gap-2 rounded-full border border-white/25 px-5 py-3.5 text-sm text-star/80">Scroll to fly in <ChevronDown className="size-4 animate-bounce" /></span>
                     </div>
                   )}
                 </article>
@@ -170,21 +170,21 @@ export default function Landing() {
             </div>
           </div>
           {/* Pune zoom: the account twin surfaces from the map */}
-          <div className={`pointer-events-none absolute bottom-[14%] right-[6%] hidden w-80 rounded-2xl border border-white/15 bg-black/45 p-4 text-white backdrop-blur-xl transition-all duration-700 lg:block ${chapter === 2 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
-            <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Account twin · Pune</p>
+          <div className={`pointer-events-none absolute bottom-[14%] right-[6%] hidden w-80 rounded-2xl border border-white/15 bg-black/45 p-4 text-star backdrop-blur-xl transition-all duration-700 lg:block ${chapter === 2 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
+            <p className="font-mono text-[10px] uppercase tracking-widest text-star/50">Account twin · Pune</p>
             <p className="mt-1 text-lg font-semibold">TechNova Systems</p>
             <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/10"><span className="bg-[#7c9bff]" style={{ width: '81%' }} /><span className="bg-[#c39bff]" style={{ width: '19%' }} /></div>
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
-              <div><p className="text-white/50">Wallet share</p><p className="num text-base font-semibold">6%</p></div>
-              <div><p className="text-white/50">Next best</p><p className="font-semibold text-gold-bright">Smart Classroom</p></div>
+              <div><p className="text-star/50">Wallet share</p><p className="num text-base font-semibold">6%</p></div>
+              <div><p className="text-star/50">Next best</p><p className="font-semibold text-gold-bright">Smart Classroom</p></div>
             </div>
-            <p className="mt-3 text-[11px] text-white/60">Missing: Honeywell cabling & hubs · display AMC · drone kits</p>
+            <p className="mt-3 text-[11px] text-star/60">Missing: Honeywell cabling & hubs · display AMC · drone kits</p>
           </div>
           {/* progress rail */}
           <div className="absolute right-5 top-1/2 hidden -translate-y-1/2 flex-col items-end gap-3 md:flex" aria-hidden>
             {CHAPTERS.map((c, i) => (
               <div key={c.k} className="flex items-center gap-3">
-                <span className={`font-mono text-[11px] uppercase tracking-widest transition-colors ${chapter === i ? 'text-white' : 'text-white/35'}`}>{c.short}</span>
+                <span className={`font-mono text-[11px] uppercase tracking-widest transition-colors ${chapter === i ? 'text-star' : 'text-star/35'}`}>{c.short}</span>
                 <span className={`h-[3px] rounded-full transition-all duration-500 ${chapter === i ? 'w-10 bg-white' : 'w-4 bg-white/30'}`} />
               </div>
             ))}
@@ -216,11 +216,11 @@ export default function Landing() {
       </section>
 
       {/* proof */}
-      <section id="proof" className="bg-night px-5 py-28 text-white" aria-labelledby="proof-h">
+      <section id="proof" className="bg-night px-5 py-28 text-star" aria-labelledby="proof-h">
         <div className="mx-auto max-w-6xl">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="proof-h" className="text-[clamp(2rem,4.2vw,3.5rem)] font-semibold">Running live, right now.</h2>
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">From the running API · synthetic CNL network</p>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-star/50">From the running API · synthetic CNL network</p>
           </div>
           <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
             {[
@@ -234,7 +234,7 @@ export default function Landing() {
               { k: 'Entity-match precision', v: s?.resolution_precision, pct: true },
             ].map((m) => (
               <div key={m.k} className="reveal border-t border-white/10 pt-4">
-                <dt className="font-mono text-[11px] uppercase tracking-widest text-white/50">{m.k}</dt>
+                <dt className="font-mono text-[11px] uppercase tracking-widest text-star/50">{m.k}</dt>
                 <dd className="num mt-2 text-4xl font-semibold tracking-tight text-gold-bright md:text-5xl">
                   {m.v == null ? '—' : m.money ? inr(m.v, 1) : m.pct ? `${(m.v * 100).toFixed(1)}%` : m.dec ? m.v.toFixed(m.dec) : <CountUp to={m.v} separator="," duration={1.6} />}
                 </dd>
@@ -256,7 +256,7 @@ export default function Landing() {
                 style={{ background: DIV_HEX[p.div] }} />
               <div className="relative flex items-center justify-between">
                 <span className="label">{p.role}</span>
-                <span className="grid size-9 place-items-center rounded-full bg-ink text-white transition-transform duration-300 group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
+                <span className="grid size-9 place-items-center rounded-full bg-polaris font-semibold text-void transition-transform duration-300 group-hover:rotate-45"><ArrowUpRight className="size-4" /></span>
               </div>
               <div className="relative">
                 <div className="flex items-center gap-2"><Glyph div={p.div} size={12} /><span className="text-2xl font-semibold tracking-tight">{p.name}</span></div>
@@ -267,11 +267,11 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="bg-night px-5 py-32 text-center text-white">
+      <section className="bg-night px-5 py-32 text-center text-star">
         <p className="mx-auto max-w-4xl text-[clamp(2.4rem,6vw,5.5rem)] font-semibold leading-[1.02] tracking-tight">
           Sell the <span className="spectrum-text italic">solution</span>.<br />Keep the <span className="spectrum-text italic">service</span>.
         </p>
-        <button onClick={() => scrollToId('seats')} className="mt-10 rounded-full bg-gold-bright px-8 py-4 font-semibold text-ink transition-transform hover:scale-[1.04]">Open the workspace</button>
+        <button onClick={() => scrollToId('seats')} className="mt-10 rounded-full bg-polaris px-8 py-4 font-semibold text-void transition-transform hover:scale-[1.04]">Open the workspace</button>
       </section>
 
       <footer className="mx-auto max-w-6xl px-5 py-10">

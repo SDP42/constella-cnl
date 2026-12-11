@@ -83,8 +83,8 @@ export default function Margin() {
 
       <Card className="mt-4" title="Exceptions requiring investigation" sub="Account × category where realised GP fell short of expected by more than the minimum-gap rule. A gap can have legitimate causes."
         right={<div className="flex flex-wrap gap-1 text-xs">
-          <button onClick={() => setOpen(!open)} className={`rounded-full px-3 py-1 ${open ? 'bg-ink text-white' : 'bg-ink/5'}`}>Unreviewed only</button>
-          {['', ...Object.keys(LABEL)].map((k) => <button key={k || 'all'} onClick={() => setReason(k)} className={`rounded-full px-3 py-1 ${reason === k ? 'bg-ink text-white' : 'bg-ink/5'}`}>{k ? `${LABEL[k]} (${x.by_reason[k] ?? 0})` : 'All'}</button>)}
+          <button onClick={() => setOpen(!open)} className={`rounded-full px-3 py-1 ${open ? 'bg-polaris font-semibold text-void' : 'bg-ink/5'}`}>Unreviewed only</button>
+          {['', ...Object.keys(LABEL)].map((k) => <button key={k || 'all'} onClick={() => setReason(k)} className={`rounded-full px-3 py-1 ${reason === k ? 'bg-polaris font-semibold text-void' : 'bg-ink/5'}`}>{k ? `${LABEL[k]} (${x.by_reason[k] ?? 0})` : 'All'}</button>)}
         </div>} pad={false}>
         {x.items.length === 0 ? <div className="p-5"><Empty>No exceptions match.</Empty></div> : (
           <ul className="divide-y divide-ink/5 text-sm">{x.items.map((e: any) => (
@@ -99,7 +99,7 @@ export default function Margin() {
                   <label htmlFor={`n-${e.key}`} className="sr-only">Review note</label>
                   <input id={`n-${e.key}`} value={notes[e.key] ?? ''} onChange={(ev) => setNotes({ ...notes, [e.key]: ev.target.value })} placeholder="What you found (min 5 characters)" className="h-8 min-w-60 flex-1 rounded-xl border border-ink/10 bg-white px-3 text-xs" />
                   <button onClick={() => review.mutate({ key: e.key, outcome: 'explained' })} className="rounded-full bg-ink/5 px-3 py-1 text-xs">Explained</button>
-                  <button onClick={() => review.mutate({ key: e.key, outcome: 'action_needed' })} className="rounded-full bg-ink px-3 py-1 text-xs text-white">Action needed</button>
+                  <button onClick={() => review.mutate({ key: e.key, outcome: 'action_needed' })} className="rounded-full btn-polaris px-3 py-1 text-xs text-void">Action needed</button>
                 </div>
               )}
             </li>))}</ul>

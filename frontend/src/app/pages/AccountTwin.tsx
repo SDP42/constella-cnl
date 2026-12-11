@@ -32,7 +32,7 @@ export default function AccountTwin() {
       title={a.name}
       actions={<>
         <span className="rounded-full bg-white px-3 py-1.5 text-xs text-ink-soft">{titleCase(a.type)} · {titleCase(a.vertical)} · {a.city} · GSTIN {a.gstin}</span>
-        <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-white print:hidden"><Printer className="size-3.5" />Meeting brief</button>
+        <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-full btn-polaris px-3 py-1.5 text-xs font-medium text-void print:hidden"><Printer className="size-3.5" />Meeting brief</button>
       </>}>
       <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
         <Card title="The twin" sub="One disc per CNL division · solid = buys today · glass = whitespace (pulses with model probability) · drag to rotate" pad={false}>

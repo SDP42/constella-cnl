@@ -21,11 +21,11 @@ export default function Proposal() {
         {q.isError && <div className="pane p-8 text-center">This proposal link has expired or is invalid. Please ask your Creative Newtech contact for a new one.</div>}
         {p && (
           <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-40px_rgba(236,228,214,.4)]">
-            <div className="relative overflow-hidden bg-night px-8 py-10 text-white">
+            <div className="relative overflow-hidden bg-night px-8 py-10 text-star">
               <span aria-hidden className="absolute -right-16 -top-20 size-72 rounded-full bg-gold-bright/30 blur-3xl" />
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/55">Proposal for {p.partner} · {p.city}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-star/55">Proposal for {p.partner} · {p.city}</p>
               <h1 className="relative mt-3 text-4xl font-semibold leading-tight tracking-tight">{p.solution ?? p.title}</h1>
-              {p.tagline && <p className="relative mt-2 max-w-lg text-white/70">{p.tagline}</p>}
+              {p.tagline && <p className="relative mt-2 max-w-lg text-star/70">{p.tagline}</p>}
             </div>
             <div className="grid gap-8 p-8 md:grid-cols-[1.3fr_1fr]">
               <div>
@@ -43,7 +43,7 @@ export default function Proposal() {
                 {accept.isSuccess || p.status === 'negotiation' ? (
                   <div className="flex items-center gap-2 rounded-2xl bg-spec-svc/10 p-4 text-sm text-spec-svc"><CheckCircle2 className="size-5" />Accepted — your Creative Newtech contact will send the PO paperwork.</div>
                 ) : (
-                  <button onClick={() => accept.mutate()} disabled={accept.isPending} className="w-full rounded-full bg-ink py-4 font-semibold text-white transition-transform hover:scale-[1.02]">Accept proposal</button>
+                  <button onClick={() => accept.mutate()} disabled={accept.isPending} className="w-full rounded-full btn-polaris py-4 font-semibold text-void transition-transform hover:scale-[1.02]">Accept proposal</button>
                 )}
                 <p className="text-center text-[11px] text-ink-soft">One PO · one point of contact · across every Creative Newtech division</p>
               </div>

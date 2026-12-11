@@ -73,7 +73,7 @@ export default function Rebates() {
                 <span className="min-w-0"><Link to={`/app/accounts/${m.account_id}`} className="font-medium hover:underline">{m.account}</Link>
                   <span className="block text-xs text-ink-soft">{m.scheme} · quarter to {m.period_end} · {inr(m.turnover)} at {pct(m.rate, 1)} · closed {m.days_since_close} d ago</span></span>
                 <span className="flex shrink-0 items-center gap-2"><span className="num font-semibold">{inr(m.accrued)}</span>
-                  <button onClick={() => remind.mutate(m)} className="rounded-full bg-ink px-3 py-1 text-xs text-white">Remind</button></span>
+                  <button onClick={() => remind.mutate(m)} className="rounded-full btn-polaris px-3 py-1 text-xs text-void">Remind</button></span>
               </li>))}</ul>
           )}
         </Card>
@@ -92,7 +92,7 @@ export default function Rebates() {
       </div>
 
       <Card className="mt-4" title="Accruals" sub="Turnover with the brand in the quarter, slab reached and the gap to the next slab"
-        right={<div className="flex gap-1 text-xs">{(['current', 'previous'] as const).map((k) => <button key={k} onClick={() => setQ(k)} className={`rounded-full px-3 py-1 ${q === k ? 'bg-ink text-white' : 'bg-ink/5'}`}>{k === 'current' ? 'Running quarter' : 'Last closed'}</button>)}</div>} pad={false}>
+        right={<div className="flex gap-1 text-xs">{(['current', 'previous'] as const).map((k) => <button key={k} onClick={() => setQ(k)} className={`rounded-full px-3 py-1 ${q === k ? 'bg-polaris font-semibold text-void' : 'bg-ink/5'}`}>{k === 'current' ? 'Running quarter' : 'Last closed'}</button>)}</div>} pad={false}>
         {!acc.data ? <div className="p-5"><Loading rows={4} /></div> : acc.data.items.length === 0 ? <div className="p-5"><Empty>No scheme turnover in this quarter.</Empty></div> : (
           <div className="overflow-x-auto"><table className="w-full min-w-[680px] text-sm">
             <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="px-5 py-2">Partner</th><th>Scheme</th><th className="text-right">Turnover</th><th className="text-right">Rate</th><th className="text-right">Accrued</th><th className="px-5 text-right">To next slab</th></tr></thead>

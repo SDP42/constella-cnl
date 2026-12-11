@@ -59,7 +59,7 @@ export default function Solutions() {
                     <select id="compose-acc" value={aid} onChange={(e) => setAid(Number(e.target.value))} className="h-9 max-w-56 rounded-xl border border-ink/10 bg-white px-2 text-sm">
                       {accounts.data?.items.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}
                     </select>
-                    <button onClick={() => compose.mutate()} className="flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-medium text-white"><Layers className="size-4" />Compose BOM</button>
+                    <button onClick={() => compose.mutate()} className="flex items-center gap-1.5 rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void"><Layers className="size-4" />Compose BOM</button>
                   </div>
                 }>
                 <div className="grid gap-2 md:grid-cols-2">

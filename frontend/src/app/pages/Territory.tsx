@@ -160,7 +160,7 @@ export default function Territory() {
 
         {/* left console */}
         <div className="absolute left-4 top-4 z-10 w-60 space-y-3">
-          <div className="rounded-2xl bg-night/75 p-2 text-white backdrop-blur-md">
+          <div className="rounded-2xl bg-night/75 p-2 text-star backdrop-blur-md">
             <div className="grid grid-cols-3 gap-1">
               {(Object.keys(BASEMAPS) as BasemapKey[]).map((k) => {
                 const I = ICONS[k]
@@ -168,8 +168,8 @@ export default function Territory() {
               })}
             </div>
           </div>
-          <div className="space-y-1 rounded-2xl bg-night/75 p-3 text-[12px] text-white backdrop-blur-md">
-            <p className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-white/50"><Layers className="size-3" />Layers</p>
+          <div className="space-y-1 rounded-2xl bg-night/75 p-3 text-[12px] text-star backdrop-blur-md">
+            <p className="mb-1 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-star/50"><Layers className="size-3" />Layers</p>
             {([['columns', '3D leakage columns'], ['partners', 'Partners (colour = share)'], ['catchments', 'Branch catchments 120 km'], ['labels', 'Place labels'], ['terrain', '3D terrain (DEM)']] as const).map(([k, l]) => (
               <label key={k} className="flex cursor-pointer items-center justify-between gap-2 py-0.5">
                 <span>{l}</span>
@@ -179,11 +179,11 @@ export default function Territory() {
             <label className="flex cursor-pointer items-center justify-between gap-2 py-0.5"><span>Globe projection</span><input type="checkbox" checked={globe} onChange={(e) => setGlobe(e.target.checked)} className="accent-[#FF8A65]" /></label>
           </div>
           {x && (
-            <div className="max-h-44 overflow-y-auto rounded-2xl bg-night/75 p-3 text-white backdrop-blur-md">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-white/50">Fly to · by leakage</p>
+            <div className="max-h-44 overflow-y-auto rounded-2xl bg-night/75 p-3 text-star backdrop-blur-md">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-widest text-star/50">Fly to · by leakage</p>
               {x.cities.slice(0, 10).map((c: any) => (
                 <button key={c.city} onClick={() => flyCity(c)} className="flex w-full items-center justify-between rounded-lg px-1.5 py-1 text-left text-[12px] hover:bg-white/10">
-                  <span>{c.city}</span><span className="num text-white/60">{inr(c.leakage, 0)}</span>
+                  <span>{c.city}</span><span className="num text-star/60">{inr(c.leakage, 0)}</span>
                 </button>
               ))}
             </div>
@@ -191,10 +191,10 @@ export default function Territory() {
         </div>
 
         {/* legend */}
-        <div className="absolute bottom-4 right-16 z-10 hidden rounded-full md:block bg-night/75 px-4 py-2 text-[11px] text-white backdrop-blur-md">
-          <span className="mr-2 text-white/60">CNL share of wallet</span>
+        <div className="absolute bottom-4 right-16 z-10 hidden rounded-full md:block bg-night/75 px-4 py-2 text-[11px] text-star backdrop-blur-md">
+          <span className="mr-2 text-star/60">CNL share of wallet</span>
           <span className="inline-block h-2 w-40 rounded-full align-middle" style={{ background: 'linear-gradient(90deg,#FF8A65,#FF8A65 25%,#8FF0D2 62%,#5FDDB8)' }} />
-          <span className="ml-2 text-white/60">0% → 40%+</span>
+          <span className="ml-2 text-star/60">0% → 40%+</span>
         </div>
 
         {/* right panel */}
@@ -211,11 +211,11 @@ export default function Territory() {
             <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-soft">Buys from: {partner.divisions.length ? partner.divisions.map((dv: string) => <span key={dv} className="rounded-full px-1.5 py-0.5 text-[10px] font-medium text-white" style={{ background: DIV_COLORS_MAP[dv] }}>{dv}</span>) : '—'}</div>
             {partner.top_opp && <Link to={`/app/inbox?opp=${partner.top_opp.id}`} className="mt-3 block rounded-xl border border-gold/30 bg-gold/5 p-2.5 text-xs"><span className="label">Top open opportunity</span><div className="mt-0.5 font-medium text-ink">{partner.top_opp.title}</div><div className="num text-gold">{inr(partner.top_opp.value)}</div></Link>}
 
-            <div className="mt-3 rounded-xl bg-night p-3 text-white">
+            <div className="mt-3 rounded-xl bg-night p-3 text-star">
               <div className="flex items-center justify-between text-xs"><span className="flex items-center gap-1.5"><Radar className="size-3.5 text-gold-bright" />Demand scan radius</span><span className="num">{(radius / 1000).toFixed(1)} km</span></div>
               <input type="range" min={1000} max={6000} step={500} value={radius} onChange={(e) => setRadius(+e.target.value)} className="mt-2 w-full accent-[#FF8A65]" aria-label="Scan radius" />
               <button onClick={() => { const m = map.current; (m?.getSource('scan') as GeoJSONSource)?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circle(partner.lng, partner.lat, radius / 1000)] } } as any); demand.mutate(partner) }}
-                disabled={demand.isPending} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-gold-bright py-2 text-sm font-semibold text-ink">
+                disabled={demand.isPending} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-polaris py-2 text-sm font-semibold text-void">
                 {demand.isPending ? <Loader2 className="size-4 animate-spin" /> : <ScanSearch className="size-4" />} Scan schools & hospitals (OSM)
               </button>
             </div>
@@ -234,12 +234,12 @@ export default function Territory() {
               </div>
             )}
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <Link to={`/app/site/${partner.id}`} className="flex items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-xs font-medium text-white"><Box className="size-3.5" />Site twin (3D)</Link>
+              <Link to={`/app/site/${partner.id}`} className="flex items-center justify-center gap-1.5 rounded-full btn-polaris py-2 text-xs font-medium text-void"><Box className="size-3.5" />Site twin (3D)</Link>
               <Link to={`/app/accounts/${partner.id}`} className="flex items-center justify-center gap-1.5 rounded-full bg-ink/5 py-2 text-xs font-medium">Account twin</Link>
             </div>
           </div>
         )}
-        {!partner && ready && <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-night/75 px-3 py-1.5 text-[11px] text-white backdrop-blur-md">Click any partner dot to inspect it and scan local demand</div>}
+        {!partner && ready && <div className="pointer-events-none absolute right-4 top-4 z-10 rounded-full bg-night/75 px-3 py-1.5 text-[11px] text-star backdrop-blur-md">Click any partner dot to inspect it and scan local demand</div>}
       </div>
 
       {x && (

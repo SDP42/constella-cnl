@@ -71,7 +71,7 @@ export default function Channel() {
               <div className="mt-3 flex flex-wrap items-center gap-2">
                 <label htmlFor={`note-${c.id}`} className="sr-only">Reason</label>
                 <input id={`note-${c.id}`} value={notes[c.id] ?? ''} onChange={(e) => setNotes({ ...notes, [c.id]: e.target.value })} placeholder="Commercial reason (min 10 characters)" className="h-9 min-w-64 flex-1 rounded-xl border border-ink/10 bg-white px-3 text-sm" />
-                {RES.map(([k, l]) => <button key={k} disabled={resolve.isPending} onClick={() => resolve.mutate({ id: c.id, resolution: k })} className="rounded-full bg-ink px-3 py-1.5 text-xs text-white disabled:opacity-50">{l}</button>)}
+                {RES.map(([k, l]) => <button key={k} disabled={resolve.isPending} onClick={() => resolve.mutate({ id: c.id, resolution: k })} className="rounded-full btn-polaris px-3 py-1.5 text-xs text-void disabled:opacity-50">{l}</button>)}
               </div>
             )}
           </div>

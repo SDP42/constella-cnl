@@ -39,7 +39,7 @@ export function Brief() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3" style={{ opacity: goal, transform: `translateX(${(1 - goal) * -40}px)` }}>
-            <span className="rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-white">The goal</span>
+            <span className="rounded-full bg-cobalt px-4 py-2 text-sm font-semibold text-star">The goal</span>
             <span className="text-base text-ink-soft">More wallet share · integrated solutions · recurring, annuity revenue that keeps partners loyal.</span>
           </div>
         </div>

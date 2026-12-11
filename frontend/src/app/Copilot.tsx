@@ -41,7 +41,7 @@ function VoiceOrb({ state }: { state: 'idle' | 'listening' | 'thinking' | 'speak
       ))}
       <span className={`size-20 rounded-full shadow-[0_10px_40px_-8px_rgba(161,98,7,.6)] transition-transform duration-500 ${state === 'speaking' ? 'scale-110' : state === 'listening' ? 'scale-105' : ''}`}
         style={{ background: 'radial-gradient(circle at 30% 25%, #fff6d6, #ff8a65 35%, #7c9bff 70%, #3b2a10)' }} />
-      {state === 'thinking' && <Loader2 className="absolute size-6 animate-spin text-white" />}
+      {state === 'thinking' && <Loader2 className="absolute size-6 animate-spin text-star" />}
     </div>
   )
 }
@@ -147,7 +147,7 @@ export function Copilot({ open, onOpenChange }: { open: boolean; onOpenChange: (
             </div>
           )}
           {msgs.map((m, i) => m.role === 'user' ? (
-            <div key={i} className="ml-auto flex max-w-[85%] items-start gap-2 rounded-2xl rounded-br-md bg-ink px-4 py-2.5 text-sm text-white">
+            <div key={i} className="ml-auto flex max-w-[85%] items-start gap-2 rounded-2xl rounded-br-md btn-polaris px-4 py-2.5 text-sm text-void">
               {m.voice && <Mic className="mt-0.5 size-3.5 shrink-0 opacity-70" />}{m.text}
             </div>
           ) : (
@@ -188,14 +188,14 @@ export function Copilot({ open, onOpenChange }: { open: boolean; onOpenChange: (
           <form onSubmit={(e) => { e.preventDefault(); send(q) }} className="flex items-center gap-2">
             {SR ? (
               <button type="button" onClick={() => (listening ? stopListening() : startListening())} aria-label={listening ? 'Stop listening' : 'Speak'}
-                className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${listening ? 'animate-pulse bg-gold-bright text-ink' : 'bg-white text-ink ring-1 ring-ink/10'}`}>
+                className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${listening ? 'animate-pulse bg-polaris text-void' : 'bg-white text-ink ring-1 ring-ink/10'}`}>
                 {listening ? <MicOff className="size-4" /> : <Mic className="size-4" />}
               </button>
             ) : <span className="text-[10px] text-ink-soft">voice not supported in this browser</span>}
             <label htmlFor="copilot-q" className="sr-only">Ask the copilot</label>
             <input id="copilot-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={listening ? 'Listening…' : 'Ask about a partner, a deal, your day…'}
               className="h-11 flex-1 rounded-full border border-ink/10 bg-white px-4 text-sm outline-none focus:border-gold" />
-            <button type="submit" disabled={ask.isPending} aria-label="Send" className="grid size-11 place-items-center rounded-full bg-ink text-white disabled:opacity-50"><Send className="size-4" /></button>
+            <button type="submit" disabled={ask.isPending} aria-label="Send" className="grid size-11 place-items-center rounded-full btn-polaris text-void disabled:opacity-50"><Send className="size-4" /></button>
           </form>
         </div>
       </SheetContent>

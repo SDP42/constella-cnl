@@ -60,7 +60,7 @@ export default function Automation() {
               {jobs.data?.map((j) => (
                 <li key={j.job} className="flex items-center justify-between gap-3 rounded-xl bg-white/70 px-3 py-2 text-sm">
                   <span className="min-w-0"><b>{j.job}</b> <span className="text-xs text-ink-soft">· {j.every}</span><span className="block truncate text-xs text-ink-soft">{j.last ? j.last.summary : j.description}</span></span>
-                  {isHead && <button onClick={() => run.mutate(j.job)} aria-label={`Run ${j.job}`} className="grid size-8 shrink-0 place-items-center rounded-full bg-ink text-white"><Play className="size-3.5" /></button>}
+                  {isHead && <button onClick={() => run.mutate(j.job)} aria-label={`Run ${j.job}`} className="grid size-8 shrink-0 place-items-center rounded-full bg-polaris font-semibold text-void"><Play className="size-3.5" /></button>}
                 </li>
               ))}
             </ul>

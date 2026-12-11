@@ -31,7 +31,7 @@ export function PartnerProjects() {
         <input aria-label="Estimated value in rupees" required type="number" min={1} value={f.est_value} onChange={set('est_value')} placeholder="Estimated value (₹)" className={input} />
         <input aria-label="Expected close" required type="date" value={f.expected_close} onChange={set('expected_close')} className={input} />
         <input aria-label="Project description" required minLength={5} value={f.description} onChange={set('description')} placeholder="What the customer needs" className={`${input} md:col-span-2`} />
-        <button disabled={submit.isPending} className="h-9 rounded-full bg-ink px-4 text-sm font-medium text-white disabled:opacity-50">Register project</button>
+        <button disabled={submit.isPending} className="h-9 rounded-full btn-polaris px-4 text-sm font-medium text-void disabled:opacity-50">Register project</button>
       </form>
       <div className="mt-4">
         {!regs.data ? <Loading rows={2} /> : regs.data.items.length === 0 ? <Empty>No registered projects yet.</Empty> : (

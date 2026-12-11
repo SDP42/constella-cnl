@@ -43,15 +43,15 @@ export function FivePoints({ s }: { s: any }) {
             <div className="pane p-6">
               <div className="flex flex-wrap gap-2">
                 {DIV.map(([d, c], i) => (
-                  <span key={d} className="rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-transform duration-500"
+                  <span key={d} className="rounded-full px-3 py-1.5 text-xs font-semibold text-star transition-transform duration-500"
                     style={{ background: c, transform: `translate(${(1 - k(0)) * (i - 2) * 30}px, ${(1 - k(0)) * -30}px)` }}>{d}</span>
                 ))}
               </div>
               <div className="tile-cobalt mt-5 p-5">
-                <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Golden record · 27AAACT…</p>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-star/50">Golden record · 27AAACT…</p>
                 <p className="mt-1 text-xl font-semibold">TechNova Systems</p>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
-                  {[['Spend 12m', '₹3.8 L'], ['Divisions', '1 of 5'], ['Wallet', '₹3.3 Cr']].map(([a, b]) => <div key={a} className="rounded-lg bg-white/5 p-2"><p className="text-white/50">{a}</p><p className="num font-semibold">{b}</p></div>)}
+                  {[['Spend 12m', '₹3.8 L'], ['Divisions', '1 of 5'], ['Wallet', '₹3.3 Cr']].map(([a, b]) => <div key={a} className="rounded-lg bg-white/5 p-2"><p className="text-star/50">{a}</p><p className="num font-semibold">{b}</p></div>)}
                 </div>
               </div>
             </div>

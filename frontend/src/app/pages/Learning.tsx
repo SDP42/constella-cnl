@@ -31,7 +31,7 @@ export default function Learning() {
   return (
     <Page kicker="Dynamic backend · the model keeps learning" title="Learning loop"
       actions={<>
-        <button onClick={() => orders.mutate()} disabled={orders.isPending} className="flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm text-white">{orders.isPending ? <Loader2 className="size-4 animate-spin" /> : <ShoppingCart className="size-4" />}Simulate a day of ERP orders</button>
+        <button onClick={() => orders.mutate()} disabled={orders.isPending} className="flex items-center gap-1.5 rounded-full btn-polaris px-4 py-2 text-sm text-void">{orders.isPending ? <Loader2 className="size-4 animate-spin" /> : <ShoppingCart className="size-4" />}Simulate a day of ERP orders</button>
         <button onClick={() => retrain.mutate()} disabled={retrain.isPending || x.running} className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm">{retrain.isPending || x.running ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}Retrain now</button>
         {canWrite && <><button onClick={() => file.current?.click()} className="flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm"><FileUp className="size-4" />Upload orders CSV</button>
           <input ref={file} type="file" accept=".csv" hidden onChange={(e) => e.target.files?.[0] && upload.mutate(e.target.files[0])} /></>}

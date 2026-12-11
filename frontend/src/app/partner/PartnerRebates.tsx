@@ -25,7 +25,7 @@ export function PartnerRebates() {
             {x.unclaimed.length === 0 ? <Empty>Nothing to claim right now.</Empty> : x.unclaimed.map((m: any) => (
               <div key={`${m.scheme_id}:${m.period_start}`} className="mb-2 flex items-center justify-between rounded-xl bg-ink/[0.03] p-3 text-sm">
                 <span>{m.scheme}<span className="block text-xs text-ink-soft">quarter to {m.period_end} · {inr(m.turnover)} at {pct(m.rate, 1)}</span></span>
-                <button disabled={claim.isPending} onClick={() => claim.mutate(m)} className="rounded-full bg-ink px-3 py-1.5 text-xs text-white disabled:opacity-50">Claim {inr(m.accrued)}</button>
+                <button disabled={claim.isPending} onClick={() => claim.mutate(m)} className="rounded-full btn-polaris px-3 py-1.5 text-xs text-void disabled:opacity-50">Claim {inr(m.accrued)}</button>
               </div>))}
             {x.claims.length > 0 && <p className="mt-2 text-xs text-ink-soft">Your claims: {x.claims.map((c: any) => `#${c.id} ${c.status}`).join(' · ')}</p>}
           </div>

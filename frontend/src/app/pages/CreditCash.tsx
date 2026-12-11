@@ -27,12 +27,12 @@ function Nwc() {
           ))}
         </div>
         {x && (
-          <div className="flex flex-col justify-center rounded-2xl bg-ink p-5 text-white">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/60">Net working capital</p>
-            <p className="num mt-1 text-4xl font-semibold">{x.nwc_days} <span className="text-lg text-white/60">days</span></p>
-            <p className="mt-1 text-xs text-white/60">base {x.base_nwc_days} days</p>
+          <div className="flex flex-col justify-center rounded-2xl feature p-5 text-star">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-star/60">Net working capital</p>
+            <p className="num mt-1 text-4xl font-semibold">{x.nwc_days} <span className="text-lg text-star/60">days</span></p>
+            <p className="mt-1 text-xs text-star/60">base {x.base_nwc_days} days</p>
             <p className={`num mt-4 text-xl font-semibold ${x.cash_released >= 0 ? 'text-gold-bright' : 'text-[#ff9a85]'}`}>{x.cash_released >= 0 ? '+' : ''}{inr(x.cash_released)}</p>
-            <p className="text-xs text-white/60">cash {x.cash_released >= 0 ? 'released' : 'absorbed'} · {inr(x.interest_saved)}/yr interest at 12%</p>
+            <p className="text-xs text-star/60">cash {x.cash_released >= 0 ? 'released' : 'absorbed'} · {inr(x.interest_saved)}/yr interest at 12%</p>
           </div>
         )}
       </div>

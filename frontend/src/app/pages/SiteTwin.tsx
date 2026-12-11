@@ -83,7 +83,7 @@ export default function SiteTwin() {
   return (
     <Page kicker={<span className="flex items-center gap-2"><Link to="/app/territory" className="flex items-center gap-1 hover:text-gold"><ArrowLeft className="size-3" />Territory</Link> · Site twin · {x.account.city}</span>}
       title={<>{x.solution.name} <span className="text-ink-soft">at</span> {x.account.name}</>}
-      actions={<div className="flex flex-wrap gap-1.5">{x.alternatives.map((a: any) => <button key={a.id} onClick={() => setSol(a.id)} className={`rounded-full px-3 py-1.5 text-xs ${a.id === x.solution.id ? 'bg-ink text-white' : 'bg-white'}`}>{a.name}</button>)}</div>}>
+      actions={<div className="flex flex-wrap gap-1.5">{x.alternatives.map((a: any) => <button key={a.id} onClick={() => setSol(a.id)} className={`rounded-full px-3 py-1.5 text-xs ${a.id === x.solution.id ? 'bg-polaris font-semibold text-void' : 'bg-white'}`}>{a.name}</button>)}</div>}>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="relative h-[66vh] min-h-[480px] overflow-hidden rounded-[26px] bg-gradient-to-b from-[#efe9df] to-[#2a2f52]">
           <Canvas shadows dpr={[1, 2]} camera={{ position: [7.5, 6.2, 8.5], fov: 38 }}>
@@ -99,10 +99,10 @@ export default function SiteTwin() {
             <span className="flex items-center gap-1.5 rounded-full bg-white/85 px-3 py-1 backdrop-blur"><span className="size-2 rounded-full bg-gold-bright" />Missing (ghost)</span>
           </div>
           {hc && (
-            <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl bg-night/85 px-4 py-3 text-white backdrop-blur">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{hc.role}</p>
+            <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl bg-night/85 px-4 py-3 text-star backdrop-blur">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-star/50">{hc.role}</p>
               <p className="font-semibold">{hc.label} · {hc.brand}</p>
-              <p className="text-xs text-white/70">{hc.units} units · {inr(hc.value)} · {hc.status === 'owned' ? 'already installed' : 'not yet bought from CNL'}</p>
+              <p className="text-xs text-star/70">{hc.units} units · {inr(hc.value)} · {hc.status === 'owned' ? 'already installed' : 'not yet bought from CNL'}</p>
             </div>
           )}
           <p className="absolute bottom-3 right-4 text-[10px] text-ink-soft">Drag to orbit · scroll to zoom · hover a device</p>
@@ -138,7 +138,7 @@ export default function SiteTwin() {
           <Card title="Recurring layer" sub="Annuity attached once the site is complete">
             <ul className="space-y-1 text-sm">{x.annuity.map((a: any) => <li key={a.category} className="flex justify-between"><span>{a.label}</span><span className="num">{inr(a.value)}/yr</span></li>)}</ul>
             <div className="mt-3 flex gap-2">
-              <Link to="/app/solutions" className="rounded-full bg-ink px-4 py-2 text-xs font-medium text-white">Compose proposal</Link>
+              <Link to="/app/solutions" className="rounded-full btn-polaris px-4 py-2 text-xs font-medium text-void">Compose proposal</Link>
               <Link to={`/app/accounts/${x.account.id}`} className="flex items-center gap-1 rounded-full bg-ink/5 px-4 py-2 text-xs"><MapIcon className="size-3.5" />Account twin</Link>
             </div>
             <Reasoning how={x.how} why="A partner sees one room where some devices are real and some are gold ghosts. That makes the missing value concrete, and it's how a CNL architect would walk through a site survey." />

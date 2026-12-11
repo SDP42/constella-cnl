@@ -62,7 +62,7 @@ export default function Service() {
       )}
 
       <Card className="mt-4" title="Service opportunities" sub="Ranked by overdue tickets first, then expected gross profit"
-        right={<div className="flex gap-1 text-xs">{(['', 'amc', 'replacement'] as const).map((k) => <button key={k} onClick={() => setKind(k)} className={`rounded-full px-3 py-1 ${kind === k ? 'bg-ink text-white' : 'bg-ink/5'}`}>{k || 'All'}</button>)}</div>} pad={false}>
+        right={<div className="flex gap-1 text-xs">{(['', 'amc', 'replacement'] as const).map((k) => <button key={k} onClick={() => setKind(k)} className={`rounded-full px-3 py-1 ${kind === k ? 'bg-polaris font-semibold text-void' : 'bg-ink/5'}`}>{k || 'All'}</button>)}</div>} pad={false}>
         {!cands.data ? <div className="p-5"><Loading rows={4} /></div> : cands.data.items.length === 0 ? <div className="p-5"><Empty>No service opportunities in your scope right now.</Empty></div> : (
           <ul className="divide-y divide-ink/5">
             {cands.data.items.map((c: any) => (
@@ -81,7 +81,7 @@ export default function Service() {
                   <span className="num text-lg font-semibold">{inr(c.annual_value)}{c.kind === 'amc' ? <span className="text-xs font-normal">/yr</span> : null}</span>
                   <span className="text-[11px] text-ink-soft">expected GP {inr(c.expected_gp)} · p {pct(c.probability)} (assumed)</span>
                   {c.has_open_opportunity ? <span className="text-xs text-spec-svc">Opportunity open</span> :
-                    <button disabled={create.isPending} onClick={() => create.mutate(c)} className="rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50">Create opportunity</button>}
+                    <button disabled={create.isPending} onClick={() => create.mutate(c)} className="rounded-full btn-polaris px-3 py-1.5 text-xs font-medium text-void disabled:opacity-50">Create opportunity</button>}
                 </div>
               </li>
             ))}

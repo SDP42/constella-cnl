@@ -19,11 +19,9 @@ export default function Scorecard() {
   return (
     <Page kicker="Problem statement 1 · Beyond Distribution · live evidence" title="Does Constella answer the brief?">
       {/* hero band */}
-      <div className="relative overflow-hidden rounded-[28px] bg-night p-6 text-white md:p-8">
-        <span aria-hidden className="absolute -right-20 -top-24 size-80 rounded-full bg-gold-bright/25 blur-3xl" />
-        <span aria-hidden className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#7C9BFF]/40 blur-3xl" />
-        <p className="relative max-w-3xl text-lg leading-relaxed text-white/80 md:text-xl">
-          “Design a mechanism that <b className="text-white">increases the revenue CNL earns per B2B customer</b> and moves it toward <b className="text-white">selling integrated solutions</b>.”
+      <div className="relative overflow-hidden rounded-[22px] feature p-6 text-star md:p-8">
+        <p className="relative max-w-3xl text-lg leading-relaxed text-star/80 md:text-xl">
+          “Design a mechanism that <b className="text-star">increases the revenue CNL earns per B2B customer</b> and moves it toward <b className="text-star">selling integrated solutions</b>.”
         </p>
         <div className="relative mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
           {[
@@ -33,9 +31,9 @@ export default function Scorecard() {
             ['Workflow automated', pct(h.automation_share), 'scale without headcount'],
           ].map(([l, v, s]) => (
             <div key={l as string} className="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 backdrop-blur">
-              <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">{l}</p>
+              <p className="font-mono text-[10px] uppercase tracking-widest text-star/50">{l}</p>
               <p className="num mt-1 text-3xl font-semibold text-gold-bright">{v}</p>
-              <p className="text-xs text-white/60">{s}</p>
+              <p className="text-xs text-star/60">{s}</p>
             </div>
           ))}
         </div>
@@ -74,7 +72,7 @@ export default function Scorecard() {
           <div className="space-y-4">
             <Card title="See it working">
               <div className="flex flex-wrap gap-2">
-                {cur.screens.map(([l, to]: string[]) => <Link key={to + l} to={to} className="flex items-center gap-1 rounded-full bg-ink px-4 py-2 text-xs font-medium text-white hover:bg-ink/85">{l}<ArrowUpRight className="size-3.5" /></Link>)}
+                {cur.screens.map(([l, to]: string[]) => <Link key={to + l} to={to} className="flex items-center gap-1 rounded-full btn-polaris px-4 py-2 text-xs font-medium text-void hover:bg-ink/85">{l}<ArrowUpRight className="size-3.5" /></Link>)}
               </div>
             </Card>
             <Card title={<span className="flex items-center gap-2"><AlertTriangle className="size-4 text-warn" />Known gaps — stated, not hidden</span>}>

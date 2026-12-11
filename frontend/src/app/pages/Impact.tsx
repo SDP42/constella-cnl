@@ -45,47 +45,47 @@ export default function Impact() {
   const cityTotal = x.cities.reduce((a: number, c: any) => a + (c.by[lever] ?? 0), 0)
   return (
     <Page kicker="Everything the new capabilities found, on one map" title="Impact twin" actions={<div className="flex items-center gap-2">
-      <button onClick={() => setTour(!tour)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${tour ? 'bg-gold-bright text-ink' : 'bg-ink text-white hover:bg-ink/85'}`}>
+      <button onClick={() => setTour(!tour)} className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition ${tour ? 'bg-polaris text-void' : 'bg-polaris font-semibold text-void hover:bg-ink/85'}`}>
         {tour ? <><Square className="size-3" />Stop presenting</> : <><Play className="size-3" />Present</>}
       </button>
       <DataBadge kind="synthetic" source={x.label} /></div>}>
       <div className="grid gap-4 xl:grid-cols-[1.55fr_1fr]">
         <div className="relative overflow-hidden rounded-3xl bg-night shadow-[0_30px_80px_-30px_rgba(7,11,31,0.6)] ring-1 ring-ink/10">
-          <Suspense fallback={<div className="grid h-[560px] place-items-center text-sm text-white/60">Loading the twin…</div>}>
+          <Suspense fallback={<div className="grid h-[560px] place-items-center text-sm text-star/60">Loading the twin…</div>}>
             <ImpactTwin cities={x.cities} hubs={x.hubs} lever={lever} silo={silo} className="h-[560px] w-full" />
           </Suspense>
-          <div className="absolute right-4 top-4 z-10 flex rounded-full bg-white/10 p-1 text-xs text-white ring-1 ring-white/15 backdrop-blur" role="group" aria-label="Before and after">
+          <div className="absolute right-4 top-4 z-10 flex rounded-full bg-white/10 p-1 text-xs text-star ring-1 ring-white/15 backdrop-blur" role="group" aria-label="Before and after">
             {[[true, 'Today, in silos'], [false, 'With Constella']].map(([v, l]) => (
               <button key={String(v)} onClick={() => { setSilo(v as boolean); if (v) setTour(false) }} aria-pressed={silo === v}
-                className={`rounded-full px-3 py-1.5 font-medium transition ${silo === v ? (v ? 'bg-white/85 text-ink' : 'bg-gold-bright text-ink') : 'text-white/70 hover:text-white'}`}>{l as string}</button>
+                className={`rounded-full px-3 py-1.5 font-medium transition ${silo === v ? (v ? 'bg-star text-void' : 'bg-polaris text-void') : 'text-white/70 hover:text-white'}`}>{l as string}</button>
             ))}
           </div>
           {silo && (
-            <div className="pointer-events-none absolute left-4 top-4 max-w-sm rounded-2xl bg-night/70 p-4 text-white ring-1 ring-white/10 backdrop-blur">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-white/60">Today, in silos</p>
+            <div className="pointer-events-none absolute left-4 top-4 max-w-sm rounded-2xl bg-night/70 p-4 text-star ring-1 ring-white/10 backdrop-blur">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-star/60">Today, in silos</p>
               <p className="mt-1 text-2xl font-semibold tracking-tight">The signals exist. Nobody sees them together.</p>
-              <ul className="mt-3 space-y-1.5 text-xs text-white/75">
-                <li><b className="text-white">Warranty dates</b> — in installation records and service tickets</li>
-                <li><b className="text-white">Rebate slabs</b> — in brand scheme circulars and partner spreadsheets</li>
-                <li><b className="text-white">Margin</b> — in ERP invoices, seen after the quarter</li>
-                <li><b className="text-white">Stock</b> — in each hub's own stock position</li>
-                <li><b className="text-white">Project registrations</b> — in calls and emails to sales</li>
+              <ul className="mt-3 space-y-1.5 text-xs text-star/75">
+                <li><b className="text-star">Warranty dates</b> — in installation records and service tickets</li>
+                <li><b className="text-star">Rebate slabs</b> — in brand scheme circulars and partner spreadsheets</li>
+                <li><b className="text-star">Margin</b> — in ERP invoices, seen after the quarter</li>
+                <li><b className="text-star">Stock</b> — in each hub's own stock position</li>
+                <li><b className="text-star">Project registrations</b> — in calls and emails to sales</li>
               </ul>
-              <p className="mt-3 text-[11px] text-white/50">Illustrative of a siloed setup; switch to “With Constella” to see the same data joined.</p>
+              <p className="mt-3 text-[11px] text-star/50">Illustrative of a siloed setup; switch to “With Constella” to see the same data joined.</p>
             </div>
           )}
-          <div className={`pointer-events-none absolute left-5 top-5 max-w-xs text-white transition-opacity ${silo ? 'opacity-0' : 'opacity-100'}`}>
+          <div className={`pointer-events-none absolute left-5 top-5 max-w-xs text-star transition-opacity ${silo ? 'opacity-0' : 'opacity-100'}`}>
             <p className="text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">{sel?.feature}</p>
             <p className="mt-1 text-3xl font-semibold tracking-tight">{sel?.value ? <CountUp key={lever} value={sel.value} /> : 'None found'}</p>
-            <p className="mt-1 text-xs text-white/70">{sel?.label} · {sel?.per}{sel?.value && !cityTotal ? ' · not split by partner city' : ''}</p>
+            <p className="mt-1 text-xs text-star/70">{sel?.label} · {sel?.per}{sel?.value && !cityTotal ? ' · not split by partner city' : ''}</p>
           </div>
           {tour && sel && (
-            <div key={lever} className="pointer-events-none absolute inset-x-6 bottom-12 mx-auto max-w-xl rounded-2xl bg-night/75 px-5 py-3 text-center text-white ring-1 ring-gold-bright/30 backdrop-blur">
+            <div key={lever} className="pointer-events-none absolute inset-x-6 bottom-12 mx-auto max-w-xl rounded-2xl bg-night/75 px-5 py-3 text-center text-star ring-1 ring-gold-bright/30 backdrop-blur">
               <p className="text-[11px] uppercase tracking-[0.2em] text-gold-bright/90">{sel.feature} · {sel.count} {sel.unit}</p>
               <p className="mt-1 text-sm">{sel.basis}</p>
             </div>
           )}
-          <div className="pointer-events-none absolute bottom-4 left-5 flex flex-wrap gap-3 text-[10px] text-white/70">
+          <div className="pointer-events-none absolute bottom-4 left-5 flex flex-wrap gap-3 text-[10px] text-star/70">
             <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-gold-bright" />partner city, sized by value</span>
             <span className="flex items-center gap-1.5"><span className="size-2 rotate-45 bg-[#E8C15A]" />stock hub, ring = healthy cover</span>
             <span>drag to orbit · scroll to zoom</span>
@@ -134,10 +134,10 @@ export default function Impact() {
               ))}
             </div>
             <div className="grid content-start gap-3">
-              <div className="rounded-2xl bg-gradient-to-br from-[#ECE4D6] to-[#151A38] p-5 text-white">
+              <div className="rounded-2xl feature p-5 text-star">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-gold-bright/90">New revenue for CNL</p>
                 <p className="mt-1 text-3xl font-semibold tracking-tight"><span className="num">{inr(revenue)}</span></p>
-                <p className="text-xs text-white/60">AMC ARR won + pipeline unblocked</p>
+                <p className="text-xs text-star/60">AMC ARR won + pipeline unblocked</p>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl bg-white p-4 ring-1 ring-ink/5"><p className="label">Gross profit recovered</p><p className="num mt-1 text-lg font-semibold">{inr(profit)}</p></div>

@@ -88,7 +88,7 @@ export function SolutionReel() {
 
         <div className="absolute left-0 right-0 top-24 mx-auto flex max-w-6xl items-center justify-between px-5">
           <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#f6c66b]">Solutions in the field</p>
-          <p className="font-mono text-[11px] text-white/50">{String(cur + 1).padStart(2, '0')} / {String(CH.length).padStart(2, '0')}</p>
+          <p className="font-mono text-[11px] text-star/50">{String(cur + 1).padStart(2, '0')} / {String(CH.length).padStart(2, '0')}</p>
         </div>
 
         {CH.map((c, i) => {
@@ -100,7 +100,7 @@ export function SolutionReel() {
           return (
             <div key={c.k} className="absolute inset-0 mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[1.3fr_1fr]"
               style={{ opacity: 1 - out, filter: `blur(${(out * 14).toFixed(1)}px)`, transform: `translateY(${-out * 40}px)` }}>
-              <div className="text-white">
+              <div className="text-star">
                 <p className="mb-4 flex items-center gap-3 text-sm font-medium" style={{ clipPath: clip(0, k) }}>
                   <span className="h-px w-10" style={{ background: c.tone }} /><span style={{ color: '#f6c66b' }}>{c.k}</span>
                 </p>
@@ -123,7 +123,7 @@ export function SolutionReel() {
         })}
 
         <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10"><div className="h-full bg-cobalt" style={{ width: `${p * 100}%` }} /></div>
-        <p className="pointer-events-none absolute bottom-4 right-6 text-[10px] text-white/40">Footage: Pexels (Pexels License)</p>
+        <p className="pointer-events-none absolute bottom-4 right-6 text-[10px] text-star/40">Footage: Pexels (Pexels License)</p>
       </div></div>
     </section>
   )

@@ -30,14 +30,14 @@ export function AppPreview() {
               <aside className="hidden w-44 shrink-0 border-r border-ink/5 bg-white p-4 text-[11px] text-ink/60 md:block">
                 <div className="mb-4 font-display text-sm font-bold text-ink">Constella</div>
                 {['Mission inbox', 'Account twins', 'Solution composer', 'Deal desk', 'Credit & cash', 'Annuity ledger', 'Automation'].map((x, i) => (
-                  <div key={x} className={`mb-1 rounded-lg px-2 py-1.5 ${i === 0 ? 'bg-cobalt font-semibold text-white' : ''}`}>{x}</div>
+                  <div key={x} className={`mb-1 rounded-lg px-2 py-1.5 ${i === 0 ? 'bg-cobalt font-semibold text-star' : ''}`}>{x}</div>
                 ))}
               </aside>
               <div className="min-w-0 flex-1 p-5">
                 <div className="grid gap-3 md:grid-cols-[1.3fr_1fr]">
                   <div className="tile-cobalt !rounded-2xl p-4">
-                    <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-white/50"><Sparkles className="size-3" />Today’s brief · AI generated</p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-white/90">Start with Vision Bank: attach display AMC to 82 installed panels — ₹7.4 L at 40% likelihood. 2 deals are past SLA. Idle pipeline costs ≈ ₹44,754/day.</p>
+                    <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-star/50"><Sparkles className="size-3" />Today’s brief · AI generated</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-star/90">Start with Vision Bank: attach display AMC to 82 installed panels — ₹7.4 L at 40% likelihood. 2 deals are past SLA. Idle pipeline costs ≈ ₹44,754/day.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     {[['Open', '63'], ['Pipeline', '₹5.8 Cr'], ['Credit earned', '₹87 L'], ['Idle cost/day', '₹45K']].map(([k, v]) => (
@@ -58,7 +58,7 @@ export function AppPreview() {
                 </div>
                 <div className="mt-3 flex items-center gap-2">
                   <span className="flex flex-1 items-center gap-2 rounded-full bg-white px-3 py-2 text-[12px] text-ink-soft"><Mic className="size-3.5" />“What should I pitch to TechNova next?”</span>
-                  <span className="flex items-center gap-1 rounded-full bg-cobalt px-3 py-2 text-[11px] font-semibold text-white"><Rocket className="size-3" />Launch campaign</span>
+                  <span className="flex items-center gap-1 rounded-full bg-cobalt px-3 py-2 text-[11px] font-semibold text-star"><Rocket className="size-3" />Launch campaign</span>
                 </div>
               </div>
             </div>

@@ -34,7 +34,7 @@ export default function TeamHub() {
       actions={<button onClick={() => exportCsv(x.leaderboard, 'constella-leaderboard')} className="rounded-full bg-white px-4 py-2 text-sm">Export CSV</button>}>
       <div className="grid gap-4 md:grid-cols-3">
         {podium.map((r: any, i: number) => (
-          <div key={r.id} className={`relative overflow-hidden rounded-[22px] p-5 ${i === 0 ? 'bg-ink text-white' : 'pane'}`}>
+          <div key={r.id} className={`relative overflow-hidden rounded-[22px] p-5 ${i === 0 ? 'feature text-star' : 'pane'}`}>
             <span aria-hidden className="absolute -right-8 -top-8 size-32 rounded-full opacity-30 blur-2xl" style={{ background: DIV_COLORS_MAP[r.division] }} />
             <div className="flex items-center gap-2"><Medal className={`size-5 ${i === 0 ? 'text-gold-bright' : 'text-gold'}`} /><span className="font-mono text-[11px] uppercase tracking-widest opacity-60">#{i + 1} · {r.division} · {r.region}</span></div>
             <div className="mt-2 text-2xl font-semibold">{r.name}</div>

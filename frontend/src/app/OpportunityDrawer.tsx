@@ -110,7 +110,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
               <div>
                 <p className="label mb-2 flex items-center gap-1.5"><Users className="size-3.5" /> Ownership</p>
                 <div className="flex flex-wrap gap-2 text-sm">
-                  {o.lead_rep && <span className="rounded-full bg-[#ece4d6] px-3 py-1 text-white">Lead · {o.lead_rep.name} ({o.lead_division})</span>}
+                  {o.lead_rep && <span className="rounded-full bg-polaris/15 px-3 py-1 text-polaris">Lead · {o.lead_rep.name} ({o.lead_division})</span>}
                   {o.assists.map((a: any) => <span key={a.rep_id} className="rounded-full bg-white px-3 py-1">{a.role} · {a.name} · {Math.round((a.credit ?? 0) * 100)}%</span>)}
                 </div>
                 {o.explanation?.routing && <p className="mt-2 text-xs text-ink-soft">{o.explanation.routing.division_rule} · {o.explanation.routing.rep_rule}</p>}
@@ -159,7 +159,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 <div className="flex flex-wrap gap-2">
                   {NEXT[o.status].map((n, i) => (
                     <button key={n.action} onClick={() => act.mutate(n.action)} disabled={act.isPending}
-                      className={`rounded-full px-4 py-2 text-sm font-medium transition-transform hover:scale-[1.03] disabled:opacity-50 ${i === 0 ? 'bg-[#ece4d6] text-white' : 'bg-white'}`}>{n.label}</button>
+                      className={`rounded-full px-4 py-2 text-sm font-medium transition-transform hover:scale-[1.03] disabled:opacity-50 ${i === 0 ? 'bg-polaris font-semibold text-void' : 'bg-white'}`}>{n.label}</button>
                   ))}
                 </div>
               )}
@@ -168,7 +168,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 <span className="mr-auto text-ink-soft">Was this recommendation useful?</span>
                 <button onClick={() => fb.mutate(true)} className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 hover:bg-spec-svc/10"><ThumbsUp className="size-3.5" />Useful</button>
                 <button onClick={() => fb.mutate(false)} className="flex items-center gap-1 rounded-full bg-white px-3 py-1.5 hover:bg-danger/10"><ThumbsDown className="size-3.5" />Not relevant</button>
-                {user?.role !== 'partner' && <button onClick={() => share.mutate()} className="flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-white"><Link2 className="size-3.5" />Share proposal link</button>}
+                {user?.role !== 'partner' && <button onClick={() => share.mutate()} className="flex items-center gap-1 rounded-full btn-polaris px-3 py-1.5 text-void"><Link2 className="size-3.5" />Share proposal link</button>}
               </div>
 
               <div>

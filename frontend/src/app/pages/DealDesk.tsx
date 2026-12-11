@@ -89,7 +89,7 @@ export default function DealDesk() {
                   <label className="block text-sm"><span className="label">Reason</span>
                     <input value={reason} onChange={(e) => setReason(e.target.value)} className="mt-1 h-10 w-full rounded-xl border border-ink/10 bg-white px-3 text-sm" /></label>
                   {user.role !== 'partner' && (
-                    <button onClick={() => submit.mutate()} className="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-white"><Gavel className="size-4" />Submit to deal desk</button>
+                    <button onClick={() => submit.mutate()} className="flex items-center gap-2 rounded-full btn-polaris px-5 py-2.5 text-sm font-medium text-void"><Gavel className="size-4" />Submit to deal desk</button>
                   )}
                 </>
               )}
