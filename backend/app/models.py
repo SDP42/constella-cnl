@@ -338,3 +338,4 @@ class ErasureRequest(SQLModel, table=True):
 from app.models_ext.platform import BusinessRule, EntityEvent  # noqa: E402, F401
 from app.models_ext.stock import SkuCompatibility, StockLevel, Warehouse  # noqa: E402, F401
 from app.models_ext.service import ServiceTicket  # noqa: E402, F401
+from app.models_ext.rebate import RebateClaim, Scheme, SchemeSlab  # noqa: E402, F401
