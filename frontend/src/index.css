@@ -270,6 +270,33 @@ main [class*='grid-cols-'] > *, main .grid > * { min-width: 0; }
 .recharts-text { fill: #aba6bc; }
 .recharts-cartesian-axis-tick-value { font-family: var(--font-mono); font-size: 10.5px; }
 
+/* recharts, high-tech pass: every series glows in its own colour (filter in components/viz/ChartFX), lines draw in,
+   bars brighten on hover, the tooltip is a glass HUD, the grid is a faint dotted lattice */
+.recharts-line-curve, .recharts-area-curve, .recharts-radar-polygon { filter: url(#cn-glow); }
+.recharts-line-curve:not([stroke-dasharray]) { stroke-dasharray: 3000; stroke-dashoffset: 3000; animation: cn-draw 1.8s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cn-draw { to { stroke-dashoffset: 0; } }
+.recharts-area-area { animation: cn-rise .9s cubic-bezier(.22,1,.36,1) both; mask: url(#cn-fade); }
+.recharts-area-curve { stroke-width: 2px; }
+.recharts-bar-rectangle path { mask: url(#cn-fade); }
+@keyframes cn-rise { from { opacity: 0; } to { opacity: 1; } }
+.recharts-bar-rectangle path, .recharts-bar-rectangle rect { transition: filter .25s, opacity .25s; }
+.recharts-bar-rectangle:hover path, .recharts-bar-rectangle:hover rect { filter: url(#cn-glow) brightness(1.2); }
+.recharts-bar-rectangles { filter: url(#cn-glow-soft); }
+.recharts-active-dot circle, .recharts-dot { filter: url(#cn-glow); }
+.recharts-active-dot circle { r: 5; stroke: #05061a; stroke-width: 2; }
+.recharts-scatter-symbol path { filter: url(#cn-glow-soft); }
+.recharts-pie-sector path, .recharts-sector { filter: url(#cn-glow-soft); }
+.recharts-cartesian-grid line { stroke-dasharray: 2 6; }
+.recharts-cartesian-axis-line { display: none; }
+.recharts-tooltip-cursor { fill: rgb(246 198 107 / .05); stroke: rgb(246 198 107 / .35); stroke-dasharray: 3 4; }
+.recharts-default-tooltip {
+  background: linear-gradient(160deg, rgb(20 24 58 / .92), rgb(10 12 34 / .92)) !important; backdrop-filter: blur(10px);
+  border: 1px solid rgb(246 198 107 / .25) !important; box-shadow: 0 0 0 1px rgb(255 255 255 / .03) inset, 0 18px 40px -14px #000, 0 0 30px -14px #f6c66b !important;
+}
+.recharts-tooltip-label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #f6c66b !important; }
+.recharts-legend-item-text { color: #aba6bc !important; font-size: 11.5px; }
+@media (prefers-reduced-motion: reduce) { .recharts-line-curve, .recharts-area-area { animation: none !important; stroke-dashoffset: 0 !important; } }
+
 /* meeting brief: print the account twin cleanly */
 @media print {
   aside, header, .print\:hidden, canvas { display: none !important; }
@@ -305,3 +332,6 @@ main [class*='grid-cols-'] > *, main .grid > * { min-width: 0; }
 @keyframes pitchpulse { 0%, 100% { box-shadow: 0 0 0 2px #f6c66b, 0 0 36px 4px rgb(246 198 107 / 0.35), 0 0 0 9999px rgb(5 6 26 / 0.58); } 50% { box-shadow: 0 0 0 2px #ffd58a, 0 0 56px 10px rgb(246 198 107 / 0.45), 0 0 0 9999px rgb(5 6 26 / 0.58); } }
 @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .animate-\[flowdash_1\.6s_linear_infinite\], .animate-\[flowdash_1\.3s_linear_infinite\] { animation: none !important; } }
+
+@keyframes hudscan { 0% { top: -10%; } 100% { top: 105%; } }
+@keyframes cn-shimmer { 0% { left: -20%; } 60%, 100% { left: 110%; } }

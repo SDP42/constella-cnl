@@ -129,6 +129,8 @@ export function RingGauge({ value, label, sub, color = '#f6c66b', size = 132, di
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg viewBox="0 0 120 120" className="size-full -rotate-90">
           <circle cx="60" cy="60" r={r} fill="none" stroke="rgba(236,228,214,.07)" strokeWidth="9" />
+          <circle cx="60" cy="60" r={r + 7.5} fill="none" stroke="rgba(236,228,214,.16)" strokeWidth="2.5" strokeDasharray="0.8 4.6" />
+          <circle cx="60" cy="60" r={r - 8} fill="none" stroke={color} strokeOpacity=".15" strokeWidth="0.8" strokeDasharray="2 3" />
           <motion.circle cx="60" cy="60" r={r} fill="none" stroke={color} strokeWidth="9" strokeLinecap="round" strokeDasharray={c}
             initial={reduce ? false : { strokeDashoffset: c }} animate={seen ? { strokeDashoffset: c * (1 - Math.min(1, value)) } : {}} transition={{ duration: 1.4, ease: EASE }}
             style={{ filter: `drop-shadow(0 0 6px ${color}88)` }} />
@@ -144,32 +146,44 @@ export function RingGauge({ value, label, sub, color = '#f6c66b', size = 132, di
 export function WalletArc({ share, budget, spend }: { share: number; budget: number; spend: number }) {
   const [ref, seen] = useSeen<HTMLDivElement>()
   const reduce = useReducedMotion()
-  const R = 120, cx = 150, cy = 150, len = Math.PI * R
-  const s = Math.max(0.012, Math.min(1, share)) // keep a visible sliver
-  const arc = `M${cx - R},${cy} A${R},${R} 0 0 1 ${cx + R},${cy}`
-  const ang = Math.PI * (1 - s)
-  const mx = cx + R * Math.cos(ang), my = cy - R * Math.sin(ang)
+  const cx = 150, cy = 156, R = 112, N = 44
+  const s = Math.max(0, Math.min(1, share))
+  const lit = Math.max(1, Math.round(s * N))
+  const pt = (a: number, r: number) => [cx + r * Math.cos(Math.PI - a * Math.PI), cy - r * Math.sin(Math.PI - a * Math.PI)]
+  const seg = (k: number) => {
+    const g = 0.18 / N
+    const [x1, y1] = pt(k / N + g, R), [x2, y2] = pt((k + 1) / N - g, R)
+    return `M${x1},${y1} A${R},${R} 0 0 1 ${x2},${y2}`
+  }
+  const [mx, my] = pt(s, R + 22)
+  const [lx, ly] = pt(s, R + 34)
   return (
     <div ref={ref} className="relative">
-      <svg viewBox="0 0 300 180" className="mx-auto w-full max-w-[360px]">
-        <path d={arc} fill="none" stroke="rgba(236,228,214,.07)" strokeWidth="22" strokeLinecap="round" />
-        <motion.path d={arc} fill="none" stroke="#ff8a65" strokeWidth="22" strokeLinecap="round" strokeDasharray={len}
-          initial={reduce ? false : { strokeDashoffset: len }} animate={seen ? { strokeDashoffset: 0 } : {}} transition={{ duration: 1.3, ease: EASE }} opacity={0.55} />
-        <motion.path d={arc} fill="none" stroke="#f6c66b" strokeWidth="22" strokeLinecap="round" strokeDasharray={len}
-          initial={reduce ? false : { strokeDashoffset: len }} animate={seen ? { strokeDashoffset: len * (1 - s) } : {}} transition={{ duration: 1.3, ease: EASE, delay: 0.5 }}
-          style={{ filter: 'drop-shadow(0 0 10px #f6c66b)' }} />
-        <motion.g initial={reduce ? false : { opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 1.4 }}>
-          <line x1={mx} y1={my} x2={mx - 6} y2={my - 26} stroke="#f6c66b" strokeWidth="1" />
-          <text x={mx - 8} y={my - 30} textAnchor="end" className="fill-polaris font-mono text-[10px] uppercase tracking-wider">CNL today</text>
+      <svg viewBox="0 0 300 190" className="mx-auto w-full max-w-[360px]">
+        {/* outer scale */}
+        <path d={`M${cx - R - 18},${cy} A${R + 18},${R + 18} 0 0 1 ${cx + R + 18},${cy}`} fill="none" stroke="rgba(236,228,214,.12)" strokeWidth="1" />
+        {Array.from({ length: 11 }, (_, i) => { const [a, b] = pt(i / 10, R + 18), [c, d] = pt(i / 10, R + (i % 5 ? 23 : 27)); return <line key={i} x1={a} y1={b} x2={c} y2={d} stroke="rgba(236,228,214,.3)" strokeWidth="1" /> })}
+        <path d={`M${cx - R + 22},${cy} A${R - 22},${R - 22} 0 0 1 ${cx + R - 22},${cy}`} fill="none" stroke="rgba(246,198,107,.15)" strokeWidth="1" strokeDasharray="2 5" />
+        {/* segments: CNL's share lit, the rest is what leaks to other distributors */}
+        {Array.from({ length: N }, (_, k) => {
+          const on = k < lit
+          return <motion.path key={k} d={seg(k)} fill="none" stroke={on ? '#f6c66b' : '#ff8a65'} strokeWidth="16"
+            initial={reduce ? false : { opacity: 0 }} animate={seen ? { opacity: on ? 1 : 0.28 } : {}} transition={{ delay: (on ? 0.4 : 0) + k * 0.018, duration: 0.3 }}
+            style={on ? { filter: 'url(#cn-glow)' } : undefined} />
+        })}
+        {/* marker */}
+        <motion.g initial={reduce ? false : { opacity: 0 }} animate={seen ? { opacity: 1 } : {}} transition={{ delay: 1.2 }}>
+          <circle cx={mx} cy={my} r="3.5" fill="#f6c66b" style={{ filter: 'url(#cn-glow)' }} />
+          <text x={lx} y={ly} textAnchor={s < 0.5 ? 'start' : 'end'} className="fill-polaris font-mono text-[9.5px] uppercase tracking-wider">CNL today</text>
         </motion.g>
-        <text x={cx} y={cy - 34} textAnchor="middle" className="fill-dust font-mono text-[10px] uppercase tracking-[0.18em]">Wallet share</text>
-        <text x={cx} y={cy + 4} textAnchor="middle" className="num fill-star text-[40px]" style={{ letterSpacing: '-0.04em' }}>{pct(share, 1)}</text>
-        <text x={cx - R} y={cy + 24} textAnchor="middle" className="fill-dust text-[10px]">0</text>
-        <text x={cx + R} y={cy + 24} textAnchor="middle" className="fill-dust text-[10px]">{inr(budget, 1)}</text>
+        <text x={cx} y={cy - 46} textAnchor="middle" className="fill-dust font-mono text-[9.5px] uppercase tracking-[0.22em]">Wallet share</text>
+        <text x={cx} y={cy - 8} textAnchor="middle" className="num fill-star text-[38px]" style={{ letterSpacing: '-0.04em', filter: 'url(#cn-glow-soft)' }}>{pct(share, 1)}</text>
+        <text x={cx - R - 18} y={cy + 16} textAnchor="middle" className="fill-dust font-mono text-[9.5px]">0</text>
+        <text x={cx + R + 18} y={cy + 16} textAnchor="middle" className="fill-dust font-mono text-[9.5px]">{inr(budget, 1)}</text>
       </svg>
       <div className="mt-1 grid grid-cols-2 gap-2 text-center text-xs">
-        <div className="rounded-xl bg-polaris/[0.07] px-2 py-2"><span className="block font-mono text-[10px] uppercase tracking-wider text-polaris">With CNL</span><b className="num text-base text-star">{inr(spend)}</b></div>
-        <div className="rounded-xl bg-[#ff8a65]/[0.08] px-2 py-2"><span className="block font-mono text-[10px] uppercase tracking-wider text-[#ff8a65]">Leaks elsewhere</span><b className="num text-base text-star">{inr(Math.max(0, budget - spend))}</b></div>
+        <div className="rounded-xl border border-polaris/20 bg-polaris/[0.07] px-2 py-2"><span className="block font-mono text-[10px] uppercase tracking-wider text-polaris">With CNL</span><b className="num text-base text-star">{inr(spend)}</b></div>
+        <div className="rounded-xl border border-[#ff8a65]/20 bg-[#ff8a65]/[0.08] px-2 py-2"><span className="block font-mono text-[10px] uppercase tracking-wider text-[#ff8a65]">Leaks elsewhere</span><b className="num text-base text-star">{inr(Math.max(0, budget - spend))}</b></div>
       </div>
     </div>
   )

@@ -222,3 +222,51 @@ def partner(s: Session = Depends(get_session), p: Principal = Depends(current_pr
     return {"title": "Dealing with CNL", "system": "Email, WhatsApp and PDF quotes", "name": a.name, "contacts": contacts,
             "invoices": [{"date": t.tx_date.isoformat(), "division": DIV.get(t.division_code, t.division_code), "item": _label(t.category), "amount": round(t.amount)} for t in tx[:10]],
             "after": {"proposals": len(opps), "value": round(sum(o.est_value for o in opps)), "contacts": 1}}
+
+
+@router.get("/desk")
+def desk(s: Session = Depends(get_session), p: Principal = Depends(current_principal)) -> dict[str, Any]:
+    """Everything the 'CNL desk today' simulator needs for one real partner: the lead it would send, its records as
+    each ERP holds them, the division price lists, and what Constella knows about the same partner."""
+    from app.api.accounts import account_twin  # the twin, as the Account twin screen shows it
+
+    if p.role == "partner":
+        raise HTTPException(403, "not for partners")
+    aid = showcase(s, p)["id"]
+    if aid is None:
+        raise HTTPException(404, "no partner visible to this seat")
+    a = s.get(Account, aid)
+    twin = account_twin(aid, s, p)
+    led = account(aid, s, p)
+    prods = s.exec(select(Product)).all()
+    # the best-fitting solution that is not already complete: the lead asks for it
+    sols = [x for x in twin["solutions"] if x.get("fit") and x.get("coverage", 1) < 1] or twin["solutions"]
+    sol = sols[0]
+    lines = []
+    for c in sol["components"]:
+        cands = sorted([x for x in prods if x.category == c["category"]], key=lambda x: x.unit_price)
+        if not cands:
+            continue
+        pick = cands[len(cands) // 2]
+        lines.append({"category": c["category"], "label": c["label"], "division": DIV.get(c["division"], c["division"]), "owned": c["owned"],
+                      "qty": max(1, int(c.get("per100", 1))), "sku": pick.sku, "name": pick.name, "price": round(pick.unit_price), "margin": pick.margin_pct})
+    need = [x for x in lines if not x["owned"]] or lines
+    first = led["ledgers"][0]["name"] if led["ledgers"] else a.name
+    return {
+        "account": {"id": a.id, "name": a.name, "city": a.city, "vertical": a.vertical, "type": a.account_type.value},
+        "mail": {"from": f"purchase@{a.name.split()[0].lower()}{a.name.split()[-1][:4].lower()}.in", "name": first,
+                 "subject": f"Enquiry: {sol['name']} for a {a.vertical} client, {a.city}",
+                 "needs": [{"category": x["category"], "label": x["label"], "qty": x["qty"]} for x in need]},
+        "ledgers": led["ledgers"],
+        "products": [{"sku": x.sku, "name": x.name, "brand": x.brand, "category": x.category, "label": _label(x.category),
+                      "division": DIV.get(x.division_code, x.division_code), "price": round(x.unit_price)} for x in prods],
+        "constella": {
+            "names": [l["name"] for l in led["ledgers"]], "systems": sorted({l["system"] for l in led["ledgers"]}),
+            "divisions": [{"name": d["name"], "spend": round(d["spend"])} for d in twin["divisions"]],
+            "spend_12m": twin["account"]["spend_12m"], "wallet": twin["account"]["est_annual_tech_spend"], "share": twin["account"]["wallet_share"],
+            "credit_limit": a.credit_limit, "credit_used": a.credit_used, "headroom": max(0.0, a.credit_limit - a.credit_used), "pay_days": a.avg_payment_days,
+            "solution": {"name": sol["name"], "lines": lines},
+            "opportunities": [{"title": o["title"], "value": o["est_value"], "kind": o["kind"], "lead": (o.get("lead_rep") or {}).get("name")} for o in twin["opportunities"]],
+            "owner": (twin.get("owner") or {}).get("name"),
+        },
+    }

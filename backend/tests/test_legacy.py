@@ -34,3 +34,11 @@ def test_partner_sees_only_own_dealings(client, login):
     d = client.get("/api/legacy/partner", headers=login("vikram")).json()
     assert d["name"] == "TechNova Systems"
     assert len(d["contacts"]) == 5
+
+
+def test_desk_simulator_has_a_real_partner_and_its_trap(client, login):
+    d = client.get("/api/legacy/desk", headers=login("priya")).json()
+    assert d["mail"]["needs"] and d["products"]
+    assert len(d["constella"]["names"]) == len(d["ledgers"])
+    assert all(l["price"] > 0 for l in d["constella"]["solution"]["lines"])
+    assert client.get("/api/legacy/desk", headers=login("vikram")).status_code == 403

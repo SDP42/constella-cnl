@@ -104,10 +104,17 @@ export function StatusPill({ status }: { status: string }) {
 }
 
 export function Bar({ value, color = '#f6c66b', max = 1 }: { value: number; color?: string; max?: number }) {
+  const w = Math.min(100, (value / max) * 100)
   return (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-star/[0.07]">
-      <motion.div className="h-full rounded-full" initial={{ width: 0 }} whileInView={{ width: `${Math.min(100, (value / max) * 100)}%` }} viewport={{ once: true }}
-        transition={{ duration: 0.9, ease: EASE }} style={{ background: color }} />
+    <div className="relative h-2 w-full rounded-full bg-star/[0.06] shadow-[inset_0_0_0_1px_rgb(236_228_214/0.05)]">
+      {/* quarter ticks */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 flex justify-between px-[25%]">{[0, 1, 2].map((i) => <span key={i} className="h-full w-px bg-star/[0.08]" />)}</div>
+      <motion.div className="relative h-full overflow-hidden rounded-full" initial={{ width: 0 }} whileInView={{ width: `${w}%` }} viewport={{ once: true }}
+        transition={{ duration: 1, ease: EASE }} style={{ background: `linear-gradient(90deg, ${color}33, ${color}cc 70%, ${color})`, boxShadow: `0 0 12px -2px ${color}aa` }}>
+        <span aria-hidden className="absolute inset-y-0 w-10 animate-[cn-shimmer_2.8s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+      </motion.div>
+      {w > 0 && <motion.span aria-hidden className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#05061a]" initial={{ left: 0, opacity: 0 }} whileInView={{ left: `${w}%`, opacity: 1 }} viewport={{ once: true }}
+        transition={{ duration: 1, ease: EASE }} style={{ background: color, boxShadow: `0 0 10px ${color}, 0 0 2px #fff` }} />}
     </div>
   )
 }

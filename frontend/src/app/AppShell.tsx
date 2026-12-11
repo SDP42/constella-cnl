@@ -1,12 +1,15 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, Clapperboard, Handshake, Shell, Skull, Sun, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
-  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, ScanSearch, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
+  Clapperboard, Sun, FastForward, Menu, Users, Building2, Clock, LogOut, Bell, Keyboard, Search, Sparkles,
+  Command as CmdIcon,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { usePitch } from './pitch/store'
+import { HUBS } from './hubs'
+import { HubBar } from './HubBar'
+import { ChartFX } from '@/components/viz/ChartFX'
 import { lensFor, useLens } from './lens/store'
 import { LegacyView, LensReveal, LensToggle } from './lens/Legacy'
 import { toast } from 'sonner'
@@ -25,64 +28,9 @@ import { useSwitchSeat } from './relay/seatSwitch'
 const ROLE_TONE: Record<Role, string> = { rep: '#7c9bff', head: '#f6c66b', architect: '#c39bff', steward: '#5fddb8', partner: '#ff8a65' }
 
 type NavItem = { to: string; label: string; icon: ReactNode; roles: Role[] }
-export const NAV: { group: string; items: NavItem[] }[] = [
-  { group: 'Work', items: [
-    { to: '/app/personas', label: 'Seats & before/after', icon: <Users className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/inbox', label: 'Mission inbox', icon: <Inbox className="size-4" />, roles: ['rep', 'head', 'architect'] },
-    { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
-    { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
-    { to: '/app/accounts', label: 'Account twins', icon: <Building2 className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/channel', label: 'ChannelGuard', icon: <Swords className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
-    { to: '/app/beat', label: 'Beat plan', icon: <Route className="size-4" />, roles: ['rep', 'head'] },
-    { to: '/app/solutions', label: 'Solutions', icon: <Boxes className="size-4" />, roles: ['architect', 'head', 'rep'] },
-    { to: '/app/partner', label: 'My proposals', icon: <Sparkles className="size-4" />, roles: ['partner'] },
-  ] },
-  { group: 'Atlas', items: [
-    { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/truth', label: 'Ground truth', icon: <ScanSearch className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/connect', label: 'Connect', icon: <Cable className="size-4" />, roles: ['head', 'architect', 'steward'] },
-    { to: '/app/river', label: 'Revenue river', icon: <Waves className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/weather', label: 'Deal weather', icon: <CloudSun className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
-    { to: '/app/fading', label: 'Fading stars', icon: <TrendingDown className="size-4" />, roles: ['head', 'rep', 'steward'] },
-    { to: '/app/radar', label: 'Competitor radar', icon: <Radar className="size-4" />, roles: ['head', 'rep', 'architect'] },
-    { to: '/app/whatif', label: 'What-if dial', icon: <Activity className="size-4" />, roles: ['head', 'steward', 'architect'] },
-    { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-  ] },
-  { group: 'Arena', items: [
-    { to: '/app/negotiate', label: 'Negotiation simulator', icon: <Handshake className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
-    { to: '/app/butterfly', label: 'Butterfly effect', icon: <Shell className="size-4" />, roles: ['head', 'rep', 'steward'] },
-    { to: '/app/autopsy', label: 'Deal autopsy', icon: <Skull className="size-4" />, roles: ['head', 'rep', 'steward', 'architect'] },
-  ] },
-  { group: 'Money', items: [
-    { to: '/app/dealdesk', label: 'Deal desk', icon: <Gavel className="size-4" />, roles: ['rep', 'head', 'architect'] },
-    { to: '/app/margin', label: 'MarginLeak', icon: <TrendingDown className="size-4" />, roles: ['head', 'rep', 'steward'] },
-    { to: '/app/rebates', label: 'RebateIQ', icon: <BadgePercent className="size-4" />, roles: ['head', 'rep', 'steward'] },
-    { to: '/app/credit', label: 'Credit & cash', icon: <Landmark className="size-4" />, roles: ['rep', 'head', 'steward'] },
-    { to: '/app/collections', label: 'Collections', icon: <Wallet className="size-4" />, roles: ['head', 'steward', 'rep'] },
-    { to: '/app/service', label: 'ServicePulse', icon: <LifeBuoy className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
-    { to: '/app/annuity', label: 'Annuity ledger', icon: <Repeat className="size-4" />, roles: ['head', 'architect', 'rep'] },
-  ] },
-  { group: 'Intelligence', items: [
-    { to: '/app/scorecard', label: 'PS1 scorecard', icon: <Target className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/territory', label: 'Territory twin', icon: <Globe2 className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/growth', label: 'Growth lab', icon: <Radar className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/insights', label: 'BI & forecast', icon: <BarChart3 className="size-4" />, roles: ['head', 'architect', 'steward'] },
-    { to: '/app/brands', label: 'Brand portal', icon: <Tags className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/graph', label: 'Product universe', icon: <Network className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/learning', label: 'Learning loop', icon: <BrainCircuit className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
-    { to: '/app/model', label: 'Model lab', icon: <FlaskConical className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
-    { to: '/app/pilot', label: 'Pilot lab', icon: <Activity className="size-4" />, roles: ['head'] },
-  ] },
-  { group: 'Operations', items: [
-    { to: '/app/automation', label: 'Automation', icon: <Workflow className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
-    { to: '/app/stock', label: 'StockSense', icon: <PackageSearch className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
-    { to: '/app/ops', label: 'Operations hub', icon: <Truck className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
-    { to: '/app/team', label: 'Team hub', icon: <Trophy className="size-4" />, roles: ['head', 'rep'] },
-    { to: '/app/trust', label: 'Data trust', icon: <Fingerprint className="size-4" />, roles: ['head', 'steward', 'architect'] },
-    { to: '/app/data', label: 'Data unifier', icon: <Database className="size-4" />, roles: ['steward', 'head'] },
-    { to: '/app/security', label: 'Security & audit', icon: <ShieldCheck className="size-4" />, roles: ['head'] },
-  ] },
-]
+// the sidebar is built from the hubs: one group per workspace, its screens as items (see hubs.tsx)
+export const NAV: { group: string; items: NavItem[] }[] = HUBS.map((h) => ({ group: h.title, items: h.features.map(({ to, label, icon, roles }) => ({ to, label, icon, roles })) }))
+const GROUP_ICON: Record<string, ReactNode> = Object.fromEntries(HUBS.map((h) => [h.title, h.icon]))
 
 export function AppShell() {
   const user = useAuth((s) => s.user)!
@@ -147,7 +95,6 @@ export function AppShell() {
   const bloom = Math.max(0, revealAt + 1750 - Date.now()) / 1000
   useEffect(() => { setDrawer(false); setBell(false); setSeats(false) }, [loc.pathname])
 
-  const GROUP_ICON: Record<string, ReactNode> = { Work: <Inbox className="size-4" />, Arena: <Swords className="size-4" />, Atlas: <Telescope className="size-4" />, Money: <Wallet className="size-4" />, Intelligence: <BrainCircuit className="size-4" />, Operations: <Workflow className="size-4" /> }
   const activeGroup = items.find((g) => g.items.some((i) => loc.pathname.startsWith(i.to)))?.group ?? items[0]?.group
   useEffect(() => { setOpenGroup(activeGroup ?? null) }, [activeGroup])
   const navList = (idPrefix: string) => (
@@ -318,6 +265,7 @@ export function AppShell() {
         </header>
         <main className="min-w-0 flex-1">
           {!without && user.role !== 'partner' && loc.pathname === homeFor(user.role) && <MorningBrief />}
+          {user.role !== 'partner' && <HubBar path={loc.pathname} role={user.role} />}
           {without ? (
             <motion.div key={`legacy${loc.pathname}`} initial={reduce ? false : { opacity: 0, filter: 'grayscale(1) blur(8px)' }} animate={{ opacity: 1, filter: 'grayscale(0) blur(0px)' }} transition={{ duration: 0.6, ease: EASE }}>
               <LegacyView lens={lens!} />
@@ -329,6 +277,7 @@ export function AppShell() {
             </motion.div>
           )}
         </main>
+        <ChartFX />
         {lens && <LensToggle lens={lens} />}
         <AnimatePresence>{revealing && lens && <LensReveal key={reveal} lens={lens} onDone={() => setRevealing(false)} />}</AnimatePresence>
       </div>

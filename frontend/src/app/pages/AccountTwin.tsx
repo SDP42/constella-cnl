@@ -11,7 +11,7 @@ import { OpportunityDrawer } from '../OpportunityDrawer'
 import { WalletArc } from '@/components/viz'
 import { CHART, DIV_COLORS_MAP, DIV_NAME } from '../theme'
 
-const TwinStack = lazy(() => import('@/components/three/TwinStack').then((m) => ({ default: m.TwinStack })))
+const TwinCore = lazy(() => import('@/components/three/TwinCore').then((m) => ({ default: m.TwinCore })))
 
 export default function AccountTwin() {
   const { id } = useParams()
@@ -25,8 +25,8 @@ export default function AccountTwin() {
   const totalSpend = t.divisions.reduce((s: number, x: any) => s + x.spend, 0) || 1
   const layers = t.divisions.map((dv: any) => {
     const cats = t.categories.filter((c: any) => c.division === dv.code)
-    const best = Math.max(0, ...cats.filter((c: any) => !c.owned).map((c: any) => c.probability ?? 0))
-    return { code: dv.code, name: dv.name, color: DIV_COLORS_MAP[dv.code], share: dv.spend / totalSpend, owned: dv.spend > 0, p: best }
+    const ws = cats.filter((c: any) => !c.owned).sort((x: any, y: any) => (y.probability ?? 0) - (x.probability ?? 0))
+    return { code: dv.code, name: dv.name, color: DIV_COLORS_MAP[dv.code], share: dv.spend / totalSpend, owned: dv.spend > 0, p: ws[0]?.probability ?? 0, hint: ws[0]?.label }
   })
   const whitespace = t.categories.filter((c: any) => !c.owned && c.probability != null).sort((x: any, y: any) => y.probability - x.probability)
 
@@ -39,9 +39,9 @@ export default function AccountTwin() {
         <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-full btn-polaris px-3 py-1.5 text-xs font-medium text-void print:hidden"><Printer className="size-3.5" />Meeting brief</button>
       </>}>
       <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
-        <Card pitch="twin-stack" title="The twin" sub="One disc per CNL division · solid = buys today · glass = whitespace (pulses with model probability) · drag to rotate" pad={false}>
-          <Suspense fallback={<div className="h-[380px]" />}>
-            <TwinStack layers={layers} annuity={layers.find((l: any) => l.code === 'SVC')?.owned ?? false} className="h-[380px]" />
+        <Card pitch="twin-stack" title="The twin" sub="The partner at the core, one orbit per CNL division · lit arc = buys today (length = share) · dashed orbit = whitespace, beacon pulses with the model's probability · drag to rotate" pad={false}>
+          <Suspense fallback={<div className="h-[420px]" />}>
+            <TwinCore layers={layers} share={a.wallet_share} annuity={layers.find((l: any) => l.code === 'SVC')?.owned ?? false} className="h-[420px]" />
           </Suspense>
           <div className="flex flex-wrap gap-3 border-t border-ink/5 px-5 py-3">
             {layers.map((l: any) => (
