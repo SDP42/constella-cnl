@@ -11,6 +11,7 @@ import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, C
 import { api } from '@/lib/api'
 import { homeFor, useAuth, type Role } from '@/lib/auth'
 import { MorningBrief } from './MorningBrief'
+import { useStickyColumns } from './stickyColumns'
 import { Copilot } from './Copilot'
 
 type NavItem = { to: string; label: string; icon: ReactNode; roles: Role[] }
@@ -59,6 +60,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
 export function AppShell() {
   const user = useAuth((s) => s.user)!
   const loc = useLocation()
+  useStickyColumns(loc.pathname)
   const logout = useAuth((s) => s.logout)
   const nav = useNavigate()
   const qc = useQueryClient()
