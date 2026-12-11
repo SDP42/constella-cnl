@@ -40,6 +40,7 @@ const Impact = lazy(() => import('./pages/Impact'))
 const Relay = lazy(() => import('./pages/Relay'))
 const Sky = lazy(() => import('./pages/Sky'))
 const Connect = lazy(() => import('./pages/Connect'))
+const River = lazy(() => import('./pages/River'))
 
 export default function AppRoutes() {
   const user = useAuth((s) => s.user)
@@ -53,7 +54,7 @@ export default function AppRoutes() {
           ['inbox', <Inbox />], ['command', <Command />], ['accounts', <Accounts />], ['accounts/:id', <AccountTwin />],
           ['solutions', <Solutions />], ['insights', <Insights />], ['brands', <Brands />], ['graph', <Graph />],
           ['model', <ModelLab />], ['pilot', <Pilot />], ['automation', <Automation />], ['data', <DataUnifier />],
-          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />], ['rebates', <Rebates />], ['channel', <Channel />], ['margin', <Margin />], ['impact', <Impact />], ['relay', <Relay />], ['sky', <Sky />], ['connect', <Connect />],
+          ['security', <Security />], ['partner', <Partner />], ['credit', <CreditCash />], ['dealdesk', <DealDesk />], ['annuity', <Annuity />], ['growth', <GrowthLab />], ['ops', <OpsHub />], ['team', <TeamHub />], ['trust', <DataTrust />], ['territory', <Territory />], ['site/:id', <SiteTwin />], ['learning', <Learning />], ['scorecard', <Scorecard />], ['beat', <BeatPlan />], ['collections', <Collections />], ['stock', <Stock />], ['service', <Service />], ['rebates', <Rebates />], ['channel', <Channel />], ['margin', <Margin />], ['impact', <Impact />], ['relay', <Relay />], ['sky', <Sky />], ['connect', <Connect />], ['river', <River />],
         ].filter(([path]) => user.role !== 'partner' || path === 'partner').map(([path, el]) => (
           <Route key={path as string} path={path as string} element={<Suspense fallback={fallback}>{el}</Suspense>} />
         ))}

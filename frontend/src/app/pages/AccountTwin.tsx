@@ -5,6 +5,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { inr, pct, titleCase } from '@/lib/format'
 import { Bar, Card, DivDot, Loading, Page, Stat, useApi, Reasoning } from '../kit'
 import { Health360 } from '../Health360'
+import { PartnerDNA } from '@/components/PartnerDNA'
 import { OppRow } from './Inbox'
 import { OpportunityDrawer } from '../OpportunityDrawer'
 import { CHART, DIV_COLORS_MAP, DIV_NAME } from '../theme'
@@ -15,6 +16,7 @@ export default function AccountTwin() {
   const { id } = useParams()
   const d = useApi<any>(['twin', id], `/api/accounts/${id}`)
   const look = useApi<any>(['look', id], `/api/accounts/${id}/lookalikes`)
+  const dna = useApi<any>(['dna', id], `/api/atlas/dna/${id}`)
   const [open, setOpen] = useState<number | null>(null)
   const t = d.data
   if (!t) return <Page title="Loading…"><Loading rows={8} /></Page>
@@ -72,6 +74,10 @@ export default function AccountTwin() {
       </div>
 
       <Health360 accountId={a.id} />
+
+      <Card className="mt-4" title={<>Partner <em className="serif text-polaris">DNA</em></>} sub="Twelve months of buying, one spoke per category. Red spokes are what similar partners buy and this one doesn't.">
+        {dna.data ? <PartnerDNA d={dna.data} /> : <Loading rows={6} />}
+      </Card>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-3">
         <Card title="Spend by division over time" sub="The silos, made visible" className="xl:col-span-2">

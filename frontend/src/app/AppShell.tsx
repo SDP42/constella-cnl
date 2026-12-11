@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
+  Activity, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
   BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -27,6 +27,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
     { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
     { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/connect', label: 'Connect', icon: <Cable className="size-4" />, roles: ['head', 'architect', 'steward'] },
+    { to: '/app/river', label: 'Revenue river', icon: <Waves className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
     { to: '/app/sky', label: 'Partner sky', icon: <Telescope className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/accounts', label: 'Account twins', icon: <Building2 className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
