@@ -72,3 +72,23 @@ def dna(aid: int, s: Session = Depends(get_session), p: Principal = Depends(curr
     months = [(state.now.date().replace(day=1) - timedelta(days=30 * i)).strftime("%Y-%m") for i in range(11, -1, -1)]
     return {"account": {"id": acc.id, "name": acc.name, "type": getattr(acc.account_type, "value", acc.account_type), "vertical": acc.vertical, "city": acc.city},
             "months": months, "genes": genes, "cells": cells, "missing": missing[:6], "peers": len(peers)}
+
+
+@router.get("/sky-timeline")
+def sky_timeline(s: Session = Depends(get_session), p: Principal = Depends(current_principal)) -> dict[str, Any]:
+    """Monthly CNL spend per partner for the last 12 months: drives the time-machine playback on the partner sky."""
+    if p.role == "partner":
+        raise HTTPException(403, "staff only")
+    months = [(state.now.date().replace(day=1) - timedelta(days=30 * i)).strftime("%Y-%m") for i in range(11, -1, -1)]
+    since = state.now.date() - timedelta(days=365)
+    ym = func.strftime("%Y-%m", Transaction.tx_date)
+    q = select(Transaction.account_id, ym, func.sum(Transaction.amount)).where(Transaction.tx_date >= since).group_by(Transaction.account_id, ym)
+    ids = visible_account_ids(s, p)
+    if ids is not None:
+        q = q.where(Transaction.account_id.in_(list(ids)))  # type: ignore[union-attr]
+    idx = {m: i for i, m in enumerate(months)}
+    series: dict[int, list[int]] = {}
+    for aid, m, a in s.exec(q).all():
+        if m in idx:
+            series.setdefault(aid, [0] * 12)[idx[m]] = round(a or 0)
+    return {"months": months, "series": series}

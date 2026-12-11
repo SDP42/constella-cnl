@@ -21,3 +21,10 @@ def test_dna_shape_and_scope(client, login):
     assert len(d["months"]) == 12 and d["genes"]
     assert all(not g["has"] for g in d["missing"])
     assert client.get("/api/atlas/dna/1", headers=login("vikram")).status_code == 403  # partners stay in their workspace
+
+
+def test_sky_timeline_is_twelve_months_per_partner(client, login):
+    d = client.get("/api/atlas/sky-timeline", headers=login("rakesh")).json()
+    assert len(d["months"]) == 12 and d["series"]
+    assert all(len(v) == 12 for v in d["series"].values())
+    assert client.get("/api/atlas/sky-timeline", headers=login("vikram")).status_code == 403
