@@ -93,6 +93,7 @@ Measured with the same lite-mode probe as Phase 2a on macOS with 600 accounts:
 
 - The pipeline rebuild that runs at deploy peaks at 359 MB and takes about 40 s.
 - On local data, the heaviest new endpoint (`/api/margin/exceptions`) answers in 0.17 s, so roughly 1.7 s at 0.1 CPU. Repeat reads are served from the per-identity response cache.
+- The live check found one hot spot. `/api/service/candidates` took 16–18 s on Render, because pandas spent its time on about 1,770 tiny per-partner groups. It was rewritten with plain Python and column-only selects. The output is byte-for-byte identical, and the local time fell from 0.77 s to 0.07 s.
 - About 215 MB of headroom remains under 512 MB.
 - No new Python dependencies: rapidfuzz, pandas and Alembic were already installed.
 
