@@ -4,12 +4,13 @@ import {
   BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { GlyphRow } from '@/components/Glyph'
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { api } from '@/lib/api'
-import { useAuth, type Role } from '@/lib/auth'
+import { homeFor, useAuth, type Role } from '@/lib/auth'
+import { MorningBrief } from './MorningBrief'
 import { Copilot } from './Copilot'
 
 type NavItem = { to: string; label: string; icon: ReactNode; roles: Role[] }
@@ -57,6 +58,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
 
 export function AppShell() {
   const user = useAuth((s) => s.user)!
+  const loc = useLocation()
   const logout = useAuth((s) => s.logout)
   const nav = useNavigate()
   const qc = useQueryClient()
@@ -173,7 +175,7 @@ export function AppShell() {
             </button>
           </div>
         </header>
-        <main className="min-w-0 flex-1"><Outlet /></main>
+        <main className="min-w-0 flex-1">{user.role !== 'partner' && loc.pathname === homeFor(user.role) && <MorningBrief />}<Outlet /></main>
       </div>
 
       <CommandDialog open={cmd} onOpenChange={setCmd} title="Search" description="Jump to a screen or a partner">
