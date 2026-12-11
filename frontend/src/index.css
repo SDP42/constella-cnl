@@ -1,45 +1,65 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/outfit";
-@import "@fontsource-variable/work-sans";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
 @import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Constella v5 — "Porcelain & Cobalt" (design-system/constella/MASTER.md)
-   UI UX Pro Max: Bento Box Grid + Exaggerated Minimalism; Outfit / Work Sans / JetBrains Mono */
+/* Constella v6 — "The Observatory" (design-system/constella/MASTER.md)
+   Every partner is a star. Night ground, starlight ivory, Polaris amber, stellar-class division spectrum. */
 @theme inline {
-  --font-sans: 'Work Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Outfit Variable', ui-sans-serif, sans-serif;
-  --font-display: 'Outfit Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Instrument Sans Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Instrument Sans Variable', ui-sans-serif, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 
-  --color-porcelain: #f6f7fb;
-  --color-mist: #eef1f8;
-  --color-cobalt: #2b4bff;
-  --color-cobalt-deep: #1a2fcc;
-  --color-cobalt-soft: #e8ecff;
-  --color-coral: #ff5a3c;
-  --color-coral-deep: #d9381e;
-  --color-saffron: #ffb020;
-  --color-teal: #0fa88f;
-  --color-violet: #7b5cff;
+  /* the sky */
+  --color-void: #05061a;
+  --color-sky: #070918;
+  --color-dome: #0e1128;
+  --color-dome-2: #151a38;
+  --color-dome-3: #1c2246;
+  --color-star: #ece4d6;
+  --color-dust: #aba6bc;
+  --color-polaris: #f6c66b;
+  --color-polaris-deep: #d9a441;
+  --color-ice: #8fb8ff;
+  --color-good: #5fddb8;
+  --color-caution: #ffb45e;
+  --color-alert: #ff6b7a;
 
-  /* legacy names, re-pointed so every screen moves to the new palette */
-  --color-pearl: #f6f7fb;
-  --color-ink: #0b1026;
-  --color-ink-soft: #4a5272;
-  --color-spec-eb: #2b4bff;
-  --color-spec-hon: #e59a00;
-  --color-spec-fmsg: #ff5a3c;
-  --color-spec-fmct: #7b5cff;
-  --color-spec-svc: #0c8f7a;
-  --color-warn: #c2620a;
-  --color-gold: #2b4bff;
-  --color-gold-bright: #ff5a3c;
-  --color-night: #0b1026;
-  --color-danger: #d92d3f;
+  /* inverted neutrals: white is the dome surface, ink is starlight. Every legacy class lands on the sky. */
+  --color-white: #0e1128;
+  --color-black: #000000;
+  --color-pearl: #070918;
+  --color-porcelain: #070918;
+  --color-mist: #151a38;
+  --color-ink: #ece4d6;
+  --color-ink-soft: #aba6bc;
+  --color-night: #05061a;
+
+  /* stellar classes = divisions (the only place these hues appear) */
+  --color-spec-eb: #7c9bff;
+  --color-spec-hon: #f6c66b;
+  --color-spec-fmsg: #ff8a65;
+  --color-spec-fmct: #c39bff;
+  --color-spec-svc: #5fddb8;
+  --color-cobalt: #f6c66b;
+  --color-cobalt-deep: #f6c66b;
+  --color-cobalt-soft: rgb(246 198 107 / 0.12);
+  --color-coral: #ff8a65;
+  --color-coral-deep: #ff8a65;
+  --color-saffron: #f6c66b;
+  --color-teal: #5fddb8;
+  --color-violet: #c39bff;
+  --color-gold: #f6c66b;
+  --color-gold-bright: #f6c66b;
+  --color-warn: #ffb45e;
+  --color-danger: #ff6b7a;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -98,154 +118,136 @@
 }
 
 :root {
-  --background: #f6f7fb;
-  --foreground: #0b1026;
-  --card: #ffffff;
-  --card-foreground: #0b1026;
-  --popover: #ffffff;
-  --popover-foreground: #0b1026;
-  --primary: #2b4bff;
-  --primary-foreground: #ffffff;
-  --secondary: #eef1f8;
-  --secondary-foreground: #0b1026;
-  --muted: #eef1f8;
-  --muted-foreground: #4a5272;
-  --accent: #e8ecff;
-  --accent-foreground: #1a2fcc;
-  --destructive: #d92d3f;
-  --border: rgb(11 16 38 / 0.08);
-  --input: rgb(11 16 38 / 0.14);
-  --ring: #2b4bff;
-  --chart-1: #2b4bff;
-  --chart-2: #e59a00;
-  --chart-3: #ff5a3c;
-  --chart-4: #7b5cff;
-  --chart-5: #0c8f7a;
-  --radius: 1rem;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #0b1026;
-  --sidebar-primary: #2b4bff;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eef1f8;
-  --sidebar-accent-foreground: #0b1026;
-  --sidebar-border: rgb(11 16 38 / 0.06);
-  --sidebar-ring: #2b4bff;
+  --background: #070918;
+  --foreground: #ece4d6;
+  --card: #0e1128;
+  --card-foreground: #ece4d6;
+  --popover: #121634;
+  --popover-foreground: #ece4d6;
+  --primary: #f6c66b;
+  --primary-foreground: #1a1405;
+  --secondary: #151a38;
+  --secondary-foreground: #ece4d6;
+  --muted: #151a38;
+  --muted-foreground: #aba6bc;
+  --accent: rgb(246 198 107 / 0.12);
+  --accent-foreground: #f6c66b;
+  --destructive: #ff6b7a;
+  --border: rgb(236 228 214 / 0.09);
+  --input: rgb(236 228 214 / 0.14);
+  --ring: #f6c66b;
+  --chart-1: #7c9bff;
+  --chart-2: #f6c66b;
+  --chart-3: #ff8a65;
+  --chart-4: #c39bff;
+  --chart-5: #5fddb8;
+  --radius: 0.875rem;
+  --sidebar: #0a0c22;
+  --sidebar-foreground: #ece4d6;
+  --sidebar-primary: #f6c66b;
+  --sidebar-primary-foreground: #1a1405;
+  --sidebar-accent: #151a38;
+  --sidebar-accent-foreground: #ece4d6;
+  --sidebar-border: rgb(236 228 214 / 0.07);
+  --sidebar-ring: #f6c66b;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --shadow-tile: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 1px 2px rgb(11 16 38 / 0.04), 0 10px 30px -14px rgb(23 37 120 / 0.18);
-  --shadow-lift: 0 1px 0 rgb(255 255 255 / 0.9) inset, 0 2px 4px rgb(11 16 38 / 0.05), 0 24px 48px -20px rgb(43 75 255 / 0.32);
+  --shadow-dome: inset 0 1px 0 rgb(236 228 214 / 0.05), 0 1px 0 rgb(0 0 0 / 0.5), 0 18px 40px -22px rgb(0 0 0 / 0.9);
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
+  * { @apply border-border outline-ring/50; }
   html {
     @apply font-sans antialiased;
-    color-scheme: light;
-    font-feature-settings: 'ss01', 'cv11';
+    color-scheme: dark;
+    background: #070918;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
     min-height: 100dvh;
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.55;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgb(124 155 255 / 0.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgb(195 155 255 / 0.07), transparent 60%),
+      #070918;
+    background-attachment: fixed;
   }
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    letter-spacing: -0.03em;
+  /* star dust: two drifting layers of points, the only texture in the system */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.55;
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #ece4d6aa 50%, transparent 51%),
+      radial-gradient(1px 1px at 68% 14%, #ece4d688 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 38% 72%, #f6c66b88 50%, transparent 51%),
+      radial-gradient(1px 1px at 84% 58%, #8fb8ff99 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 88%, #ece4d677 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 56% 40%, #ece4d666 50%, transparent 51%);
+    background-size: 520px 520px;
+    animation: dust 160s linear infinite;
   }
-  ::selection {
-    background: rgb(43 75 255 / 0.18);
-  }
-  :focus-visible {
-    outline: 2px solid #2b4bff;
-    outline-offset: 3px;
-  }
-  button, a, [role='button'], summary {
-    cursor: pointer;
-  }
-  button:not(:disabled):active, [role='button']:active {
-    transform: scale(0.97);
-  }
-  button { transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease, box-shadow 220ms ease; }
+  #root { position: relative; z-index: 1; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.035em; }
+  em, .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+  ::selection { background: rgb(246 198 107 / 0.3); color: #fff; }
+  :focus-visible { outline: 2px solid #f6c66b; outline-offset: 3px; }
+  button, a, [role='button'], summary { cursor: pointer; }
+  button { transition: transform 140ms var(--ease-out), background-color 180ms ease, color 180ms ease, box-shadow 220ms ease, border-color 180ms ease; }
+  button:not(:disabled):active { transform: translateY(1px); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: rgb(236 228 214 / 0.12); border-radius: 99px; border: 3px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  input, textarea, select { color-scheme: dark; }
 }
 
+@keyframes dust { to { background-position: 520px -520px; } }
+
 @layer utilities {
-  /* bento tile — the one content surface */
+  /* the dome: one opaque surface for all content */
   .pane {
-    background: #ffffff;
-    border: 1px solid rgb(11 16 38 / 0.06);
-    box-shadow: var(--shadow-tile);
-    border-radius: 22px;
+    background: linear-gradient(180deg, #11152f 0%, #0d1027 100%);
+    border: 1px solid rgb(236 228 214 / 0.08);
+    box-shadow: var(--shadow-dome);
+    border-radius: 18px;
   }
-  /* overlay/nav surface: opaque porcelain with a soft edge (no glass on content) */
   .glass {
-    background: rgb(255 255 255 / 0.86);
-    backdrop-filter: blur(18px) saturate(160%);
-    -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid rgb(11 16 38 / 0.06);
-    box-shadow: 0 12px 40px -18px rgb(23 37 120 / 0.28);
+    background: rgb(10 12 34 / 0.82);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(236 228 214 / 0.08);
   }
   .iris { position: relative; }
   .label {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-ink-soft);
+    color: var(--color-dust);
   }
-  .caps { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-soft); }
-  .num {
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-  }
-  .display {
-    font-family: var(--font-display);
-    font-weight: 700;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
-  }
-  .spectrum-text {
-    background: linear-gradient(100deg, #2b4bff 0%, #7b5cff 50%, #ff5a3c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .cobalt-text { color: #2b4bff; }
-  .lift {
-    transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms ease;
-  }
-  .lift:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lift);
-    border-color: rgb(43 75 255 / 0.22);
-  }
-  /* soft dotted porcelain field used behind heroes (no grid lines) */
-  .dots {
-    background-image: radial-gradient(rgb(43 75 255 / 0.14) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-  }
-  .tile-cobalt {
-    background: radial-gradient(120% 140% at 0% 0%, #4664ff 0%, #2b4bff 38%, #1a2fcc 100%);
-    color: #fff;
-    border-radius: 22px;
-    box-shadow: 0 24px 60px -24px rgb(43 75 255 / 0.65);
-  }
+  .caps { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-dust); }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; line-height: 0.95; }
+  .spectrum-text { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: #f6c66b; letter-spacing: -0.01em; }
+  .starlight { color: #f6c66b; text-shadow: 0 0 18px rgb(246 198 107 / 0.35); }
+  .lift { transition: transform 280ms var(--ease-out), border-color 280ms ease, box-shadow 280ms ease; }
+  .lift:hover { transform: translateY(-2px); border-color: rgb(246 198 107 / 0.28); box-shadow: var(--shadow-dome), 0 0 0 1px rgb(246 198 107 / 0.06); }
+  .btn-polaris { background: #f6c66b; color: #1a1405; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 10px 26px -12px rgb(246 198 107 / 0.7); }
+  .btn-polaris:hover { background: #ffd58a; }
+  .btn-ghost { background: rgb(236 228 214 / 0.05); border: 1px solid rgb(236 228 214 / 0.1); color: #ece4d6; }
+  .btn-ghost:hover { background: rgb(236 228 214 / 0.09); border-color: rgb(246 198 107 / 0.3); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass, .pane {
-    background: #ffffff;
+    background: #0e1128;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -258,20 +260,23 @@
 main [class*='grid-cols-'] > *, main .grid > * { min-width: 0; }
 
 /* recharts: crisp cobalt tooltips */
-.recharts-default-tooltip { border-radius: 14px !important; border: 1px solid rgb(11 16 38 / .08) !important; box-shadow: 0 12px 32px -16px rgb(23 37 120 / .35); font-size: 12px; }
+.recharts-default-tooltip { background: #121634 !important; color: #ece4d6; border-radius: 12px !important; border: 1px solid rgb(236 228 214 / .12) !important; box-shadow: 0 16px 40px -16px rgb(0 0 0 / .9); font-size: 12px; }
+.recharts-tooltip-cursor { fill: rgb(236 228 214 / .04); }
+.recharts-cartesian-grid line { stroke: rgb(236 228 214 / .06); }
+.recharts-text { fill: #aba6bc; }
 .recharts-cartesian-axis-tick-value { font-family: var(--font-mono); font-size: 10.5px; }
 
 /* meeting brief: print the account twin cleanly */
 @media print {
   aside, header, .print\:hidden, canvas { display: none !important; }
-  body { background: #fff; }
+  body { background: #fff; color: #111; }
   .pane { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
 }
 
 /* MapLibre: keep attribution compact until hovered; dark popups */
 .maplibregl-ctrl-attrib.maplibregl-compact:not(:hover) .maplibregl-ctrl-attrib-inner { display: none; }
 .maplibregl-ctrl-attrib.maplibregl-compact { font-size: 10px; }
-.poi-pop .maplibregl-popup-content { background: #0b1026; color: #fff; border-radius: 12px; padding: 6px 10px; font-size: 11px; }
+.poi-pop .maplibregl-popup-content { background: #121634; color: #fff; border-radius: 12px; padding: 6px 10px; font-size: 11px; }
 .poi-pop .maplibregl-popup-tip { display: none; }
 
 /* film grain for real-footage sections */
