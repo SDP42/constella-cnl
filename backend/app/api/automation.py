@@ -48,7 +48,7 @@ def patch_rule(rid: str, body: RulePatch, s: Session = Depends(get_session),
 @router.get("/outbox")
 def outbox(s: Session = Depends(get_session), p: Principal = Depends(current_principal), limit: int = 60) -> list[dict[str, Any]]:
     rows = s.exec(select(Outbox).order_by(col(Outbox.id).desc()).limit(limit * 4)).all()
-    if p.role == "rep":
+    if p.role in ("rep", "partner"):  # only messages addressed to the caller; the full outbox is internal
         rows = [o for o in rows if o.to == p.name]
     return [o.model_dump() for o in rows[:limit]]
 
