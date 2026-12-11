@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Activity, BarChart3, Bot, Boxes, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
-  Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, Network, Radar, Repeat, Search, ShieldCheck, Sparkles, Tags, Trophy, Truck, Workflow,
+  Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
@@ -41,6 +41,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   ] },
   { group: 'Operations', items: [
     { to: '/app/automation', label: 'Automation', icon: <Workflow className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
+    { to: '/app/stock', label: 'StockSense', icon: <PackageSearch className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
     { to: '/app/ops', label: 'Operations hub', icon: <Truck className="size-4" />, roles: ['head', 'architect', 'rep', 'steward'] },
     { to: '/app/team', label: 'Team hub', icon: <Trophy className="size-4" />, roles: ['head', 'rep'] },
     { to: '/app/trust', label: 'Data trust', icon: <Fingerprint className="size-4" />, roles: ['head', 'steward', 'architect'] },
