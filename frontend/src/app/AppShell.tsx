@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Activity, BarChart3, Bot, Boxes, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
-  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, Sparkles, Tags, Trophy, Truck, Workflow,
+  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
@@ -25,6 +25,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   ] },
   { group: 'Money', items: [
     { to: '/app/dealdesk', label: 'Deal desk', icon: <Gavel className="size-4" />, roles: ['rep', 'head', 'architect'] },
+    { to: '/app/margin', label: 'MarginLeak', icon: <TrendingDown className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/rebates', label: 'RebateIQ', icon: <BadgePercent className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/credit', label: 'Credit & cash', icon: <Landmark className="size-4" />, roles: ['rep', 'head', 'steward'] },
     { to: '/app/collections', label: 'Collections & cash', icon: <Wallet className="size-4" />, roles: ['head', 'steward', 'rep'] },
