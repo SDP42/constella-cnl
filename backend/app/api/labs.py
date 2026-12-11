@@ -85,7 +85,19 @@ def ops_overview(s: Session = Depends(get_session), _: Principal = Depends(curre
         "projects": A.si_projects(now),
         "rma": A.rma(f["assets"], f["products"]),
         "mdf": A.mdf_plan(brand_stats(f["tx"], f["products"], f["accounts"], now)),
-        "note": "Stock, tender, project and RMA feeds are illustrative (seeded) until connected to the ERP/GeM/service systems.",
+        "note": "Every feed on this page is illustrative: numbers come from a seeded generator, not from CNL records. "
+                "Each one is replaced when its source system is connected.",
+        # per feed: kind = illustrative (seeded placeholder) | synthetic (computed from the synthetic world) | measured
+        "provenance": {
+            "inventory": {"kind": "illustrative", "source": "Seeded placeholder; no warehouse feed connected",
+                          "replaced_by": "StockSense (warehouse stock snapshots)"},
+            "tenders": {"kind": "illustrative", "source": "Seeded examples; GeM is not connected", "replaced_by": None},
+            "projects": {"kind": "illustrative", "source": "Seeded milestones", "replaced_by": "OrderFlow"},
+            "rma": {"kind": "illustrative", "source": "Seeded return rates over the synthetic installed base",
+                    "replaced_by": "ReturnSense (RMA records)"},
+            "mdf": {"kind": "illustrative", "source": "Assumed 2.2x base ROI, not measured",
+                    "replaced_by": "JointGrowth (campaign cost and attributed revenue)"},
+        },
     })
 
 
