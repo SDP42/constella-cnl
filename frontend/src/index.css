@@ -156,6 +156,10 @@
 }
 
 @layer base {
+  /* table cells never run together: every page table gets air between columns (utilities like px-5 still win) */
+  th, td { padding-inline: 0.75rem; }
+  th { white-space: nowrap; }
+
   * { @apply border-border outline-ring/50; }
   html {
     @apply font-sans antialiased;

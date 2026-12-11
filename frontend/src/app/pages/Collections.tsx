@@ -54,15 +54,15 @@ export default function Collections() {
       <Card className="mt-4" title="Collection worklist" sub="Ranked by amount × predicted lateness. The action is set automatically per risk band" pad={false}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-sm">
-            <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="px-5 py-2">Partner</th><th className="text-right">Outstanding</th><th className="text-right">Terms</th><th className="text-right">Overdue</th><th className="text-right">Pred. late</th><th>Expected by</th><th className="px-5">Next action</th></tr></thead>
+            <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="px-5 py-2">Partner</th><th className="whitespace-nowrap px-3 text-right">Outstanding</th><th className="whitespace-nowrap px-3 text-right">Terms</th><th className="whitespace-nowrap px-3 text-right">Overdue</th><th className="whitespace-nowrap px-3 text-right">Pred. late</th><th className="whitespace-nowrap px-3">Expected by</th><th className="px-5">Next action</th></tr></thead>
             <tbody>
               {x.worklist.map((w: any) => (
                 <tr key={w.account_id} className="border-t border-ink/5">
                   <td className="px-5 py-2"><Link to={`/app/accounts/${w.account_id}`} className="font-medium hover:text-gold">{w.name}</Link><div className="text-[11px] text-ink-soft">{w.invoices} invoice{w.invoices > 1 ? 's' : ''}</div></td>
-                  <td className="num text-right">{inr(w.outstanding)}</td><td className="num text-right">{w.terms} d</td><td className="num text-right">{w.overdue_days} d</td>
-                  <td className="num text-right font-semibold" style={{ color: w.predicted_late_days > 30 ? '#ff6b7a' : w.predicted_late_days > 10 ? '#ffb45e' : '#5fddb8' }}>+{w.predicted_late_days} d</td>
-                  <td className="num text-xs">{w.expected_by}</td>
-                  <td className="px-5"><span className="rounded-full px-2.5 py-1 text-[11px] font-medium text-white" style={{ background: RISK[w.action] }}>{w.action}</span></td>
+                  <td className="num whitespace-nowrap px-3 text-right">{inr(w.outstanding)}</td><td className="num whitespace-nowrap px-3 text-right">{w.terms} d</td><td className="num whitespace-nowrap px-3 text-right">{w.overdue_days} d</td>
+                  <td className="num whitespace-nowrap px-3 text-right font-semibold" style={{ color: w.predicted_late_days > 30 ? '#ff6b7a' : w.predicted_late_days > 10 ? '#ffb45e' : '#5fddb8' }}>+{w.predicted_late_days} d</td>
+                  <td className="num whitespace-nowrap px-3 text-xs text-dust">{w.expected_by}</td>
+                  <td className="px-5"><span className="rounded-full px-2.5 py-1 whitespace-nowrap text-[11px] font-semibold text-void" style={{ background: RISK[w.action] }}>{w.action}</span></td>
                 </tr>
               ))}
             </tbody>
