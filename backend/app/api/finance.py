@@ -15,7 +15,7 @@ from app.core.security import Principal, current_principal, require
 from app.data import catalog as C
 from app.models import OPEN_STATUSES, Account, DealRequest, Opportunity, SalesRep
 from app.services import finance as F
-from app.services import ops
+from app.services import events, ops
 from app.state import state
 
 router = APIRouter(prefix="/api", tags=["finance"])
@@ -114,6 +114,12 @@ def deal_request(body: DealIn, s: Session = Depends(get_session), p: Principal =
                      created_at=state.now, waterfall=w, decided_by="policy" if auto else None,
                      decided_at=state.now if auto else None)
     s.add(dr)
+    s.flush()
+    events.record(s, "deal_request", dr.id, p.name, p.role, "created",
+                  after={"status": dr.status, "discount_pct": dr.discount_pct, "approver_role": role,
+                         "pocket_pct": w["pocket_pct"],
+                         "rules": {k: F.rules.get(k) for k in ("dealdesk.margin_floor", "dealdesk.rep_auto_max_discount",
+                                                              "dealdesk.head_max_discount")}})
     ops.add_event(s, o, p.name, "deal_desk", f"Discount {body.discount_pct * 100:.1f}% requested — "
                   f"{'auto-approved by policy' if auto else f'awaiting {role.upper()} approval'} · pocket margin {w['pocket_pct'] * 100:.1f}%")
     s.commit()
@@ -146,8 +152,11 @@ def deal_decide(rid: int, decision: str, s: Session = Depends(get_session), p: P
     allowed = {"head": {"head"}, "cfo": {"head"}}  # in the demo the national head stands in for the CFO
     if p.role not in allowed.get(r.approver_role, set()):
         raise HTTPException(403, f"needs {r.approver_role} approval")
+    before = {"status": r.status}
     r.status = "approved" if decision == "approve" else "rejected"
     r.decided_by, r.decided_at = p.name, state.now
+    events.record(s, "deal_request", r.id, p.name, p.role, r.status, before=before,
+                  after={"status": r.status, "discount_pct": r.discount_pct, "approver_role": r.approver_role})
     o = s.get(Opportunity, r.opportunity_id)
     if o:
         ops.add_event(s, o, p.name, "deal_desk", f"Discount {r.discount_pct * 100:.1f}% {r.status} by {p.name}")
