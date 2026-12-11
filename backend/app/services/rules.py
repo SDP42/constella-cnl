@@ -41,6 +41,12 @@ DEFAULTS: dict[str, dict[str, Any]] = {
     "dealdesk.head_max_discount": {"value": 0.06, "unit": "ratio", "min": 0.0, "max": 0.5,
                                    "description": "Largest discount the sales head may approve; "
                                               "above this the CFO decides"},
+    "stock.low_cover_days": {"value": 14, "unit": "days", "min": 1, "max": 120,
+                             "description": "Free stock below this many days of demand is flagged low"},
+    "stock.overstock_cover_days": {"value": 90, "unit": "days", "min": 15, "max": 720,
+                                   "description": "Free stock above this many days of demand is flagged overstock"},
+    "stock.transfer_days": {"value": 3, "unit": "days", "min": 0, "max": 30,
+                            "description": "Assumed lead time to move stock between regional hubs"},
 }
 
 _cache: dict[str, list[BusinessRule]] | None = None
