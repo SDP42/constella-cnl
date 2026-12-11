@@ -105,7 +105,7 @@ Most analytics are **computed from DataFrames on each request** (cached), not st
 | Feedback / attribution | **Implemented** | `Feedback` table, `/attribution/run` | — |
 | Automation rules + Outbox | **Implemented** | `AutomationRule`, `Outbox`, `automation.fire` | The outbox is simulated. No real WhatsApp or email is sent |
 
-**Governance finding:** `OpsHub.tsx` shows the illustrative feeds without a "synthetic / illustrative" label (`grep` found such labels only in `Territory.tsx`). This should be fixed early, because it breaks the brief's rule on demo data.
+**Governance finding (corrected in Phase 2a):** `OpsHub.tsx` did show a small grey note saying some feeds were illustrative, but the note left out the MDF planner, no card carried its own label, and the stock card's explanation said days of cover came from units on hand, which was not true. Phase 2a fixed all three.
 
 **Access-control finding:** `/api/ops/overview` and the other `labs.py` reads only need `current_principal`. That means a `partner` token can read tender shortlists that name other partners. New partner-facing features must not copy this pattern.
 
@@ -294,7 +294,7 @@ This keeps the brief's phase structure, with two changes.
 | 1 | **No real CNL data** for stock, suppliers, sell-through, invoices, contracts, returns or training | Most new features can only run on demo data | Seed demo rows with `is_synthetic=true`. Show a "Demo data" badge on every such screen. Accept CSV upload so real data can replace the demo rows |
 | 2 | No migrations, and the DB is rebuilt on every Render deploy | Run-time state is lost | Add Alembic in 2a and disclose it in DEPLOY.md. Real persistence needs a hosted Postgres, which is out of scope unless approved |
 | 3 | Zero tests | Regressions, and no basis for "tests passed" claims | 2a adds pytest with an in-memory SQLite fixture and starts with tests for the existing finance rules |
-| 4 | Illustrative feeds shown without a label (Ops Hub inventory, RMA, MDF) | They could be mistaken for real results | Label them in 2a and replace each one when its feature lands |
+| 4 | Illustrative feeds labelled only by a small, incomplete note (Ops Hub inventory, RMA, MDF) | They could be mistaken for real results | Label them in 2a and replace each one when its feature lands |
 | 5 | Partner role can read some cross-partner lists (`labs.py`) | Data leak between partners | Add role checks in 2a, and give every new partner-facing endpoint a test for scoping |
 | 6 | Hard-coded commercial thresholds | Business rules can change without a review | Move them to `business_rule` with an approver and effective dates. The defaults keep today's values, so behaviour does not change |
 | 7 | Compatibility data does not exist | StockSense could suggest wrong substitutes | Only use substitutes from `sku_compatibility` rows marked `validated_by`. Never infer substitutes from the category alone |
