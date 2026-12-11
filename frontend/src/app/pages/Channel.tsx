@@ -5,8 +5,9 @@ import { Link } from 'react-router-dom'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
-import { inr, pct } from '@/lib/format'
+import { inr } from '@/lib/format'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, Stat, useApi } from '../kit'
+import { Ring, SignalBar, StackBar, TONES } from '../viz'
 
 const RES: [string, string][] = [['award_new', 'Award newer'], ['award_existing', 'Award earlier'], ['allow_both', 'Allow both'], ['reject_both', 'Reject both']]
 
@@ -17,7 +18,7 @@ function Side({ e, label }: { e: any; label: string }) {
       <Link to={`/app/accounts/${e.partner_id}`} className="mt-1 block font-medium hover:underline">{e.partner}</Link>
       <p className="text-xs text-ink-soft">{e.tier} · {e.city} · registered {String(e.registered_at).slice(0, 10)}</p>
       <p className="mt-1">“{e.end_customer}” · {inr(e.est_value)} · close {e.expected_close}</p>
-      <p className="mt-1 text-xs">Has bought {pct(e.category_coverage)} of the requested categories before{e.category_history.length ? `: ${e.category_history.join(', ')}` : ''}</p>
+      <div className="mt-2"><Ring size={44} stroke={5} value={e.category_coverage} color={TONES.sage} sub={<>of the requested categories bought before{e.category_history.length ? `: ${e.category_history.join(', ').replaceAll('_', ' ')}` : ''}</>} /></div>
       <p className="mt-1 text-xs text-ink-soft">{e.description}</p>
     </div>
   )
@@ -50,11 +51,21 @@ export default function Channel() {
         <Stat label="Protected deals" value={items.filter((r: any) => r.status === 'approved' && r.protected_until).length} sub="approved with deal protection" icon={<ShieldCheck className="size-4" />} />
       </div>
 
+      <Card className="mt-4" title="Registration pipeline" sub="Where every partner registration stands">
+        <StackBar height={14} legend parts={[
+          { label: 'Awaiting review', value: items.filter((r: any) => r.status === 'pending_review').length, color: TONES.slate },
+          { label: 'In conflict review', value: items.filter((r: any) => r.status === 'conflict').length, color: TONES.warn },
+          { label: 'Approved', value: items.filter((r: any) => r.status === 'approved').length, color: TONES.sage },
+          { label: 'Not approved', value: items.filter((r: any) => r.status === 'rejected').length, color: TONES.stone }]} />
+      </Card>
+
       <Card className="mt-4" title="Conflicts to resolve" sub="Evidence for both sides; the decision and its reason are recorded. Registration time alone never decides." pad={false}>
         {conf.data.items.length === 0 ? <div className="p-5"><Empty>No open conflicts.</Empty></div> : conf.data.items.map((c: any) => (
           <div key={c.id} className="border-t border-ink/5 px-5 py-4 first:border-t-0">
-            <div className="flex flex-wrap items-center justify-between gap-2"><b>Conflict #{c.id}</b><span className="num text-sm">similarity {pct(c.similarity)}</span></div>
-            <ul className="mt-1 flex flex-wrap gap-1.5 text-[11px]">{c.reasons.map((r: any) => <li key={r.signal} title={r.detail} className="rounded-full bg-ink/5 px-2 py-0.5">{r.signal} {pct(r.score)}</li>)}</ul>
+            <div className="grid items-center gap-4 md:grid-cols-[auto_1fr]">
+              <Ring size={88} stroke={9} value={c.similarity} color={c.similarity >= 0.9 ? TONES.danger : TONES.warn} label={<>Conflict #{c.id}</>} sub="overall similarity" />
+              <div className="space-y-1.5">{c.reasons.map((r: any) => <SignalBar key={r.signal} label={r.signal} score={r.score} weight={r.weight} detail={r.detail} />)}</div>
+            </div>
             <div className="mt-3 grid gap-3 md:grid-cols-2"><Side e={c.existing} label="Earlier registration" /><Side e={c.new} label="Newer registration" /></div>
             {head && (
               <div className="mt-3 flex flex-wrap items-center gap-2">
