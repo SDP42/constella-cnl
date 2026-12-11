@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Activity, BarChart3, Bot, Boxes, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
-  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Sparkles, Tags, Trophy, Truck, Workflow,
+  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
@@ -17,6 +17,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   { group: 'Work', items: [
     { to: '/app/inbox', label: 'Mission inbox', icon: <Inbox className="size-4" />, roles: ['rep', 'head', 'architect'] },
     { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
+    { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
     { to: '/app/accounts', label: 'Account twins', icon: <Building2 className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/channel', label: 'ChannelGuard', icon: <Swords className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
     { to: '/app/beat', label: 'Beat plan', icon: <Route className="size-4" />, roles: ['rep', 'head'] },

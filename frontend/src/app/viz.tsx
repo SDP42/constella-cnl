@@ -1,5 +1,5 @@
-import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { animate, motion, useReducedMotion } from 'motion/react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { inr, pct } from '@/lib/format'
 
 /** Small, data-honest visuals shared by the Phase 2b pages (stone & gold palette). */
@@ -86,4 +86,16 @@ export function SignalBar({ label, score, weight, detail }: { label: string; sco
       <span className="num text-right">{Math.round(score * 100)}%</span>
     </div>
   )
+}
+
+/** Number that counts up to `value` (formatted by `fmt`); static under reduced motion. */
+export function CountUp({ value, fmt = (v: number) => inr(v), duration = 1.1 }: { value: number; fmt?: (v: number) => string; duration?: number }) {
+  const reduce = useReducedMotion()
+  const [v, setV] = useState(reduce ? value : 0)
+  useEffect(() => {
+    if (reduce) { setV(value); return }
+    const c = animate(0, value, { duration, ease: [0.16, 1, 0.3, 1], onUpdate: setV })
+    return () => c.stop()
+  }, [value, reduce, duration])
+  return <span className="num">{fmt(v)}</span>
 }
