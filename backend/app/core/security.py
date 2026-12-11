@@ -32,13 +32,14 @@ _bearer = HTTPBearer(auto_error=False)
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "head": {"read:all", "act:any", "reassign", "clock", "pilot", "model", "data:read", "pii:view", "capture", "compose",
              "rules:write", "events:read", "stock:read", "service:read", "service:act",
-             "rebates:read", "claims:approve", "registration:read", "registration:review"},
+             "rebates:read", "claims:approve", "registration:read", "registration:review",
+             "margin:read", "margin:review"},
     "rep": {"read:territory", "act:own", "capture", "model", "stock:read", "service:read", "service:act", "rebates:read",
-            "registration:read"},
+            "registration:read", "margin:read"},
     "architect": {"read:all", "act:solution", "compose", "model", "capture", "stock:read", "service:read", "service:act",
                   "registration:read"},
     "steward": {"read:all", "data:read", "data:write", "pii:view", "model", "events:read", "stock:read", "service:read",
-                "rebates:read", "registration:read"},
+                "rebates:read", "registration:read", "margin:read", "margin:review"},
     "partner": {"read:own_account"},
 }
 

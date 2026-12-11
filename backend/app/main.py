@@ -15,7 +15,8 @@ from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session
 
 from app.api import (
-    accounts, agent, automation, channel, finance, geo, governance, insights, labs, opportunities, platform, rebates, service, stock,
+    accounts, agent, automation, channel, finance, geo, governance, insights, labs, margin, opportunities, platform, rebates,
+    service, stock,
 )
 from app.core.config import get_settings
 from app.core.db import engine, init_db
@@ -209,6 +210,7 @@ app.include_router(stock.router)
 app.include_router(service.router)
 app.include_router(rebates.router)
 app.include_router(channel.router)
+app.include_router(margin.router)
 
 
 @app.get("/api/health", tags=["platform"])
