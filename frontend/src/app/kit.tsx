@@ -11,7 +11,7 @@ export function useApi<T = any>(key: unknown[], path: string | null, opts: Parti
 
 export function Page({ title, kicker, actions, children }: { title: ReactNode; kicker?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 pt-5 md:px-8 md:pt-7">
+    <div className="mx-auto w-full max-w-[1920px] px-4 pb-20 pt-5 md:px-8 md:pt-7">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
         <div className="min-w-0">
           {kicker && (
