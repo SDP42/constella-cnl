@@ -14,7 +14,9 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session
 
-from app.api import accounts, agent, automation, finance, geo, governance, insights, labs, opportunities, platform, rebates, service, stock
+from app.api import (
+    accounts, agent, automation, channel, finance, geo, governance, insights, labs, opportunities, platform, rebates, service, stock,
+)
 from app.core.config import get_settings
 from app.core.db import engine, init_db
 from app.core import respcache
@@ -44,6 +46,9 @@ async def lifespan(_: FastAPI):
         from app.services import rebateiq
 
         rebateiq.ensure_seed(s)  # schemes move from catalog constants into tables once
+        from app.services import channelguard
+
+        channelguard.ensure_demo(s)  # three labelled demo registrations (one conflict) for the review screen
 
     if settings.lite:
         # small hosts (0.1 CPU): compute the heavy pages once, one at a time, before users ask for them
@@ -203,6 +208,7 @@ app.include_router(governance.router)
 app.include_router(stock.router)
 app.include_router(service.router)
 app.include_router(rebates.router)
+app.include_router(channel.router)
 
 
 @app.get("/api/health", tags=["platform"])
