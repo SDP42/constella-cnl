@@ -34,6 +34,7 @@ export default function AccountTwin() {
       title={a.name}
       actions={<>
         <span className="rounded-full bg-white px-3 py-1.5 text-xs text-ink-soft">{titleCase(a.type)} · {titleCase(a.vertical)} · {a.city} · GSTIN {a.gstin}</span>
+        <Link to={`/app/passport/${a.id}`} className="btn-ghost flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs print:hidden">Passport ↗</Link>
         <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-full btn-polaris px-3 py-1.5 text-xs font-medium text-void print:hidden"><Printer className="size-3.5" />Meeting brief</button>
       </>}>
       <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">

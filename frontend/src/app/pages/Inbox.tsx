@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import CountUp from '@/components/reactbits/CountUp'
 import { api } from '@/lib/api'
+import { VoiceNote } from '@/components/VoiceNote'
 import { useAuth } from '@/lib/auth'
 import { inr, pct } from '@/lib/format'
 import { Card, Empty, HScroll, KindPill, Loading, Page, Reasoning, Stat, StatusPill, useApi } from '../kit'
@@ -48,6 +49,7 @@ function Capture() {
         </select>
         <label className="sr-only" htmlFor="cap-text">Note</label>
         <textarea id="cap-text" value={text} onChange={(e) => setText(e.target.value)} rows={3} className="w-full rounded-xl border border-ink/10 bg-white p-3 text-sm" />
+        <VoiceNote onText={setText} />
         <button disabled={!aid || m.isPending} onClick={() => m.mutate()} className="rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void disabled:opacity-40">
           {m.isPending ? 'Extracting…' : 'Capture & route'}
         </button>
