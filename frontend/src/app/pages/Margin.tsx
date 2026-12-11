@@ -6,7 +6,10 @@ import { toast } from 'sonner'
 import { api } from '@/lib/api'
 import { useAuth } from '@/lib/auth'
 import { inr, pct } from '@/lib/format'
+import { Bar as RBar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { CHART } from '../theme'
 import { Card, DataBadge, Empty, Loading, Page, Reasoning, Stat, useApi } from '../kit'
+import { TONES } from '../viz'
 
 const LABEL: Record<string, string> = {
   discount_above_head_limit: 'Discount above head limit', discount_above_rep_limit: 'Discount above rep limit',
@@ -38,6 +41,44 @@ export default function Margin() {
         <Stat label="Expected gross profit" value={inr(x.totals.expected_gp)} sub="at list price, after freight" />
         <Stat label="Realised gross profit" value={inr(x.totals.realised_gp)} sub={`${pct(x.totals.realised_gp / Math.max(1, x.totals.expected_gp))} of expected`} />
         <Stat label="Gap to explain" value={inr(x.totals.leak)} sub="all accounts and categories in your scope" icon={<TrendingDown className="size-4" />} />
+      </div>
+
+      <div className="mt-4 grid gap-4 xl:grid-cols-[1.5fr_1fr]">
+        <Card title="Where expected profit goes" sub="Expected gross profit at list price, the gap from price concessions and freight, and what was realised">
+          <div className="h-60">
+            <ResponsiveContainer>
+              <BarChart data={[
+                { name: 'Expected GP', base: 0, v: x.totals.expected_gp, c: TONES.slate },
+                { name: 'Concessions & freight', base: x.totals.realised_gp, v: x.totals.leak, c: TONES.terracotta },
+                { name: 'Realised GP', base: 0, v: x.totals.realised_gp, c: TONES.sage }]} margin={{ top: 22, right: 8, left: 8, bottom: 0 }}>
+                <CartesianGrid stroke={CHART.grid} vertical={false} />
+                <XAxis dataKey="name" tick={{ fontSize: 11, fill: CHART.axis }} tickLine={false} axisLine={false} />
+                <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fontSize: 10, fill: CHART.axis }} tickLine={false} axisLine={false} width={56} />
+                <Tooltip formatter={(v: any, n: any) => (n === 'base' ? null : inr(v))} cursor={{ fill: 'rgba(161,98,7,0.06)' }} />
+                <RBar dataKey="base" stackId="w" fill="transparent" />
+                <RBar dataKey="v" stackId="w" radius={[8, 8, 0, 0]}>
+                  {[0, 1, 2].map((i) => <Cell key={i} fill={[TONES.slate, TONES.terracotta, TONES.sage][i]} />)}
+                  <LabelList dataKey="v" position="top" formatter={(v: any) => inr(v)} style={{ fontSize: 11, fill: TONES.ink }} />
+                </RBar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </Card>
+        <Card title="Why exceptions were raised" sub="Exceptions per reason code (one exception can carry several)">
+          <ul className="space-y-3">
+            {Object.keys(LABEL).map((k) => {
+              const n = x.by_reason[k] ?? 0
+              const max = Math.max(1, ...Object.values(x.by_reason as Record<string, number>))
+              return (
+                <li key={k}>
+                  <div className="flex justify-between text-xs"><span>{LABEL[k]}</span><span className="num font-semibold">{n}</span></div>
+                  <div className="mt-1 h-2 rounded-full bg-ink/5"><div className="h-full rounded-full transition-all duration-700" style={{ width: `${(n / max) * 100}%`, background: { discount_above_head_limit: TONES.danger, discount_above_rep_limit: TONES.goldFill, below_margin_floor: TONES.terracotta, unclaimed_rebate: TONES.slate }[k] }} /></div>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-4 text-xs text-ink-soft">Realised GP is <b className="num">{pct(x.totals.realised_gp / Math.max(1, x.totals.expected_gp))}</b> of expected across your scope.</p>
+        </Card>
       </div>
 
       <Card className="mt-4" title="Exceptions requiring investigation" sub="Account × category where realised GP fell short of expected by more than the minimum-gap rule. A gap can have legitimate causes."
