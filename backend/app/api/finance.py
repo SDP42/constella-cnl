@@ -15,7 +15,7 @@ from app.core.security import Principal, current_principal, require
 from app.data import catalog as C
 from app.models import OPEN_STATUSES, Account, DealRequest, Opportunity, SalesRep
 from app.services import finance as F
-from app.services import events, ops
+from app.services import events, ops, rebateiq
 from app.state import state
 
 router = APIRouter(prefix="/api", tags=["finance"])
@@ -83,7 +83,7 @@ def _waterfall_for(o: Opportunity, acc: Account | None, discount: float, s: Sess
     margin = o.est_margin / max(1.0, o.est_value)
     rebate = 0.0
     brands = {b for c in o.categories for b in C.CATEGORIES[c]["brands"]}
-    for sc in C.BRAND_SCHEMES:
+    for sc in rebateiq.load_schemes(s):
         if sc["brand"] in brands:
             rebate = max(rebate, sc["slabs"][0][1])
     return F.waterfall(o.est_value, margin, discount, rebate, acc.avg_payment_days if acc else 45)
@@ -173,7 +173,7 @@ def schemes(s: Session = Depends(get_session), p: Principal = Depends(current_pr
     accs = f["accounts"]
     ids = set(_scope(p, accs)["id"]) if p.role in ("rep", "partner") else None
     names = accs.set_index("id")["name"]
-    rows = F.scheme_progress(f["tx"], f["products"], ids, state.now.date())[:limit]
+    rows = F.scheme_progress(f["tx"], f["products"], ids, state.now.date(), rebateiq.load_schemes(s))[:limit]
     return [{**r, "name": names.get(r["account_id"], "")} for r in rows]
 
 

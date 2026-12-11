@@ -90,10 +90,12 @@ def approval_for(discount_pct: float, pocket_pct: float) -> tuple[str, bool]:
     return "cfo", False
 
 
-def scheme_progress(tx: pd.DataFrame, products: pd.DataFrame, account_ids: set[int] | None, now: date) -> list[dict[str, Any]]:
+def scheme_progress(tx: pd.DataFrame, products: pd.DataFrame, account_ids: set[int] | None, now: date,
+                    schemes: list[dict[str, Any]] | None = None) -> list[dict[str, Any]]:
+    """``schemes`` defaults to the catalogue; the API passes the RebateIQ tables (the source of truth once seeded)."""
     t = tx.merge(products[["sku", "brand"]], on="sku", how="left")
     out = []
-    for sc in C.BRAND_SCHEMES:
+    for sc in schemes if schemes is not None else C.BRAND_SCHEMES:
         w = t[(t["brand"] == sc["brand"]) & (t["tx_date"] > now - timedelta(days=sc["period_days"]))]
         if account_ids is not None:
             w = w[w["account_id"].isin(account_ids)]
