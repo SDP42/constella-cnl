@@ -103,6 +103,9 @@ def build(verbose: bool = True) -> dict[str, Any]:
         from app.services import rules
 
         rules.ensure_defaults(s)
+        from app.services import stock as stock_svc
+
+        log(f"stocksense demo seed: {stock_svc.ensure_demo(s)}")
         fresh = s.exec(select(Opportunity).where(Opportunity.created_at > settings.demo_now - timedelta(days=3),
                                                  Opportunity.in_holdout == False)).all()  # noqa: E712
         for o in fresh:
