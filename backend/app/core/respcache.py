@@ -21,7 +21,7 @@ from app.core.security import verify_token
 
 TTL_S = 300
 MAX_BODY = 2_000_000
-SKIP = ("/api/auth", "/api/health", "/api/ws", "/api/agent", "/api/copilot", "/api/audit", "/api/security")
+SKIP = ("/api/auth", "/api/health", "/api/ws", "/api/agent", "/api/copilot", "/api/audit", "/api/security", "/api/events")
 # POST endpoints that only calculate (checked: no database writes). They neither clear the cache nor need a fresh answer
 # every time, so they are cached too, keyed by their request body.
 PURE_POST = ("/api/pilot/simulate", "/api/geo/demand", "/api/ai/intent", "/api/team/commission", "/api/solutions/compose")

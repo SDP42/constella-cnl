@@ -29,10 +29,11 @@ settings = get_settings()
 _bearer = HTTPBearer(auto_error=False)
 
 ROLE_PERMISSIONS: dict[str, set[str]] = {
-    "head": {"read:all", "act:any", "reassign", "clock", "pilot", "model", "data:read", "pii:view", "capture", "compose"},
+    "head": {"read:all", "act:any", "reassign", "clock", "pilot", "model", "data:read", "pii:view", "capture", "compose",
+             "rules:write", "events:read"},
     "rep": {"read:territory", "act:own", "capture", "model"},
     "architect": {"read:all", "act:solution", "compose", "model", "capture"},
-    "steward": {"read:all", "data:read", "data:write", "pii:view", "model"},
+    "steward": {"read:all", "data:read", "data:write", "pii:view", "model", "events:read"},
     "partner": {"read:own_account"},
 }
 
