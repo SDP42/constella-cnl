@@ -15,8 +15,8 @@ const LEVERS = [
 /** Ripples on a pond: the decision is the pebble, each ring a wave of consequences that arrives later. */
 function Pond({ data, day }: { data: any; day: number }) {
   const reduce = useReducedMotion()
-  const W = 1180, H = 580, cx = W / 2, cy = H / 2
-  const R = [0, 110, 190, 262]
+  const W = 1180, H = 600, cx = W / 2, cy = H / 2
+  const R = [0, 150, 222, 284]
   const pos = useMemo(() => {
     const out: Record<string, { x: number; y: number }> = { root: { x: cx, y: cy } }
     // every consequence gets its own direction, in the order it happens, so no two ever sit on top of each other
@@ -37,7 +37,7 @@ function Pond({ data, day }: { data: any; day: number }) {
         return (
           <g key={w}>
             <ellipse cx={cx} cy={cy} rx={R[w] * 1.15} ry={R[w] * 0.78} fill="none" stroke="#8fb8ff" strokeOpacity={live ? 0.25 : 0.07} strokeDasharray="3 6" />
-            <text x={cx + R[w] * 1.15 + 6} y={cy - 4} fontSize="9.5" fill="#8a869e" className="font-mono">{['', 'week 1', 'month 1', 'month 2–3'][w]}</text>
+            <text x={cx} y={cy - R[w] * 0.78 - 6} textAnchor="middle" fontSize="10" fill="#8a869e" className="font-mono">{['', 'week 1', 'month 1', 'month 2–3'][w]}</text>
           </g>
         )
       })}
@@ -63,7 +63,7 @@ function Pond({ data, day }: { data: any; day: number }) {
             <circle cx={p.x} cy={p.y} r={r} fill={tone} fillOpacity={n.kind === 'decision' ? 1 : 0.85} style={{ filter: `drop-shadow(0 0 10px ${tone})` }} />
             {n.kind !== 'decision' && (
               <>
-                <text x={p.x + (left ? -r - 6 : r + 6)} y={p.y - 2} textAnchor={left ? 'end' : 'start'} fontSize="13.5" fontWeight="600" fill="#ece4d6">{n.label.length > 40 ? n.label.slice(0, 39) + '…' : n.label}</text>
+                <text x={p.x + (left ? -r - 6 : r + 6)} y={p.y - 2} textAnchor={left ? 'end' : 'start'} fontSize="13.5" fontWeight="600" fill="#ece4d6">{n.label.length > 34 ? n.label.slice(0, 33) + '…' : n.label}</text>
                 <text x={p.x + (left ? -r - 6 : r + 6)} y={p.y + 15} textAnchor={left ? 'end' : 'start'} fontSize="12" className="font-mono" fill={n.impact > 0 ? '#5fddb8' : n.impact < 0 ? '#ff6b7a' : '#8a869e'}>{n.impact ? `${n.impact > 0 ? '+' : '−'}${inr(Math.abs(n.impact))}` : n.who !== 'CNL' ? `felt by ${n.who}` : ''} · day {n.day}</text>
               </>
             )}

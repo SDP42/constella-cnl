@@ -144,6 +144,7 @@ def negotiate(oid: int, body: Negotiation, s: Session = Depends(get_session), p:
     else:
         line = f"Margins are thin this quarter. We need {pr['opening'] * 100:.1f}% off to close."
     prev: Move | None = None
+    said: set[str] = set()  # each argument is made once; after that the partner just counters
     for i, m in enumerate(body.moves):
         eff = _value(m, pr)
         if eff >= pr["reservation"]:
@@ -161,12 +162,17 @@ def negotiate(oid: int, body: Negotiation, s: Session = Depends(get_session), p:
             break
         if back:
             line = "You offered us more last time. That doesn't build trust."
-        elif pr["cash_tight"] and m.credit_days < 30:
+        elif pr["cash_tight"] and m.credit_days < 30 and "credit" not in said:
+            said.add("credit")
             line = f"Our customers pay us late: we run at {a.avg_payment_days} days. Longer credit would help us more than another point off."
-        elif pr["worth"]["amc"] > 0.005 and not m.amc:
+        elif pr["worth"]["amc"] > 0.005 and not m.amc and "amc" not in said:
+            said.add("amc")
             line = f"If the AMC came bundled, our {a.vertical.lower()} customers would sign faster. Then we could talk."
-        elif pr["urgent"] and not m.express:
+        elif pr["urgent"] and not m.express and "express" not in said:
+            said.add("express")
             line = "The customer wants this installed this month. Can you guarantee the delivery date?"
+        elif mood < 0.4:
+            line = f"I'm running out of reasons to stay. {counter * 100:.1f}%, or terms that are worth as much, or we're done."
         else:
             line = f"Closer. Meet us at {counter * 100:.1f}% and we have a deal."
         prev = m
