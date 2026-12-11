@@ -69,6 +69,10 @@ DEFAULTS: dict[str, dict[str, Any]] = {
                                                    "conflict review"},
     "channel.protection_days": {"value": 90, "unit": "days", "min": 7, "max": 365,
                                 "description": "Deal protection granted to an approved registration"},
+    "margin.lookback_days": {"value": 90, "unit": "days", "min": 30, "max": 365,
+                             "description": "Window MarginLeak compares expected and realised gross profit over"},
+    "margin.min_leak": {"value": 25000, "unit": "INR", "min": 0, "max": 10000000,
+                        "description": "Smallest account x category gap listed as an exception"},
 }
 
 _cache: dict[str, list[BusinessRule]] | None = None
