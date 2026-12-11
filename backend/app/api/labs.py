@@ -23,6 +23,7 @@ from app.models import (
 )
 from app.services import analytics as A
 from app.services import ops
+from app.services import stock as stock_svc
 from app.state import state
 
 router = APIRouter(prefix="/api", tags=["labs"])
@@ -80,17 +81,17 @@ def ops_overview(s: Session = Depends(get_session), _: Principal = Depends(curre
     from app.services.insights import brands as brand_stats
 
     return _c("ops", lambda: {
-        "inventory": A.inventory(f["tx"], state.live, f["accounts"], now),
+        "inventory": stock_svc.by_category(s, state.live, f["accounts"].set_index("id")["name"].to_dict()),
         "tenders": A.tenders(f["accounts"], f["tx"], now),
         "projects": A.si_projects(now),
         "rma": A.rma(f["assets"], f["products"]),
         "mdf": A.mdf_plan(brand_stats(f["tx"], f["products"], f["accounts"], now)),
-        "note": "Every feed on this page is illustrative: numbers come from a seeded generator, not from CNL records. "
-                "Each one is replaced when its source system is connected.",
+        "note": "No feed on this page comes from CNL records. Stock is a synthetic StockSense demo snapshot; tenders, "
+                "projects, returns and MDF are illustrative (seeded). Each is replaced when its source system is connected.",
         # per feed: kind = illustrative (seeded placeholder) | synthetic (computed from the synthetic world) | measured
         "provenance": {
-            "inventory": {"kind": "illustrative", "source": "Seeded placeholder; no warehouse feed connected",
-                          "replaced_by": "StockSense (warehouse stock snapshots)"},
+            "inventory": {"kind": "synthetic", "source": "StockSense demo snapshot (4 regional hubs); no warehouse feed connected",
+                          "replaced_by": None},
             "tenders": {"kind": "illustrative", "source": "Seeded examples; GeM is not connected", "replaced_by": None},
             "projects": {"kind": "illustrative", "source": "Seeded milestones", "replaced_by": "OrderFlow"},
             "rma": {"kind": "illustrative", "source": "Seeded return rates over the synthetic installed base",

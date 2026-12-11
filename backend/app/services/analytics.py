@@ -176,28 +176,6 @@ def revenue_at_risk(tx: pd.DataFrame, accounts: pd.DataFrame, churn: pd.DataFram
 
 
 # ------------------------------------------------------------------ operations hub (illustrative feeds)
-def inventory(tx: pd.DataFrame, live: pd.DataFrame | None, accounts: pd.DataFrame, now: date) -> list[dict[str, Any]]:
-    d90 = tx[tx["tx_date"] > now - timedelta(days=90)].groupby("category")["qty"].sum() / 90
-    names = accounts.set_index("id")["name"]
-    out = []
-    for c, spec in C.CATEGORIES.items():
-        if spec.get("recurring"):
-            continue
-        r = _r(f"stock:{c}")
-        daily = float(d90.get(c, 0.2)) or 0.2
-        cover = r.choice([8, 12, 18, 35, 45, 60, 95, 120, 150])
-        stock = int(daily * cover)
-        state = "low" if cover < 15 else "overstock" if cover > 90 else "healthy"
-        targets = []
-        if state == "overstock" and live is not None:
-            sub = live[live["category"] == c].nlargest(4, "p")
-            targets = [{"id": int(t.account_id), "name": names[t.account_id], "p": round(float(t.p), 3)} for t in sub.itertuples()]
-        out.append({"category": c, "label": spec["label"], "division": spec["div"], "stock_units": stock, "days_cover": cover,
-                    "state": state, "push_targets": targets,
-                    "action": "Raise PO with brand" if state == "low" else "Run clearance to likely buyers" if state == "overstock" else "—"})
-    return sorted(out, key=lambda x: (x["state"] != "low", x["state"] != "overstock", x["days_cover"]))
-
-
 DEPTS = ["Maharashtra School Education Dept", "Pune Smart City SPV", "AIIMS Bhubaneswar", "Gujarat Education Board", "Karnataka e-Gov",
          "Delhi Jal Board", "UP Basic Shiksha Parishad", "Kerala IT Mission", "Chennai Metro Rail", "Indore Smart City"]
 
