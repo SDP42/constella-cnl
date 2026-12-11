@@ -13,7 +13,7 @@ from playwright.async_api import async_playwright
 WEB, API = "http://localhost:5173", "http://localhost:8000"
 ROUTES = ["inbox", "command", "accounts", "accounts/1", "solutions", "insights", "brands", "graph", "model", "pilot", "automation", "data",
           "security", "partner", "credit", "dealdesk", "annuity", "growth", "ops", "team", "trust", "territory", "site/1", "learning",
-          "scorecard", "beat", "collections"]
+          "scorecard", "beat", "collections", "stock", "service", "rebates", "channel", "margin"]
 PERSONAS = ["priya", "arjun", "rakesh", "meera", "neha", "vikram"]
 PURE_POST = ("/api/pilot/simulate", "/api/geo/demand", "/api/ai/intent", "/api/team/commission", "/api/solutions/compose")
 OUT = Path(__file__).resolve().parents[1] / "app" / "bake_routes.json"
