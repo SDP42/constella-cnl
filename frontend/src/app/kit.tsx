@@ -162,3 +162,20 @@ export function HScroll({ children, className = '' }: { children: ReactNode; cla
     </div>
   )
 }
+
+/** Where a number comes from. Every screen that shows non-measured data must carry one (brief §7). */
+const DATA_KIND: Record<string, { label: string; cls: string; hint: string }> = {
+  illustrative: { label: 'Illustrative', cls: 'bg-amber-100 text-amber-900 ring-amber-300', hint: 'Seeded placeholder numbers, not from any record' },
+  synthetic: { label: 'Synthetic demo data', cls: 'bg-sky-50 text-sky-900 ring-sky-200', hint: 'Computed from the synthetic demo world, not CNL data' },
+  measured: { label: 'Measured', cls: 'bg-emerald-50 text-emerald-900 ring-emerald-200', hint: 'Computed from connected source records' },
+}
+
+export function DataBadge({ kind, source }: { kind: string; source?: string | null }) {
+  const k = DATA_KIND[kind] ?? DATA_KIND.synthetic
+  return (
+    <span title={[k.hint, source].filter(Boolean).join(' · ')}
+      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[11px] font-medium ring-1 ${k.cls}`}>
+      {k.label}
+    </span>
+  )
+}
