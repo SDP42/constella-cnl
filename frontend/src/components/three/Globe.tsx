@@ -170,18 +170,18 @@ function Earth({ cities, progress }: { cities: GlobeCity[]; progress: React.Muta
           return (
             <mesh key={c.city} position={v}>
               <sphereGeometry args={[r, 16, 16]} />
-              <meshBasicMaterial color="#ffc0a8" toneMapped={false} />
+              <meshBasicMaterial color="#f6c66b" toneMapped={false} />
             </mesh>
           )
         })}
       </group>
       <mesh ref={pune} position={punePos} quaternion={new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), punePos.clone().normalize())}>
         <ringGeometry args={[0.8, 1, 64]} />
-        <meshBasicMaterial color="#ffc0a8" transparent side={THREE.DoubleSide} toneMapped={false} />
+        <meshBasicMaterial color="#f6c66b" transparent side={THREE.DoubleSide} toneMapped={false} />
       </mesh>
       {arcData.map((a, i) => (
         <QuadraticBezierLine key={i} ref={(el) => { arcs.current[i] = el }} start={hub} end={a.end} mid={a.mid}
-          color="#ff8a65" lineWidth={1.4} dashed dashScale={8} dashSize={0.5} gapSize={0.35} transparent opacity={0} />
+          color="#f6c66b" lineWidth={1.4} dashed dashScale={8} dashSize={0.5} gapSize={0.35} transparent opacity={0} />
       ))}
       {/* atmosphere */}
       <mesh scale={1.06}>

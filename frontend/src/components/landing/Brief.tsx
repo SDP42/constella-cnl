@@ -19,7 +19,7 @@ export function Brief() {
           <p className="label" style={{ opacity: q }}>Problem statement 1 · Beyond Distribution</p>
           <h2 id="brief-h" className="display mt-4 max-w-5xl text-[clamp(2.2rem,5vw,4.6rem)]"
             style={{ clipPath: `inset(0 ${(1 - q) * 100}% 0 0)` }}>
-            Grow the revenue CNL earns <span className="text-gold">per B2B customer</span>, and sell <span className="text-gold">solutions</span>, not boxes.
+            Grow the revenue CNL earns <em className="starlight">per B2B customer</em>, and sell <em className="starlight">solutions</em>, not boxes.
           </h2>
 
           <div className="mt-10 grid gap-3 md:grid-cols-3">
