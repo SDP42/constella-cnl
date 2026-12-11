@@ -1,11 +1,12 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import {
-  Activity, Handshake, Shell, Skull, Sun, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
-  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
+  Activity, Clapperboard, Handshake, Shell, Skull, Sun, BarChart3, Boxes, FastForward, Menu, Telescope, Waypoints, Users, Cable, Waves, CloudSun, Building2, Clock, Command as CmdIcon, Database, FlaskConical, Gauge, Inbox, LogOut,
+  BadgePercent, Bell, BrainCircuit, Route, Target, Wallet, Fingerprint, Gavel, Globe2, Keyboard, Landmark, LifeBuoy, Network, PackageSearch, Radar, Repeat, ScanSearch, Search, ShieldCheck, Swords, TrendingDown, Orbit, Sparkles, Tags, Trophy, Truck, Workflow,
 } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { usePitch } from './pitch/store'
 import { toast } from 'sonner'
 import { Mark } from '@/components/Glyph'
 import { EASE, SPRING } from './motion'
@@ -35,6 +36,7 @@ const NAV: { group: string; items: NavItem[] }[] = [
   ] },
   { group: 'Atlas', items: [
     { to: '/app/relay', label: 'Relay', icon: <Waypoints className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
+    { to: '/app/truth', label: 'Ground truth', icon: <ScanSearch className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
     { to: '/app/connect', label: 'Connect', icon: <Cable className="size-4" />, roles: ['head', 'architect', 'steward'] },
     { to: '/app/river', label: 'Revenue river', icon: <Waves className="size-4" />, roles: ['head', 'architect', 'steward', 'rep'] },
     { to: '/app/weather', label: 'Deal weather', icon: <CloudSun className="size-4" />, roles: ['head', 'rep', 'architect', 'steward'] },
@@ -241,6 +243,11 @@ export function AppShell() {
             {user.role === 'head' && (
               <button onClick={() => advance(24)} className="hidden items-center gap-1 btn-ghost rounded-full px-3 py-2 text-xs font-semibold hover:text-polaris sm:flex" title="Advance the demo clock 24h and run the SLA sweep">
                 <FastForward className="size-3.5" />24h
+              </button>
+            )}
+            {user.role !== 'partner' && (
+              <button onClick={() => usePitch.getState().start()} className="hidden items-center gap-1.5 btn-ghost rounded-full px-3 py-2 text-xs font-semibold hover:text-polaris lg:flex" title="Narrated walkthrough: three PS1 problems solved in the live prototype">
+                <Clapperboard className="size-3.5" />Pitch
               </button>
             )}
             <div className="relative">

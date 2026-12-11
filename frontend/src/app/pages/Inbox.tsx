@@ -91,7 +91,7 @@ export default function Inbox() {
     <Page kicker={`Good morning, ${user.name.split(' ')[0]}`} title="Mission inbox">
       {d && (
         <div className="mb-5 grid gap-3 md:grid-cols-[1.4fr_1fr]">
-          <div className="relative overflow-hidden rounded-[22px] feature p-6 text-star">
+          <div data-pitch="inbox-brief" className="relative overflow-hidden rounded-[22px] feature p-6 text-star">
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-polaris"><Sparkles className="size-3.5" />Today’s brief · AI generated</p>
             <ul className="relative mt-3 space-y-2">
               {d.brief.map((b: string, i: number) => <li key={i} className="text-[15px] leading-relaxed text-star/90">{b}</li>)}
@@ -107,7 +107,7 @@ export default function Inbox() {
       )}
 
       <Card title={<span className="flex items-center gap-2"><CheckCircle2 className="size-4" />Today’s 10 actions</span>}
-        sub={today.data ? `Ranked across ${today.data.generated}` : 'Building your day…'} className="mb-4">
+        sub={today.data ? `Ranked across ${today.data.generated}` : 'Building your day…'} className="mb-4" pitch="inbox-today">
         {!today.data ? <Loading rows={3} /> : (
           <ol className="grid gap-2 md:grid-cols-2">
             {today.data.actions.map((a: any, i: number) => (

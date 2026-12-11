@@ -1,0 +1,33 @@
+{
+  "intro": "Creative Newtech sells more than five thousand products, from twenty-five brands, to over ten thousand partners. Yet the average partner buys from just one and a half of its five divisions. This is Constella. In the next few minutes, we take three problems Creative Newtech faces today, and solve each one, live, inside the working prototype.",
+
+  "p1": "Problem one: the partner nobody sees whole. Every division keeps its own customer list, in SAP, Tally, Zoho, or a spreadsheet. The same partner appears three to five times, under different names. So nobody can see a complete customer, or what that customer is buying from someone else.",
+  "s1a": "Neha, the data steward, opens the Data unifier. One thousand six hundred and ninety-eight raw records, from five division systems, collapse into six hundred golden partners.",
+  "s1b": "The matching is layered. First the GSTIN, with its check digit validated. Then the PAN inside it, to link branches across states. Then fuzzy name matching within the same city. Precision is ninety-nine percent, and unsure matches go to a human review queue, never straight into the data.",
+  "s1c": "Here is one partner, written seven different ways across five systems. Constella reads them as one.",
+  "s1d": "Now Priya, a key account manager, opens TechNova Systems, a system integrator in Pune. This is its account twin, with one disc for each division. Only the Enterprise disc is solid. The other four are empty.",
+  "s1e": "TechNova spends ₹3.8 lakh a year with Creative Newtech. That is about one percent of its ₹3.3 crore technology budget. More than ₹3 crore goes to other distributors, and until today, nobody could see it.",
+  "s1f": "And the twin shows what to do about it. The model ranks what TechNova is most likely to buy next: structured cabling and connectivity, which more than eighty percent of similar partners already buy.",
+  "done1": "Solved. One golden record per partner, with every division, the wallet gap, and the next best product, in a single view.",
+
+  "p2": "Problem two: the solution hiding in plain sight. Partners buy box by box. One team sells TechNova interactive panels, another sells mini PCs. Nobody notices that together they form two thirds of a smart classroom, and that the missing third, plus a service contract, is the bigger sale.",
+  "s2a": "On the account twin, solution coverage makes it visible. TechNova already owns two of the three core pieces of a smart classroom. The network backbone is missing.",
+  "s2b": "Meera, the solutions architect, opens the site twin. Devices TechNova already owns are solid. The missing ones glow. The gap is no longer a guess. It is a picture the partner can see.",
+  "s2c": "Every missing line has a value. And once the room is complete, a maintenance contract is attached, so a one-time sale becomes recurring revenue.",
+  "s2d": "In the solution composer, one click turns the gap into a bill of materials on a single purchase order. Constella prices the gross profit, the yearly annuity, and the three-year value, and confirms that it fits within TechNova's credit line.",
+  "s2e": "It even checks the warehouse. One cabling line is short at the nearest hub, so Constella swaps in a validated substitute, and the deal stays alive.",
+  "s2f": "Is the model actually right? We back-tested it, on time. Ranked by value, the top five suggestions per partner capture about seventy-nine percent of the gross profit partners really generated, against fifty-one percent for a simple popularity list.",
+  "done2": "Solved. Constella detects complete solutions and recurring revenue, not just the next box, and ranks every one by what Creative Newtech actually earns.",
+
+  "p3": "Problem three: the lead nobody owns. A solution spans several divisions, so it belongs to no one. Leads go stale while each rep juggles forty to a hundred and eighty accounts. And Creative Newtech cannot hire in step with its portfolio.",
+  "s3a": "Priya's day starts here. An AI brief, and today's ten actions, ranked by what each delay would cost: deals, missed SLAs, reorders, churn risks, and rebate slabs. No dashboard hunting.",
+  "s3b": "Take TechNova's smart classroom. The cabling belongs to the brands division, so a rep from that division leads. Priya owns the relationship, so she assists, with thirty percent of the credit. Nobody loses by cooperating, so nobody hoards the account.",
+  "s3c": "Every idle day has a price, shown right here. And if nobody acts, the escalation ladder takes over: a nudge at forty-eight hours, then reassignment, then the national sales head, and finally an automated digital nurture. No lead dies silently.",
+  "s3d": "Rakesh, the national sales head, sees everything in one command centre: more than forty crore rupees of open pipeline across every division, and the funnel from first signal to won revenue.",
+  "s3e": "The router balances load automatically, and borrows a rep from another region when someone is full. Playbooks handle the nudges, renewals and follow-ups. About two thirds of the workflow runs without a person, so revenue grows without matching headcount.",
+  "done3": "Solved. Every opportunity gets one owner, shared credit, and an escalation path, and the follow-up runs itself.",
+
+  "f1": "Finally, proof. The pilot holds back twenty percent of partners as a randomised control group, and only the difference between the two groups is credited to Constella. By month six, revenue per partner is more than fifty percent higher, and the rule we wrote before day one says: scale.",
+  "f2": "Here is the difference, side by side. Before: five separate ledgers, box-by-box selling, leads without owners, and no proof. With Constella: one golden record, solutions and annuity ranked by profit, one accountable owner with an escalation ladder, and a control group that decides whether to scale or stop.",
+  "f3": "Against the control group, cross-sell rises by about thirty percent, solution attach by over forty, and recurring revenue per partner by more than half. The pilot breaks even below a half percent gain in wallet share. Constella. One partner. Every division. One view."
+}

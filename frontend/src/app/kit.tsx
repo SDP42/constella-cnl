@@ -34,14 +34,14 @@ export function Page({ title, kicker, actions, children }: { title: ReactNode; k
   )
 }
 
-export function Card({ title, sub, right, children, className = '', pad = true }: {
-  title?: ReactNode; sub?: ReactNode; right?: ReactNode; children: ReactNode; className?: string; pad?: boolean
+export function Card({ title, sub, right, children, className = '', pad = true, pitch }: {
+  title?: ReactNode; sub?: ReactNode; right?: ReactNode; children: ReactNode; className?: string; pad?: boolean; pitch?: string
 }) {
   const reduce = useReducedMotion()
   return (
     <motion.section initial={reduce ? false : { opacity: 0, y: 18, filter: 'blur(6px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
       viewport={{ once: true, margin: '0px 0px -6% 0px' }} transition={{ duration: 0.7, ease: EASE }}
-      className={`pane overflow-hidden transition-[border-color] duration-300 hover:border-polaris/20 ${className}`}>
+      data-pitch={pitch} className={`pane overflow-hidden transition-[border-color] duration-300 hover:border-polaris/20 ${className}`}>
       {(title || right) && (
         <header className="flex items-start justify-between gap-3 px-5 pb-1 pt-4">
           <div className="min-w-0">
@@ -57,12 +57,12 @@ export function Card({ title, sub, right, children, className = '', pad = true }
 }
 
 /** Magnitude readout: a figure that counts up when it comes into view, with its star colour. */
-export function Stat({ label, value, sub, tone, icon }: { label: string; value: ReactNode; sub?: ReactNode; tone?: string; icon?: ReactNode }) {
+export function Stat({ label, value, sub, tone, icon, pitch }: { label: string; value: ReactNode; sub?: ReactNode; tone?: string; icon?: ReactNode; pitch?: string }) {
   const c = tone ?? '#f6c66b'
   const reduce = useReducedMotion()
   return (
     <motion.div initial={reduce ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true }}
-      transition={{ duration: 0.6, ease: EASE }} className="pane lift group relative overflow-hidden p-4 md:p-5">
+      transition={{ duration: 0.6, ease: EASE }} data-pitch={pitch} className="pane lift group relative overflow-hidden p-4 md:p-5">
       <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-28 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-25" style={{ background: c }} />
       <div className="flex items-center justify-between gap-2">
         <p className="label flex min-w-0 items-center gap-2"><span className="size-1.5 shrink-0 rounded-full" style={{ background: c, boxShadow: `0 0 8px ${c}` }} /><span className="truncate">{label}</span></p>

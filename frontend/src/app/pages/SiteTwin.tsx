@@ -85,7 +85,7 @@ export default function SiteTwin() {
       title={<>{x.solution.name} <span className="text-ink-soft">at</span> {x.account.name}</>}
       actions={<div className="flex flex-wrap gap-1.5">{x.alternatives.map((a: any) => <button key={a.id} onClick={() => setSol(a.id)} className={`rounded-full px-3 py-1.5 text-xs ${a.id === x.solution.id ? 'bg-polaris font-semibold text-void' : 'bg-white'}`}>{a.name}</button>)}</div>}>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="relative h-[66vh] min-h-[480px] overflow-hidden rounded-[26px] bg-gradient-to-b from-[#efe9df] to-[#2a2f52]">
+        <div data-pitch="site-canvas" className="relative h-[66vh] min-h-[480px] overflow-hidden rounded-[26px] bg-gradient-to-b from-[#efe9df] to-[#2a2f52]">
           <Canvas shadows dpr={[1, 2]} camera={{ position: [7.5, 6.2, 8.5], fov: 38 }}>
             <hemisphereLight args={['#fff7ea', '#8a7a66', 0.85]} />
             <directionalLight position={[6, 9, 4]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} />
@@ -109,7 +109,7 @@ export default function SiteTwin() {
         </div>
 
         <div className="space-y-4">
-          <div className="pane relative overflow-hidden p-5">
+          <div data-pitch="site-ring" className="pane relative overflow-hidden p-5">
             <div className="flex items-center gap-5">
               <svg viewBox="0 0 120 120" className="size-28 shrink-0 -rotate-90">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(236,228,214,.08)" strokeWidth="12" />
@@ -123,7 +123,7 @@ export default function SiteTwin() {
             </div>
             <p className="mt-3 text-sm text-ink-soft">{x.solution.tagline}</p>
           </div>
-          <Card title="Bill of materials on site" sub={`Sized for ${x.account.employees} people · ${titleCase(x.account.vertical)}`} pad={false}>
+          <Card pitch="site-bom" title="Bill of materials on site" sub={`Sized for ${x.account.employees} people · ${titleCase(x.account.vertical)}`} pad={false}>
             <ul className="divide-y divide-ink/5">
               {x.components.map((c: Comp) => (
                 <li key={c.category} onMouseEnter={() => setHot(c.category)} onMouseLeave={() => setHot(null)} className={`flex items-center gap-3 px-5 py-2.5 text-sm transition ${hot === c.category ? 'bg-gold/5' : ''}`}>
@@ -135,7 +135,7 @@ export default function SiteTwin() {
               ))}
             </ul>
           </Card>
-          <Card title="Recurring layer" sub="Annuity attached once the site is complete">
+          <Card pitch="site-annuity" title="Recurring layer" sub="Annuity attached once the site is complete">
             <ul className="space-y-1 text-sm">{x.annuity.map((a: any) => <li key={a.category} className="flex justify-between"><span>{a.label}</span><span className="num">{inr(a.value)}/yr</span></li>)}</ul>
             <div className="mt-3 flex gap-2">
               <Link to="/app/solutions" className="rounded-full btn-polaris px-4 py-2 text-xs font-medium text-void">Compose proposal</Link>

@@ -65,7 +65,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 ))}
               </div>
 
-              <div className="pane !rounded-xl flex items-center gap-3 p-3">
+              <div data-pitch="drawer-delay" className="pane !rounded-xl flex items-center gap-3 p-3">
                 <Hourglass className="size-5 text-warn" />
                 <div className="text-sm">
                   <b className="num">{inr(o.cost_of_delay.per_day)}/day</b> of value-at-stake decays while this sits idle
@@ -107,13 +107,30 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 </div>
               )}
 
-              <div>
+              <div data-pitch="drawer-owner">
                 <p className="label mb-2 flex items-center gap-1.5"><Users className="size-3.5" /> Ownership</p>
                 <div className="flex flex-wrap gap-2 text-sm">
                   {o.lead_rep && <span className="rounded-full bg-polaris/15 px-3 py-1 text-polaris">Lead · {o.lead_rep.name} ({o.lead_division})</span>}
                   {o.assists.map((a: any) => <span key={a.rep_id} className="rounded-full bg-white px-3 py-1">{a.role} · {a.name} · {Math.round((a.credit ?? 0) * 100)}%</span>)}
                 </div>
                 {o.explanation?.routing && <p className="mt-2 text-xs text-ink-soft">{o.explanation.routing.division_rule} · {o.explanation.routing.rep_rule}</p>}
+              </div>
+
+              <div data-pitch="drawer-ladder">
+                <p className="label mb-2">SLA escalation ladder</p>
+                <ol className="grid grid-cols-5 gap-1.5">
+                  {[['L0', 'Owner acts', 'on track'], ['L1', 'Nudge', '48 h idle'], ['L2', 'Reassign', '72 h idle'], ['L3', 'Head review', 'still idle'], ['L4', 'Nurture', 'digital']].map(([l, t, s], i) => {
+                    const cur = i === (o.escalation_level ?? 0)
+                    return (
+                      <li key={l} className={`relative rounded-xl border px-2 py-2 text-center ${cur ? 'border-polaris/60 bg-polaris/10 shadow-[0_0_24px_-8px_#f6c66b]' : 'border-ink/10 bg-white/50'}`}>
+                        <p className={`num text-xs font-bold ${cur ? 'text-polaris' : i ? 'text-warn' : 'text-spec-svc'}`}>{l}</p>
+                        <p className="mt-0.5 text-[11px] font-medium leading-tight">{t}</p>
+                        <p className="text-[10px] text-ink-soft">{s}</p>
+                        {cur && <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 rounded-full bg-polaris px-1.5 text-[8.5px] font-bold uppercase text-void">now</span>}
+                      </li>
+                    )
+                  })}
+                </ol>
               </div>
 
               {shape.data && (

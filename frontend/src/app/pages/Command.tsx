@@ -5,6 +5,7 @@ import CountUp from '@/components/reactbits/CountUp'
 import { inr, pct } from '@/lib/format'
 import { Bar, Card, KindPill, Loading, Page, Stat, useApi, Reasoning } from '../kit'
 import { OppRow } from './Inbox'
+import { FunnelViz, LadderViz } from '@/components/viz'
 import { OpportunityDrawer } from '../OpportunityDrawer'
 import { CHART, DIV_COLORS_MAP, DIV_NAME, KIND } from '../theme'
 
@@ -18,7 +19,7 @@ export default function Command() {
     <Page kicker="National view · all divisions" title="Command center">
       {!x ? <Loading rows={6} /> : (
         <>
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+          <div data-pitch="cmd-kpis" className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
             <Stat label="Open pipeline" value={inr(x.kpis.pipeline_value)} sub={`${x.kpis.open_opps} opportunities`} tone="#7c9bff" />
             <Stat label="Annuity in pipe" value={inr(x.kpis.pipeline_annuity)} sub="per year, recurring" tone="#5fddb8" />
             <Stat label="Won" value={inr(x.kpis.won_value)} sub={`${x.kpis.won} deals · ${pct(x.kpis.win_rate)} win rate`} tone="#f6c66b" icon={<Trophy className="size-4" />} />
@@ -28,17 +29,8 @@ export default function Command() {
           </div>
 
           <div className="mt-4 grid gap-4 xl:grid-cols-3">
-            <Card title="Signal → revenue funnel" sub="Opportunities reaching each stage (treatment group)">
-              <div className="space-y-2.5">
-                {x.funnel.map((f: any, i: number) => (
-                  <div key={f.stage}>
-                    <div className="mb-1 flex justify-between text-xs"><span className="capitalize">{f.stage}</span><span className="num">{f.count}</span></div>
-                    <div className="h-7 overflow-hidden rounded-lg bg-ink/5">
-                      <div className="h-full rounded-lg" style={{ width: `${(f.count / Math.max(1, x.funnel[0].count)) * 100}%`, background: `linear-gradient(90deg, #f6c66b, ${i > 3 ? '#5fddb8' : '#7c9bff'})`, opacity: 1 - i * 0.08 }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <Card pitch="cmd-funnel" title="Signal → revenue funnel" sub="Opportunities reaching each stage (treatment group) · right: stage-to-stage conversion">
+              <FunnelViz stages={x.funnel} />
             </Card>
             <Card title="Pipeline by lead division" sub="Value routed to each division">
               <div className="h-64">
@@ -64,19 +56,21 @@ export default function Command() {
                 ))}
                 <Reasoning how="Kinds come from the opportunity ladder: cross-sell (new category), upsell (Essential→Pro with spend momentum), solution (part-built template), annuity (installed base without a service plan or a renewal due)."
                   why="The problem statement asks to move from individual products to integrated solutions and annuity — this mix is the direct measure of that shift." />
-                <div className="mt-4 rounded-xl bg-ink/[0.03] p-3 text-xs text-ink-soft">
-                  Escalation ladder: {Object.entries(x.escalations).map(([l, n]) => `L${l}: ${n}`).join(' · ')}
-                </div>
+
               </div>
             </Card>
           </div>
+
+          <Card pitch="cmd-ladder" className="mt-4" title="SLA escalation ladder" sub="Where every routed opportunity sits right now. Nobody chases by hand: the clock moves each lead up a rung when no one acts.">
+            <LadderViz counts={x.escalations} />
+          </Card>
 
           <div className="mt-4 grid gap-4 xl:grid-cols-[1.5fr_1fr]">
             <Card title="Highest value-at-stake right now" sub="Click any row to open the dossier" pad={false}>
               <div className="px-2 pb-2">{x.top_open.map((o: any) => <OppRow key={o.id} o={o} onOpen={setOpen} />)}</div>
             </Card>
             <div className="space-y-4">
-              <Card title="Rep capacity" sub="Open leads vs capacity — the router balances this automatically">
+              <Card pitch="cmd-capacity" title="Rep capacity" sub="Open leads vs capacity — the router balances this automatically">
                 <Reasoning how="Utilisation = open opportunities led ÷ the rep's capacity. When a rep is full the router borrows the least-loaded rep of the same division nationally; when all are full the automation-assisted annuity desk takes first touch." why="CNL cannot add reps in proportion to its 5,000-SKU portfolio; load-aware routing is how coverage grows without headcount." />
                 <div className="max-h-80 space-y-2.5 overflow-y-auto pr-1">
                   {x.reps.slice(0, 20).map((r: any) => (
@@ -89,7 +83,7 @@ export default function Command() {
                 </div>
               </Card>
               {auto.data && (
-                <Card title={<span className="flex items-center gap-2"><Bot className="size-4" />Automation dividend</span>} sub="Work the playbooks did instead of people">
+                <Card pitch="cmd-auto" title={<span className="flex items-center gap-2"><Bot className="size-4" />Automation dividend</span>} sub="Work the playbooks did instead of people">
                   <div className="grid grid-cols-3 gap-2 text-center">
                     <div><div className="num text-2xl font-semibold">{auto.data.runs}</div><div className="text-[11px] text-ink-soft">rule runs</div></div>
                     <div><div className="num text-2xl font-semibold">{auto.data.hours_saved}</div><div className="text-[11px] text-ink-soft">hours saved</div></div>

@@ -328,7 +328,7 @@ export default function Connect() {
   const x = d.data
   return (
     <Page kicker="Plugs into what CNL already runs" title="Connect"
-      actions={<><a href="/schema.html" target="_blank" rel="noreferrer" className="btn-ghost rounded-full px-3 py-2 text-xs">Database design ↗</a><DataBadge kind="synthetic" /></>}>
+      actions={<><Link to="/app/truth" className="btn-ghost rounded-full px-3 py-2 text-xs">Real companies &amp; sources →</Link><a href="/schema.html" target="_blank" rel="noreferrer" className="btn-ghost rounded-full px-3 py-2 text-xs">Database design ↗</a><DataBadge kind="synthetic" /></>}>
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Raw records" value={x ? x.golden.raw_records.toLocaleString('en-IN') : '—'} sub="across 4 ERPs and sheets" tone="#8fb8ff" />
         <Stat label="Golden accounts" value={x ? x.golden.accounts.toLocaleString('en-IN') : '—'} sub={x ? `${x.golden.collapse}× duplicates collapsed` : ''} />

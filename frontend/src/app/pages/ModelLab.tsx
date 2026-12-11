@@ -23,7 +23,7 @@ export default function ModelLab() {
         <Stat label="Brier score" value={m.brier} sub={`uncalibrated ${m.brier_uncalibrated} · ECE ${m.ece}`} tone="#ff8a65" />
       </div>
       {m['gp_capture@5'] && (
-        <div className="pane mt-3 grid gap-4 p-5 md:grid-cols-[1fr_2fr] md:items-center">
+        <div data-pitch="model-gp" className="pane mt-3 grid gap-4 p-5 md:grid-cols-[1fr_2fr] md:items-center">
           <div>
             <p className="label">The metric that matters — gross profit captured in the top 5</p>
             <p className="num mt-2 text-4xl font-semibold text-gold">{m.gp_capture_lift_vs_popularity}× <span className="text-base font-normal text-ink-soft">vs popularity</span></p>

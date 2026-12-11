@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse, Response
 from sqlmodel import Session
 
 from app.api import (
-    accounts, agent, arena, atlas, automation, channel, connect, finance, geo, governance, impact, insights, insights360, labs, margin, opportunities, platform, rebates,
+    accounts, agent, arena, atlas, automation, channel, connect, finance, geo, governance, impact, insights, insights360, labs, margin, opportunities, platform, rebates, truth,
     service, stock,
 )
 from app.core.config import get_settings
@@ -214,6 +214,7 @@ app.include_router(margin.router)
 app.include_router(impact.router)
 app.include_router(insights360.router)
 app.include_router(connect.router)
+app.include_router(truth.router)
 app.include_router(atlas.router)
 app.include_router(arena.router)
 

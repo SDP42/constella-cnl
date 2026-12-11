@@ -8,6 +8,7 @@ import { Health360 } from '../Health360'
 import { PartnerDNA } from '@/components/PartnerDNA'
 import { OppRow } from './Inbox'
 import { OpportunityDrawer } from '../OpportunityDrawer'
+import { WalletArc } from '@/components/viz'
 import { CHART, DIV_COLORS_MAP, DIV_NAME } from '../theme'
 
 const TwinStack = lazy(() => import('@/components/three/TwinStack').then((m) => ({ default: m.TwinStack })))
@@ -38,7 +39,7 @@ export default function AccountTwin() {
         <button onClick={() => window.print()} className="flex items-center gap-1.5 rounded-full btn-polaris px-3 py-1.5 text-xs font-medium text-void print:hidden"><Printer className="size-3.5" />Meeting brief</button>
       </>}>
       <div className="grid gap-4 xl:grid-cols-[1.1fr_1fr]">
-        <Card title="The twin" sub="One disc per CNL division · solid = buys today · glass = whitespace (pulses with model probability) · drag to rotate" pad={false}>
+        <Card pitch="twin-stack" title="The twin" sub="One disc per CNL division · solid = buys today · glass = whitespace (pulses with model probability) · drag to rotate" pad={false}>
           <Suspense fallback={<div className="h-[380px]" />}>
             <TwinStack layers={layers} annuity={layers.find((l: any) => l.code === 'SVC')?.owned ?? false} className="h-[380px]" />
           </Suspense>
@@ -52,20 +53,27 @@ export default function AccountTwin() {
           </div>
         </Card>
         <div className="grid content-start gap-3">
-          <div className="grid grid-cols-2 gap-3">
-            <Stat label="12m spend with CNL" value={inr(a.spend_12m)} tone="#7c9bff" />
-            <Stat label="Wallet share" value={pct(a.wallet_share)} sub={`of ~${inr(a.est_annual_tech_spend)} est. tech spend`} tone="#f6c66b" />
-            <Stat label="Leakage" value={inr(t.leakage)} sub="spend going to other distributors (est.)" tone="#ff8a65" />
-            <Stat label="Credit headroom" value={inr(a.credit_headroom)} sub={`${a.avg_payment_days} avg payment days`} tone="#5fddb8" />
+          <div className="grid gap-3 md:grid-cols-[1.15fr_1fr]">
+            <Card pitch="twin-wallet" title="Share of wallet" sub={`Of an estimated ${inr(a.est_annual_tech_spend)} a year in tech spend`}>
+              <WalletArc share={a.wallet_share} budget={a.est_annual_tech_spend} spend={a.spend_12m} />
+            </Card>
+            <div className="grid content-start gap-3">
+              <Stat label="12m spend with CNL" value={inr(a.spend_12m)} sub={`${layers.filter((l: any) => l.owned).length} of 5 divisions`} tone="#7c9bff" />
+              <Stat pitch="twin-leak" label="Leakage" value={inr(t.leakage)} sub="going to other distributors (est.)" tone="#ff8a65" />
+              <Stat label="Credit headroom" value={inr(a.credit_headroom)} sub={`${a.avg_payment_days} avg payment days`} tone="#5fddb8" />
+            </div>
           </div>
-          <Card title="Whitespace" sub="What this partner is likely to buy next (gradient-boosted propensity, 120-day horizon)">
+          <Card pitch="twin-whitespace" title="Whitespace" sub="What this partner is likely to buy next (gradient-boosted propensity, 120-day horizon) · tick = share of peers already buying">
             <Reasoning how="Probability that the partner places a first order in the category within 120 days, from the gradient-boosted model. 'Peers' = share of partners with the same type and industry who already buy it." why="Wallet share grows fastest where the partner already behaves like peers who buy more — that is the safest cross-sell conversation." />
             <div className="space-y-2">
               {whitespace.slice(0, 7).map((c: any) => (
-                <div key={c.category} className="grid grid-cols-[1fr_120px_42px] items-center gap-3 text-sm">
-                  <span className="flex items-center gap-2 truncate"><DivDot div={c.division} />{c.label}
-                    {c.peer_adoption != null && <span className="text-[11px] text-ink-soft">peers {pct(c.peer_adoption)}</span>}</span>
-                  <Bar value={c.probability} max={0.6} color={DIV_COLORS_MAP[c.division]} />
+                <div key={c.category} className="grid grid-cols-[minmax(0,1fr)_minmax(90px,150px)_42px] items-center gap-3 text-sm">
+                  <span className="flex min-w-0 items-center gap-2"><DivDot div={c.division} /><span className="truncate">{c.label}</span>
+                    {c.peer_adoption != null && <span className="shrink-0 text-[11px] text-ink-soft">peers {pct(c.peer_adoption)}</span>}</span>
+                  <div className="relative">
+                    <Bar value={c.probability} max={0.6} color={DIV_COLORS_MAP[c.division]} />
+                    {c.peer_adoption != null && <span title={`${pct(c.peer_adoption)} of peers buy this`} className="absolute -top-1 h-3.5 w-0.5 rounded-full bg-star/70" style={{ left: `${Math.min(99, c.peer_adoption * 100)}%` }} />}
+                  </div>
                   <span className="num text-right text-xs">{pct(c.probability)}</span>
                 </div>
               ))}
@@ -96,15 +104,16 @@ export default function AccountTwin() {
             </ResponsiveContainer>
           </div>
         </Card>
-        <Card title="Solution coverage" sub="Core components owned per solution template">
-          <div className="space-y-3">
-            {t.solutions.filter((s: any) => s.fit).slice(0, 5).map((s: any) => (
+        <Card pitch="twin-coverage" title="Solution coverage" sub="Core components owned per solution blueprint · solid = owned · dashed = missing">
+          <div className="space-y-4">
+            {t.solutions.filter((s: any) => s.fit).slice(0, 3).map((s: any, si: number) => (
               <div key={s.id}>
-                <div className="mb-1 flex justify-between text-sm"><span>{s.name}</span><span className="num text-xs text-ink-soft">{pct(s.coverage)}</span></div>
-                <div className="flex gap-1">
+                <div className="mb-1.5 flex items-baseline justify-between text-sm"><span className={si === 0 ? 'font-semibold text-star' : ''}>{s.name}</span><span className={`num ${si === 0 ? 'text-base text-polaris' : 'text-xs text-ink-soft'}`}>{pct(s.coverage)}</span></div>
+                <div className="flex flex-wrap gap-1.5">
                   {s.components.map((c: any) => (
                     <span key={c.category} title={`${c.label}${c.owned ? ' — owned' : ` — ${pct(c.p)} likely`}`}
-                      className="h-2 flex-1 rounded-full" style={{ background: c.owned ? DIV_COLORS_MAP[c.division] : `${DIV_COLORS_MAP[c.division]}30` }} />
+                      className={`rounded-full px-2 py-0.5 text-[10.5px] ${c.owned ? 'font-medium text-void' : 'border border-dashed text-star/80'}`}
+                      style={c.owned ? { background: DIV_COLORS_MAP[c.division] } : { borderColor: '#f6c66b99', boxShadow: '0 0 12px -4px #f6c66b' }}>{c.owned ? '✓ ' : '+ '}{c.label}</span>
                   ))}
                 </div>
               </div>
@@ -114,7 +123,7 @@ export default function AccountTwin() {
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.5fr_1fr]">
-        <Card title="Opportunities on this partner" pad={false}>
+        <Card pitch="twin-opps" title="Opportunities on this partner" pad={false}>
           <div className="px-2 pb-2">{t.opportunities.length ? t.opportunities.map((o: any) => <OppRow key={o.id} o={o} onOpen={setOpen} />) : <p className="p-4 text-sm text-ink-soft">None open — this partner may be in the pilot control group.</p>}</div>
         </Card>
         <div className="space-y-4">

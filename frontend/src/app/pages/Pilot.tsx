@@ -18,7 +18,7 @@ export default function Pilot() {
   const sim = useMutation({ mutationFn: () => api('/api/pilot/simulate', { method: 'POST', json: { action_rate: action / 100, uplift_scale: uplift / 100, runs: 300 } }) })
   useEffect(() => { const t = setTimeout(() => sim.mutate(), 250); return () => clearTimeout(t) }, [action, uplift]) // eslint-disable-line react-hooks/exhaustive-deps
   const r = sim.data
-  const verdictTone = r?.decision.verdict === 'scale' ? 'bg-spec-svc text-white' : r?.decision.verdict === 'extend' ? 'bg-warn text-white' : 'bg-danger text-white'
+  const verdictTone = r?.decision.verdict === 'scale' ? 'bg-gradient-to-br from-good to-[#3fb894] text-void shadow-[0_20px_50px_-20px_#5fddb8]' : r?.decision.verdict === 'extend' ? 'bg-warn text-white' : 'bg-danger text-white'
   return (
     <Page kicker="Prove it works · 6-month pilot" title="Pilot lab">
       <div className="grid gap-4 xl:grid-cols-[320px_1fr]">
@@ -29,7 +29,7 @@ export default function Pilot() {
             {r && <p className="text-xs text-ink-soft">{r.assumptions.treatment_accounts} treatment vs {r.assumptions.control_accounts} control partners · {r.assumptions.runs} Monte-Carlo runs</p>}
           </div>
           {r && (
-            <div className={`mt-6 rounded-2xl p-4 ${verdictTone}`}>
+            <div data-pitch="pilot-verdict" className={`mt-6 rounded-2xl p-4 ${verdictTone}`}>
               <p className="font-mono text-[11px] uppercase tracking-widest opacity-80">Month-6 decision</p>
               <p className="mt-1 text-2xl font-semibold uppercase">{r.decision.verdict}</p>
               <p className="mt-1 text-sm opacity-90">{r.decision.message}</p>
@@ -39,7 +39,7 @@ export default function Pilot() {
         <div className="space-y-4">
           {!r ? <Loading rows={4} /> : (
             <>
-              <div className="grid gap-3 md:grid-cols-5">
+              <div data-pitch="pilot-kpis" className="grid gap-3 md:grid-cols-5">
                 {Object.entries(r.kpis).map(([k, v]: any) => (
                   <div key={k} className="pane p-4">
                     <p className="label">{LABEL[k]}</p>
@@ -49,16 +49,21 @@ export default function Pilot() {
                   </div>
                 ))}
               </div>
-              <Card title="Cumulative revenue per partner — treatment vs control" sub="Band = 90% interval across simulations">
+              <Card pitch="pilot-chart" title="Cumulative revenue per partner — treatment vs control" sub="Gold band = 90% interval across simulations · shaded gap = revenue attributable to Constella"
+                right={<span className="num rounded-full bg-good/15 px-3 py-1 text-sm font-semibold text-good">+{r.kpis.revenue_per_account?.uplift_pct}% by month 6</span>}>
                 <div className="h-72">
                   <ResponsiveContainer>
-                    <ComposedChart data={r.monthly.map((m: any) => ({ ...m, band: [m.t_lo, m.t_hi], month: `M${m.month}` }))}>
+                    <ComposedChart data={r.monthly.map((m: any) => ({ ...m, band: [m.t_lo, m.t_hi], gap: [m.control, m.treatment], month: `M${m.month}` }))}>
+                      <defs>
+                        <linearGradient id="pgap" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#f6c66b" stopOpacity={0.45} /><stop offset="100%" stopColor="#f6c66b" stopOpacity={0.06} /></linearGradient>
+                      </defs>
                       <CartesianGrid stroke={CHART.grid} vertical={false} />
+                      <Area isAnimationActive={false} dataKey="gap" fill="url(#pgap)" stroke="none" name="Uplift" />
                       <XAxis dataKey="month" tick={{ fill: CHART.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
                       <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={64} />
                       <Tooltip formatter={(v: any) => (Array.isArray(v) ? `${inr(v[0])} – ${inr(v[1])}` : inr(v))} />
-                      <Area isAnimationActive={false} dataKey="band" fill="#5fddb8" fillOpacity={0.15} stroke="none" />
-                      <Line isAnimationActive={false} dataKey="treatment" stroke="#5fddb8" strokeWidth={3} dot={{ r: 3 }} name="Treatment (Constella)" />
+                      <Area isAnimationActive={false} dataKey="band" fill="#f6c66b" fillOpacity={0.08} stroke="none" />
+                      <Line isAnimationActive={false} dataKey="treatment" stroke="#f6c66b" strokeWidth={3} dot={{ r: 3, fill: '#f6c66b' }} name="Treatment (Constella)" />
                       <Line isAnimationActive={false} dataKey="control" stroke="#6f6b86" strokeWidth={2.5} strokeDasharray="6 4" dot={{ r: 3 }} name="Control (holdout)" />
                     </ComposedChart>
                   </ResponsiveContainer>

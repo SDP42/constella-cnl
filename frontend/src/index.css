@@ -299,3 +299,9 @@ main [class*='grid-cols-'] > *, main .grid > * { min-width: 0; }
 
 @keyframes flow { from { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { [style*='animation: flow'] { animation: none !important; display: none; } }
+
+/* pitch + viz: flowing particles along ribbons, spotlight pulse, caption word glow */
+@keyframes flowdash { to { stroke-dashoffset: -48; } }
+@keyframes pitchpulse { 0%, 100% { box-shadow: 0 0 0 2px #f6c66b, 0 0 36px 4px rgb(246 198 107 / 0.35), 0 0 0 9999px rgb(5 6 26 / 0.58); } 50% { box-shadow: 0 0 0 2px #ffd58a, 0 0 56px 10px rgb(246 198 107 / 0.45), 0 0 0 9999px rgb(5 6 26 / 0.58); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .animate-\[flowdash_1\.6s_linear_infinite\], .animate-\[flowdash_1\.3s_linear_infinite\] { animation: none !important; } }

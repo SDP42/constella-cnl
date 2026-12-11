@@ -5,14 +5,21 @@ import { MotionConfig } from 'motion/react'
 import { Toaster } from 'sonner'
 import Landing from '@/pages/Landing'
 import { useStory } from '@/app/story/store'
+import { usePitch } from '@/app/pitch/store'
 
 const AppRoutes = lazy(() => import('@/app/AppRoutes'))
 const Proposal = lazy(() => import('@/pages/Proposal'))
 const StoryPlayer = lazy(() => import('@/app/story/StoryPlayer'))
+const PitchPlayer = lazy(() => import('@/app/pitch/PitchPlayer'))
 
 function Story() {
   const on = useStory((s) => !!s.story)
   return on ? <Suspense fallback={null}><StoryPlayer /></Suspense> : null
+}
+
+function Pitch() {
+  const on = usePitch((s) => s.on)
+  return on ? <Suspense fallback={null}><PitchPlayer /></Suspense> : null
 }
 
 const qc = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } })
@@ -31,6 +38,7 @@ export default function App() {
           </Routes>
         </Suspense>
         <Story />
+        <Pitch />
       </BrowserRouter>
       <Toaster position="bottom-right" toastOptions={{ className: "pane !rounded-2xl !font-sans" }} />
     </QueryClientProvider>

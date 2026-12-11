@@ -59,7 +59,7 @@ export default function Solutions() {
                     <select id="compose-acc" value={aid} onChange={(e) => setAid(Number(e.target.value))} className="h-9 max-w-56 rounded-xl border border-ink/10 bg-white px-2 text-sm">
                       {accounts.data?.items.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}
                     </select>
-                    <button onClick={() => compose.mutate()} className="flex items-center gap-1.5 rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void"><Layers className="size-4" />Compose BOM</button>
+                    <button data-pitch="compose-btn" onClick={() => compose.mutate()} className="flex items-center gap-1.5 rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void"><Layers className="size-4" />Compose BOM</button>
                   </div>
                 }>
                 <div className="grid gap-2 md:grid-cols-2">
@@ -75,7 +75,7 @@ export default function Solutions() {
               </Card>
             )}
             {r && (
-              <Card title={`Bill of materials — ${r.account.name}`} sub="Components the partner already owns are excluded automatically">
+              <Card pitch="bom" title={`Bill of materials — ${r.account.name}`} sub="Components the partner already owns are excluded automatically">
                 <table className="w-full text-sm">
                   <thead><tr className="text-left text-[11px] uppercase tracking-wider text-ink-soft"><th className="pb-2">Line</th><th className="pb-2">Brand</th><th className="pb-2 text-right">Qty</th><th className="pb-2 text-right">Amount</th><th className="pb-2 text-right">Margin</th><th className="pb-2 text-right">Stock</th></tr></thead>
                   <tbody>
@@ -93,18 +93,21 @@ export default function Solutions() {
                     ))}
                   </tbody>
                 </table>
-                <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  {[['Hardware', inr(r.totals.hardware)], ['Gross profit', `${inr(r.totals.gross_profit)} · ${pct(r.totals.gp_pct)}`], ['Annuity / yr', inr(r.totals.arr)], ['3-yr value', inr(r.totals.three_year_value)]].map(([k, v]) => (
-                    <div key={k} className="rounded-xl bg-ink/[0.03] p-3"><p className="label">{k}</p><p className="num mt-1 font-semibold">{v}</p></div>
+                <div data-pitch="bom-totals" className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+                  {[['Hardware', inr(r.totals.hardware), 'one-time, one PO', '#7c9bff'], ['Gross profit', inr(r.totals.gross_profit), `${pct(r.totals.gp_pct)} margin`, '#f6c66b'], ['Annuity / yr', inr(r.totals.arr), 'recurring service', '#5fddb8'], ['3-year value', inr(r.totals.three_year_value), 'hardware + 3 yrs annuity', '#c39bff']].map(([k, v, sub, c]) => (
+                    <div key={k} className="relative overflow-hidden rounded-2xl border border-star/[0.06] bg-star/[0.025] p-4">
+                      <span className="absolute inset-y-3 left-0 w-[3px] rounded-full" style={{ background: c, boxShadow: `0 0 12px ${c}` }} />
+                      <p className="label">{k}</p><p className="num mt-1.5 text-xl font-semibold tracking-[-0.03em] text-star">{v}</p><p className="mt-0.5 text-[11px] text-dust">{sub}</p>
+                    </div>
                   ))}
                 </div>
-                <p className={`mt-3 flex items-center gap-1.5 text-sm ${r.totals.fits_credit ? 'text-spec-svc' : 'text-warn'}`}>
+                <p data-pitch="bom-credit" className={`mt-3 flex items-center gap-1.5 text-sm ${r.totals.fits_credit ? 'text-spec-svc' : 'text-warn'}`}>
                   <Check className="size-4" />{r.totals.fits_credit ? 'Fits the partner’s credit headroom' : `Exceeds headroom (${inr(r.account.credit_headroom)}) — offer DaaS or phasing`} · one PO across {r.totals.divisions.join(', ')}
                 </p>
               </Card>
             )}
             {r?.stock && (
-              <Card title={<span className="flex items-center gap-2"><PackageSearch className="size-4" />StockSense — can this BOM ship?</span>}
+              <Card pitch="stocksense" title={<span className="flex items-center gap-2"><PackageSearch className="size-4" />StockSense — can this BOM ship?</span>}
                 sub={`Checked against the ${r.account.region} hub first, then the other hubs`}
                 right={<DataBadge kind={r.stock.feasibility.is_synthetic ? 'synthetic' : 'measured'} source="StockSense stock snapshot" />}>
                 <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
