@@ -6,7 +6,7 @@ import { inr, pct } from '@/lib/format'
 import { Card, Loading, Page, Reasoning, useApi } from '../kit'
 import { CHART } from '../theme'
 
-const TONES = ['#2B4BFF', '#2B4BFF', '#FF5A3C', '#7B5CFF', '#0C8F7A']
+const TONES = ['#7C9BFF', '#7C9BFF', '#FF8A65', '#C39BFF', '#5FDDB8']
 
 export default function Scorecard() {
   const d = useApi<any>(['scorecard'], '/api/proof/scorecard')
@@ -21,7 +21,7 @@ export default function Scorecard() {
       {/* hero band */}
       <div className="relative overflow-hidden rounded-[28px] bg-night p-6 text-white md:p-8">
         <span aria-hidden className="absolute -right-20 -top-24 size-80 rounded-full bg-gold-bright/25 blur-3xl" />
-        <span aria-hidden className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#2B4BFF]/40 blur-3xl" />
+        <span aria-hidden className="absolute -bottom-32 left-1/3 size-72 rounded-full bg-[#7C9BFF]/40 blur-3xl" />
         <p className="relative max-w-3xl text-lg leading-relaxed text-white/80 md:text-xl">
           “Design a mechanism that <b className="text-white">increases the revenue CNL earns per B2B customer</b> and moves it toward <b className="text-white">selling integrated solutions</b>.”
         </p>
@@ -45,7 +45,7 @@ export default function Scorecard() {
       <div className="mt-5 grid gap-2 md:grid-cols-5">
         {x.points.map((p: any, i: number) => (
           <button key={p.no} onClick={() => setOpen(p.no)}
-            className={`group relative overflow-hidden rounded-2xl p-4 text-left transition ${open === p.no ? 'bg-white shadow-[0_20px_40px_-24px_rgba(11,16,38,.5)]' : 'bg-white/50 hover:bg-white/80'}`}>
+            className={`group relative overflow-hidden rounded-2xl p-4 text-left transition ${open === p.no ? 'bg-white shadow-[0_20px_40px_-24px_rgba(236,228,214,.5)]' : 'bg-white/50 hover:bg-white/80'}`}>
             <span className="absolute inset-x-0 top-0 h-1" style={{ background: TONES[i] }} />
             <div className="flex items-center justify-between">
               <span className="grid size-8 place-items-center rounded-full text-sm font-bold text-white" style={{ background: TONES[i] }}>{p.no}</span>
@@ -94,8 +94,8 @@ export default function Scorecard() {
                 <YAxis yAxisId="l" tickFormatter={(v) => inr(v, 0)} tick={{ fontSize: 10, fill: CHART.axis }} width={60} />
                 <YAxis yAxisId="r" orientation="right" domain={[1, 2]} tick={{ fontSize: 10, fill: CHART.axis }} width={30} />
                 <Tooltip formatter={(v: any, n: any) => (n === 'Divisions / customer' ? v : inr(v))} />
-                <RBar yAxisId="l" dataKey="rev_per_customer" name="Revenue / customer" fill="#2B4BFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-                <Line yAxisId="r" dataKey="divisions_per_customer" name="Divisions / customer" stroke="#2B4BFF" strokeWidth={2.5} dot={false} isAnimationActive={false} />
+                <RBar yAxisId="l" dataKey="rev_per_customer" name="Revenue / customer" fill="#7C9BFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <Line yAxisId="r" dataKey="divisions_per_customer" name="Divisions / customer" stroke="#7C9BFF" strokeWidth={2.5} dot={false} isAnimationActive={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>
@@ -109,9 +109,9 @@ export default function Scorecard() {
                 <XAxis dataKey="month" tickFormatter={(m) => `M${m}`} tick={{ fontSize: 11, fill: CHART.axis }} />
                 <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fontSize: 10, fill: CHART.axis }} width={60} />
                 <Tooltip formatter={(v: any) => inr(v)} labelFormatter={(m) => `Month ${m}`} />
-                <Area dataKey="t_hi" stroke="none" fill="#FF5A3C" fillOpacity={0.15} isAnimationActive={false} name="Treatment p95" />
-                <Area dataKey="treatment" stroke="#2B4BFF" strokeWidth={2.5} fill="#FF5A3C" fillOpacity={0.25} isAnimationActive={false} name="Treatment" />
-                <Area dataKey="control" stroke="#4a5272" strokeWidth={2} strokeDasharray="5 4" fill="none" isAnimationActive={false} name="Counterfactual" />
+                <Area dataKey="t_hi" stroke="none" fill="#FF8A65" fillOpacity={0.15} isAnimationActive={false} name="Treatment p95" />
+                <Area dataKey="treatment" stroke="#7C9BFF" strokeWidth={2.5} fill="#FF8A65" fillOpacity={0.25} isAnimationActive={false} name="Treatment" />
+                <Area dataKey="control" stroke="#aba6bc" strokeWidth={2} strokeDasharray="5 4" fill="none" isAnimationActive={false} name="Counterfactual" />
               </AreaChart>
             </ResponsiveContainer>
           </div>

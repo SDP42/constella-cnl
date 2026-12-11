@@ -48,7 +48,7 @@ function Capture() {
         </select>
         <label className="sr-only" htmlFor="cap-text">Note</label>
         <textarea id="cap-text" value={text} onChange={(e) => setText(e.target.value)} rows={3} className="w-full rounded-xl border border-ink/10 bg-white p-3 text-sm" />
-        <button disabled={!aid || m.isPending} onClick={() => m.mutate()} className="rounded-full bg-[#0b1026] px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
+        <button disabled={!aid || m.isPending} onClick={() => m.mutate()} className="rounded-full bg-[#ece4d6] px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
           {m.isPending ? 'Extracting…' : 'Capture & route'}
         </button>
         {res && (
@@ -89,17 +89,17 @@ export default function Inbox() {
     <Page kicker={`Good morning, ${user.name.split(' ')[0]}`} title="Mission inbox">
       {d && (
         <div className="mb-5 grid gap-3 md:grid-cols-[1.4fr_1fr]">
-          <div className="relative overflow-hidden rounded-[22px] bg-[#0b1026] p-6 text-white">
-            <span aria-hidden className="absolute -right-10 -top-16 size-64 rounded-full bg-[#ff5a3c] opacity-30 blur-3xl" />
-            <span aria-hidden className="absolute -bottom-20 right-24 size-56 rounded-full bg-[#ff5a3c] opacity-20 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[22px] bg-[#ece4d6] p-6 text-white">
+            <span aria-hidden className="absolute -right-10 -top-16 size-64 rounded-full bg-[#ff8a65] opacity-30 blur-3xl" />
+            <span aria-hidden className="absolute -bottom-20 right-24 size-56 rounded-full bg-[#ff8a65] opacity-20 blur-3xl" />
             <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60"><Sparkles className="size-3.5" />Today’s brief · AI generated</p>
             <ul className="relative mt-3 space-y-2">
               {d.brief.map((b: string, i: number) => <li key={i} className="text-[15px] leading-relaxed text-white/90">{b}</li>)}
             </ul>
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <Stat label="Open (lead)" value={<CountUp to={d.stats.open} />} tone="#2b4bff" />
-            <Stat label="Pipeline" value={inr(d.stats.pipeline_value)} tone="#e59a00" />
+            <Stat label="Open (lead)" value={<CountUp to={d.stats.open} />} tone="#7c9bff" />
+            <Stat label="Pipeline" value={inr(d.stats.pipeline_value)} tone="#f6c66b" />
             <Stat label="Credit earned" value={inr(d.stats.credit_earned)} sub={`${d.stats.won} won as lead`} tone="#10b981" />
             <Stat label="Idle cost / day" value={inr(d.stats.cost_of_delay_per_day)} sub={`${d.stats.breached} past SLA`} tone="#e8590c" />
           </div>
@@ -144,7 +144,7 @@ export default function Inbox() {
                     <p className="mt-1 line-clamp-3 text-xs text-ink-soft">{n.why}</p>
                     <div className="mt-3 flex items-center justify-between">
                       <div className="text-xs"><b className="num">{n.account_count}</b> partners · <b className="num">{inr(n.est_value)}</b></div>
-                      <button onClick={() => launch.mutate(n.id)} disabled={launch.isPending} className="flex items-center gap-1 rounded-full bg-[#0b1026] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50">
+                      <button onClick={() => launch.mutate(n.id)} disabled={launch.isPending} className="flex items-center gap-1 rounded-full bg-[#ece4d6] px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50">
                         <Rocket className="size-3" />Launch
                       </button>
                     </div>

@@ -173,7 +173,7 @@ export default function Landing() {
           <div className={`pointer-events-none absolute bottom-[14%] right-[6%] hidden w-80 rounded-2xl border border-white/15 bg-black/45 p-4 text-white backdrop-blur-xl transition-all duration-700 lg:block ${chapter === 2 ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}>
             <p className="font-mono text-[10px] uppercase tracking-widest text-white/50">Account twin · Pune</p>
             <p className="mt-1 text-lg font-semibold">TechNova Systems</p>
-            <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/10"><span className="bg-[#2b4bff]" style={{ width: '81%' }} /><span className="bg-[#7b5cff]" style={{ width: '19%' }} /></div>
+            <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/10"><span className="bg-[#7c9bff]" style={{ width: '81%' }} /><span className="bg-[#c39bff]" style={{ width: '19%' }} /></div>
             <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
               <div><p className="text-white/50">Wallet share</p><p className="num text-base font-semibold">6%</p></div>
               <div><p className="text-white/50">Next best</p><p className="font-semibold text-gold-bright">Smart Classroom</p></div>

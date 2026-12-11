@@ -9,7 +9,7 @@ import { Card, Loading, Page, Reasoning, useApi } from '../kit'
 import { CHART, DIV_COLORS_MAP } from '../theme'
 
 const SEG_COLOR: Record<string, string> = {
-  Champion: '#0c8f7a', Loyal: '#2fbfa5', 'Needs attention': '#e59a00', New: '#2b4bff', 'At risk': '#ff5a3c', Hibernating: '#9aa3bf',
+  Champion: '#5fddb8', Loyal: '#5fddb8', 'Needs attention': '#f6c66b', New: '#7c9bff', 'At risk': '#ff8a65', Hibernating: '#6f6b86',
 }
 const shareColor = (s: number) => `hsl(${28 + s * 110} 45% ${78 - s * 38}%)`
 
@@ -18,11 +18,11 @@ function TreeCell(props: any) {
   if (width < 2 || height < 2) return null
   return (
     <g>
-      <rect x={x} y={y} width={width} height={height} rx={6} fill={shareColor(share ?? 0)} stroke="#f6f7fb" strokeWidth={2} />
+      <rect x={x} y={y} width={width} height={height} rx={6} fill={shareColor(share ?? 0)} stroke="#070918" strokeWidth={2} />
       {width > 80 && height > 34 && (
         <>
-          <text x={x + 8} y={y + 18} fontSize={11} fill="#0b1026" fontWeight={600}>{String(name).slice(0, Math.floor(width / 7))}</text>
-          <text x={x + 8} y={y + 32} fontSize={10} fill="#4a5272">{pct(share)} share</text>
+          <text x={x + 8} y={y + 18} fontSize={11} fill="#ece4d6" fontWeight={600}>{String(name).slice(0, Math.floor(width / 7))}</text>
+          <text x={x + 8} y={y + 32} fontSize={10} fill="#aba6bc">{pct(share)} share</text>
         </>
       )}
     </g>
@@ -47,10 +47,10 @@ function IndiaMap({ cities }: { cities: any[] }) {
           const r = 5 + Math.sqrt(c.open / max) * 26
           return (
             <g key={c.city} onMouseEnter={() => setHover(c)} onMouseLeave={() => setHover(null)} className="cursor-pointer">
-              <circle cx={px(c.lng)} cy={py(c.lat)} r={r} fill={shareColor(c.share)} fillOpacity={0.75} stroke="#0b1026" strokeOpacity={0.25}>
+              <circle cx={px(c.lng)} cy={py(c.lat)} r={r} fill={shareColor(c.share)} fillOpacity={0.75} stroke="#ece4d6" strokeOpacity={0.25}>
                 <animate attributeName="r" values={`${r * 0.92};${r};${r * 0.92}`} dur={`${3 + (c.partners % 3)}s`} repeatCount="indefinite" />
               </circle>
-              {r > 14 && <text x={px(c.lng)} y={py(c.lat) + 3} textAnchor="middle" fontSize={9} fill="#0b1026">{c.city}</text>}
+              {r > 14 && <text x={px(c.lng)} y={py(c.lat) + 3} textAnchor="middle" fontSize={9} fill="#ece4d6">{c.city}</text>}
             </g>
           )
         })}
@@ -97,8 +97,8 @@ export default function GrowthLab() {
         <Card title="Money flows: partner type → division" sub="12-month revenue — thin lines are the cross-division whitespace">
           <div className="h-80">
             <ResponsiveContainer>
-              <Sankey data={x.flows} nodePadding={18} nodeWidth={12} link={{ stroke: '#e59a00', strokeOpacity: 0.28 }}
-                node={{ fill: '#2b4bff', stroke: 'none' } as any} margin={{ left: 10, right: 90, top: 10, bottom: 10 }}>
+              <Sankey data={x.flows} nodePadding={18} nodeWidth={12} link={{ stroke: '#f6c66b', strokeOpacity: 0.28 }}
+                node={{ fill: '#7c9bff', stroke: 'none' } as any} margin={{ left: 10, right: 90, top: 10, bottom: 10 }}>
                 <Tooltip formatter={(v: any) => inr(v)} />
               </Sankey>
             </ResponsiveContainer>
@@ -109,12 +109,12 @@ export default function GrowthLab() {
             <ResponsiveContainer>
               <ScatterChart margin={{ left: 0, right: 20, top: 10, bottom: 10 }}>
                 <CartesianGrid stroke={CHART.grid} />
-                <ReferenceArea x1={0.03} x2={0.3} y1={0.3} y2={3} fill="#0c8f7a" fillOpacity={0.05} />
+                <ReferenceArea x1={0.03} x2={0.3} y1={0.3} y2={3} fill="#5fddb8" fillOpacity={0.05} />
                 <XAxis type="number" dataKey="share" tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} name="Share" />
                 <YAxis type="number" dataKey="growth" tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} name="Growth" width={46} />
                 <ZAxis type="number" dataKey="margin" range={[40, 420]} />
-                <ReferenceLine x={0.03} stroke="#9aa3bf" strokeDasharray="4 4" />
-                <ReferenceLine y={0.3} stroke="#9aa3bf" strokeDasharray="4 4" />
+                <ReferenceLine x={0.03} stroke="#6f6b86" strokeDasharray="4 4" />
+                <ReferenceLine y={0.3} stroke="#6f6b86" strokeDasharray="4 4" />
                 <Tooltip cursor={{ strokeDasharray: '3 3' }} content={({ payload }: any) => payload?.[0] ? (
                   <div className="rounded-lg bg-white p-2 text-xs shadow"><b>{payload[0].payload.label}</b><br />{payload[0].payload.quadrant} · growth {pct(payload[0].payload.growth)} · margin {pct(payload[0].payload.margin)}</div>) : null} />
                 {['EB', 'HON', 'FMSG', 'FMCT', 'SVC'].map((dv) => (
@@ -153,8 +153,8 @@ export default function GrowthLab() {
                 <CartesianGrid stroke={CHART.grid} />
                 <XAxis dataKey="partners_pct" type="number" tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} />
                 <YAxis tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} width={40} />
-                <ReferenceLine y={0.8} stroke="#2b4bff" strokeDasharray="4 4" />
-                <Line isAnimationActive={false} dataKey="revenue_pct" stroke="#0b1026" strokeWidth={2.5} dot={false} />
+                <ReferenceLine y={0.8} stroke="#7c9bff" strokeDasharray="4 4" />
+                <Line isAnimationActive={false} dataKey="revenue_pct" stroke="#ece4d6" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -172,7 +172,7 @@ export default function GrowthLab() {
                 <span className="num w-16 shrink-0 text-[11px] text-ink-soft">{r.cohort}</span>
                 {r.retention.map((v: number, i: number) => (
                   <span key={i} className="num grid h-7 flex-1 place-items-center rounded text-[10px]" title={`Q+${i}: ${pct(v)}`}
-                    style={{ background: `rgba(63,125,92,${0.08 + v * 0.85})`, color: v > 0.55 ? '#fff' : '#0b1026' }}>{Math.round(v * 100)}</span>
+                    style={{ background: `rgba(63,125,92,${0.08 + v * 0.85})`, color: v > 0.55 ? '#fff' : '#ece4d6' }}>{Math.round(v * 100)}</span>
                 ))}
               </div>
             ))}
@@ -202,7 +202,7 @@ export default function GrowthLab() {
                   {x.affinity.matrix.map((row: number[], i: number) => (
                     <tr key={i}>
                       <td className="max-w-[110px] truncate pr-2 text-ink-soft">{x.affinity.categories[i].label}</td>
-                      {row.map((v, j) => <td key={j} className="p-[1px]"><div className="size-6 rounded-sm" title={`${x.affinity.categories[i].label} × ${x.affinity.categories[j].label}: lift ${v}`} style={{ background: i === j ? '#e3e7f2' : `rgba(201,154,46,${Math.min(0.95, Math.max(0, (v - 0.8) / 2.2))})` }} /></td>)}
+                      {row.map((v, j) => <td key={j} className="p-[1px]"><div className="size-6 rounded-sm" title={`${x.affinity.categories[i].label} × ${x.affinity.categories[j].label}: lift ${v}`} style={{ background: i === j ? '#2a2f52' : `rgba(201,154,46,${Math.min(0.95, Math.max(0, (v - 0.8) / 2.2))})` }} /></td>)}
                     </tr>
                   ))}
                 </tbody>

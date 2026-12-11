@@ -16,7 +16,7 @@ import { MorningBrief } from './MorningBrief'
 import { useStickyColumns } from './stickyColumns'
 import { Copilot } from './Copilot'
 
-const ROLE_TONE: Record<Role, string> = { rep: '#2b4bff', head: '#e59a00', architect: '#7b5cff', steward: '#0c8f7a', partner: '#ff5a3c' }
+const ROLE_TONE: Record<Role, string> = { rep: '#7c9bff', head: '#f6c66b', architect: '#c39bff', steward: '#5fddb8', partner: '#ff8a65' }
 
 type NavItem = { to: string; label: string; icon: ReactNode; roles: Role[] }
 const NAV: { group: string; items: NavItem[] }[] = [
@@ -114,13 +114,13 @@ export function AppShell() {
     <nav className="flex-1 space-y-5 overflow-y-auto px-2.5 pb-4 [scrollbar-width:thin]" aria-label="Workspace" data-lenis-prevent>
       {items.map((g) => (
         <div key={g.group}>
-          <p className="px-3 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-ink-soft/70">{g.group}</p>
+          <p className="px-3 pb-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-dust/60">{g.group}</p>
           {g.items.map((i) => (
             <NavLink key={i.to} to={i.to}
-              className={({ isActive }) => `group relative flex items-center gap-3 rounded-[14px] px-3 py-2 text-[13.5px] font-medium transition-colors ${isActive ? 'text-white' : 'text-ink/70 hover:bg-mist hover:text-ink'}`}>
+              className={({ isActive }) => `group relative flex items-center gap-3 rounded-[12px] px-3 py-[7px] text-[13.5px] font-medium transition-colors ${isActive ? 'text-star' : 'text-dust hover:bg-star/[0.04] hover:text-star'}`}>
               {({ isActive }) => (<>
-                {isActive && <motion.span layoutId={`${idPrefix}-pill`} transition={SPRING} className="absolute inset-0 rounded-[14px] bg-cobalt shadow-[0_10px_24px_-10px_rgba(43,75,255,.8)]" />}
-                <span className="relative transition-transform duration-300 group-hover:scale-110">{i.icon}</span>
+                {isActive && <motion.span layoutId={`${idPrefix}-pill`} transition={SPRING} className="absolute inset-0 rounded-[12px] border border-polaris/25 bg-gradient-to-r from-polaris/[0.14] to-polaris/[0.02]"><span className="absolute -left-[7px] top-1/2 size-1.5 -translate-y-1/2 rotate-45 bg-polaris shadow-[0_0_10px_#f6c66b]" /></motion.span>}
+                <span className={`relative transition-transform duration-300 group-hover:scale-110 ${isActive ? 'text-polaris' : ''}`}>{i.icon}</span>
                 <span className="relative">{i.label}</span>
               </>)}
             </NavLink>
@@ -134,36 +134,36 @@ export function AppShell() {
     <div className="flex h-full flex-col">
       <button onClick={() => nav('/')} className="flex items-center gap-2.5 px-4 pb-4 pt-5 text-left">
         <Mark size={28} />
-        <span className="font-display text-[19px] font-bold tracking-[-0.04em]">Constella</span>
+        <span className="font-display text-[19px] font-semibold tracking-[-0.04em]">Constella</span>
       </button>
-      <div className="mx-2.5 mb-4 flex items-center gap-3 rounded-[18px] bg-mist p-2.5">
-        <span className="grid size-10 shrink-0 place-items-center rounded-[13px] font-display text-sm font-bold text-white" style={{ background: tone }}>{initials}</span>
+      <div className="mx-2.5 mb-4 flex items-center gap-3 rounded-[14px] border border-star/[0.07] bg-star/[0.03] p-2.5">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full font-display text-sm font-bold text-void" style={{ background: `radial-gradient(circle at 35% 30%, #fff8, ${tone} 55%)`, boxShadow: `0 0 18px -2px ${tone}88` }}>{initials}</span>
         <div className="min-w-0">
           <div className="truncate text-sm font-semibold">{user.name}</div>
           <div className="truncate text-[11px] text-ink-soft">{user.persona.title}</div>
         </div>
       </div>
       {navList(idPrefix)}
-      <button onClick={() => { logout(); nav('/') }} className="m-2.5 flex items-center gap-2 rounded-[14px] px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-coral/10 hover:text-coral-deep">
+      <button onClick={() => { logout(); nav('/') }} className="m-2.5 flex items-center gap-2 rounded-[14px] px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-alert/10 hover:text-alert">
         <LogOut className="size-4" /> Switch seat
       </button>
     </div>
   )
 
   return (
-    <div className="flex min-h-dvh bg-porcelain">
+    <div className="flex min-h-dvh">
       {/* sidebar: a floating white rail */}
       <aside className="sticky top-0 hidden h-dvh w-[268px] shrink-0 p-3 pr-0 lg:block">
-        <div className="pane h-full overflow-hidden !rounded-[26px]">{sidebar('d')}</div>
+        <div className="h-full overflow-hidden rounded-[22px] border border-star/[0.07] bg-[#0a0c22]/90 shadow-[var(--shadow-dome)]">{sidebar('d')}</div>
       </aside>
 
       {/* mobile drawer */}
       <AnimatePresence>
         {drawer && (
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button aria-label="Close menu" className="absolute inset-0 bg-ink/30 backdrop-blur-[2px]" onClick={() => setDrawer(false)} />
+            <button aria-label="Close menu" className="absolute inset-0 bg-void/70 backdrop-blur-[2px]" onClick={() => setDrawer(false)} />
             <motion.aside initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ duration: 0.35, ease: EASE }}
-              className="absolute inset-y-2 left-2 w-[284px] rounded-[26px] bg-white shadow-2xl">
+              className="absolute inset-y-2 left-2 w-[284px] rounded-[22px] border border-star/10 bg-[#0a0c22] shadow-2xl">
               {sidebar('m')}
             </motion.aside>
           </motion.div>
@@ -172,8 +172,8 @@ export function AppShell() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* top bar */}
-        <header className="sticky top-0 z-30 flex items-center gap-2 bg-porcelain/85 px-4 py-3 backdrop-blur-xl md:gap-3 md:px-8">
-          <button onClick={() => setDrawer(true)} aria-label="Open menu" className="grid size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-ink/5 lg:hidden"><Menu className="size-4" /></button>
+        <header className="sticky top-0 z-30 flex items-center gap-2 bg-sky/75 px-4 py-3 backdrop-blur-xl md:gap-3 md:px-8">
+          <button onClick={() => setDrawer(true)} aria-label="Open menu" className="grid size-10 place-items-center btn-ghost rounded-full lg:hidden"><Menu className="size-4" /></button>
           <div className="hidden min-w-0 items-center gap-2 text-sm xl:flex">
             <span className="text-ink-soft">{user.persona.title.split('·')[0].trim()}</span>
             <span className="text-ink-soft/50">/</span>
@@ -181,34 +181,34 @@ export function AppShell() {
               <motion.span key={here?.to ?? 'x'} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }} className="truncate font-semibold">{here?.label ?? 'Workspace'}</motion.span>
             </AnimatePresence>
           </div>
-          <button onClick={() => setCmd(true)} className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm text-ink-soft shadow-sm ring-1 ring-ink/5 transition-shadow hover:shadow-md hover:ring-cobalt/25 md:max-w-md xl:ml-6">
-            <Search className="size-4 shrink-0 text-cobalt" /><span className="truncate">Search partners, jump to a screen…</span>
-            <kbd className="ml-auto hidden items-center gap-0.5 rounded-md bg-mist px-1.5 py-0.5 font-mono text-[10px] sm:flex"><CmdIcon className="size-3" />K</kbd>
+          <button onClick={() => setCmd(true)} className="flex min-w-0 flex-1 items-center gap-2 btn-ghost rounded-full px-4 py-2.5 text-sm text-dust md:max-w-md xl:ml-6">
+            <Search className="size-4 shrink-0 text-polaris" /><span className="truncate">Search partners, jump to a screen…</span>
+            <kbd className="ml-auto hidden items-center gap-0.5 rounded-md bg-star/[0.07] px-1.5 py-0.5 font-mono text-[10px] sm:flex"><CmdIcon className="size-3" />K</kbd>
           </button>
           <div className="ml-auto flex items-center gap-2">
             {now && (
-              <span className="hidden items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-medium text-ink-soft shadow-sm ring-1 ring-ink/5 2xl:flex" title="Demo clock (drives SLAs)">
-                <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-teal/60" /><span className="relative size-2 rounded-full bg-teal" /></span>
+              <span className="hidden items-center gap-1.5 btn-ghost num rounded-full px-3 py-2 text-[11px] text-dust 2xl:flex" title="Demo clock (drives SLAs)">
+                <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-good/60" /><span className="relative size-2 rounded-full bg-good" /></span>
                 <Clock className="size-3.5" />{now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}
               </span>
             )}
             {user.role === 'head' && (
-              <button onClick={() => advance(24)} className="hidden items-center gap-1 rounded-full bg-white px-3 py-2 text-xs font-semibold shadow-sm ring-1 ring-ink/5 hover:text-cobalt sm:flex" title="Advance the demo clock 24h and run the SLA sweep">
+              <button onClick={() => advance(24)} className="hidden items-center gap-1 btn-ghost rounded-full px-3 py-2 text-xs font-semibold hover:text-polaris sm:flex" title="Advance the demo clock 24h and run the SLA sweep">
                 <FastForward className="size-3.5" />24h
               </button>
             )}
             <div className="relative">
-              <button onClick={() => setBell((v) => !v)} aria-label="Notifications" aria-expanded={bell} className="relative grid size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-ink/5 hover:text-cobalt">
-                <Bell className="size-4" />{mine.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-coral text-[9px] font-bold text-white ring-2 ring-porcelain">{mine.length}</span>}
+              <button onClick={() => setBell((v) => !v)} aria-label="Notifications" aria-expanded={bell} className="relative grid size-10 place-items-center btn-ghost rounded-full hover:text-polaris">
+                <Bell className="size-4" />{mine.length > 0 && <span className="absolute -right-0.5 -top-0.5 grid size-[18px] place-items-center rounded-full bg-polaris text-[9px] font-bold text-void ring-2 ring-sky">{mine.length}</span>}
               </button>
               <AnimatePresence>
                 {bell && (
                   <motion.div initial={{ opacity: 0, y: -6, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -4, scale: 0.98 }} transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute right-0 top-12 z-40 w-[min(340px,88vw)] origin-top-right rounded-[22px] bg-white p-2 shadow-2xl ring-1 ring-ink/5">
+                    className="absolute right-0 top-12 z-40 w-[min(340px,88vw)] origin-top-right rounded-[18px] border border-star/10 bg-[#121634] p-2 shadow-2xl">
                     <p className="px-3 py-2 font-display text-sm font-semibold">Notifications</p>
                     <ul className="max-h-96 overflow-y-auto" data-lenis-prevent>
                       {mine.length ? mine.map((o: any, i: number) => (
-                        <motion.li key={o.id} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }} className="rounded-2xl px-3 py-2.5 text-xs hover:bg-mist">
+                        <motion.li key={o.id} initial={{ opacity: 0, x: 8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.03 }} className="rounded-xl px-3 py-2.5 text-xs hover:bg-star/[0.04]">
                           <div className="font-semibold">{o.subject}</div><div className="line-clamp-2 text-ink-soft">{o.body}</div>
                         </motion.li>
                       )) : <li className="px-3 py-4 text-xs text-ink-soft">You're all caught up.</li>}
@@ -217,10 +217,10 @@ export function AppShell() {
                 )}
               </AnimatePresence>
             </div>
-            <button onClick={() => setKeys(true)} aria-label="Keyboard shortcuts" className="hidden size-10 place-items-center rounded-full bg-white shadow-sm ring-1 ring-ink/5 hover:text-cobalt md:grid"><Keyboard className="size-4" /></button>
+            <button onClick={() => setKeys(true)} aria-label="Keyboard shortcuts" className="hidden size-10 place-items-center btn-ghost rounded-full hover:text-polaris md:grid"><Keyboard className="size-4" /></button>
             <button onClick={() => setCopilot(true)}
-              className="group flex items-center gap-2 rounded-full bg-cobalt px-4 py-2.5 text-sm font-semibold text-white shadow-[0_12px_28px_-12px_rgba(43,75,255,.9)] hover:bg-cobalt-deep">
-              <Sparkles className="size-4 transition-transform duration-500 group-hover:rotate-180" /><span className="hidden sm:inline">Copilot</span> <kbd className="hidden rounded bg-white/20 px-1 font-mono text-[10px] md:inline">⌘J</kbd>
+              className="group flex items-center gap-2 btn-polaris rounded-full px-4 py-2.5 text-sm">
+              <Sparkles className="size-4 transition-transform duration-500 group-hover:rotate-180" /><span className="hidden sm:inline">Copilot</span> <kbd className="hidden rounded bg-void/15 px-1 font-mono text-[10px] md:inline">⌘J</kbd>
             </button>
           </div>
         </header>
@@ -256,12 +256,12 @@ export function AppShell() {
       <Copilot open={copilot} onOpenChange={setCopilot} />
       <AnimatePresence>
         {keys && (
-          <motion.div className="fixed inset-0 z-50 grid place-items-center bg-ink/25 backdrop-blur-sm" onClick={() => setKeys(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+          <motion.div className="fixed inset-0 z-50 grid place-items-center bg-void/70 backdrop-blur-sm" onClick={() => setKeys(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <motion.div className="pane w-[min(440px,92vw)] p-6" onClick={(e) => e.stopPropagation()} initial={{ scale: 0.95, y: 10 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.97 }} transition={SPRING}>
               <p className="font-display text-xl font-bold tracking-tight">Keyboard shortcuts</p>
               <ul className="mt-4 space-y-2 text-sm">
                 {[['⌘ K', 'Search partners & screens'], ['⌘ J', 'Open the voice copilot'], ['g then i', 'Mission inbox'], ['g then c', 'Command center'], ['g then a', 'Account twins'], ['g then l', 'Growth lab'], ['g then d', 'Deal desk'], ['g then t', 'Team hub'], ['?', 'Toggle this panel']].map(([k, v]) => (
-                  <li key={k} className="flex items-center justify-between rounded-xl px-2 py-1 hover:bg-mist"><span>{v}</span><kbd className="rounded-lg bg-mist px-2 py-0.5 font-mono text-xs">{k}</kbd></li>
+                  <li key={k} className="flex items-center justify-between rounded-xl px-2 py-1 hover:bg-star/[0.04]"><span>{v}</span><kbd className="rounded-lg bg-star/[0.07] px-2 py-0.5 font-mono text-xs">{k}</kbd></li>
                 ))}
               </ul>
             </motion.div>

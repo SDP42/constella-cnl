@@ -17,8 +17,8 @@ const DIMS: Record<string, [number, number, number]> = {
   monitor: [0.07, 0.75, 1.3], speaker: [0.28, 0.42, 0.22], camera: [0.14, 0.14, 0.26], panelbox: [0.42, 0.62, 0.12], detector: [0.22, 0.05, 0.22],
   tower: [0.32, 0.95, 0.42], drone: [0.5, 0.08, 0.5], rack: [0.75, 2.0, 0.95],
 }
-const BODY: Record<string, string> = { panel: '#151515', projector: '#e3e7f2', box: '#2b2b2b', tray: '#9ca3af', hub: '#3a3a3a', monitor: '#1a1a1a', speaker: '#2d2d2d',
-  camera: '#f5f5f4', panelbox: '#d92d3f', detector: '#fafaf9', tower: '#e3e7f2', drone: '#262626', rack: '#1f2937' }
+const BODY: Record<string, string> = { panel: '#151515', projector: '#2a2f52', box: '#2b2b2b', tray: '#9ca3af', hub: '#3a3a3a', monitor: '#1a1a1a', speaker: '#2d2d2d',
+  camera: '#f5f5f4', panelbox: '#ff6b7a', detector: '#fafaf9', tower: '#2a2f52', drone: '#262626', rack: '#1f2937' }
 
 function Device({ c, s, hot, onHover }: { c: Comp; s: Slot; hot: boolean; onHover: (v: string | null) => void }) {
   const ref = useRef<Mesh>(null)
@@ -35,12 +35,12 @@ function Device({ c, s, hot, onHover }: { c: Comp; s: Slot; hot: boolean; onHove
       <mesh ref={ref} position={[s.x, s.y, s.z]} castShadow onPointerOver={(e) => { e.stopPropagation(); onHover(c.category) }} onPointerOut={() => onHover(null)}>
         <boxGeometry args={d} />
         {ghost
-          ? <meshStandardMaterial color="#FF5A3C" emissive="#FF5A3C" emissiveIntensity={hot ? 1.2 : 0.6} transparent opacity={0.4} wireframe={false} roughness={0.3} />
+          ? <meshStandardMaterial color="#FF8A65" emissive="#FF8A65" emissiveIntensity={hot ? 1.2 : 0.6} transparent opacity={0.4} wireframe={false} roughness={0.3} />
           : <meshStandardMaterial color={BODY[s.mesh] ?? '#444'} roughness={0.45} metalness={0.25} transparent opacity={1} />}
       </mesh>
-      {!ghost && s.mesh === 'panel' && <mesh position={[s.x, s.y, s.z + 0.045]}><planeGeometry args={[2.18, 1.23]} /><meshStandardMaterial color="#1a2fcc" emissive="#2B4BFF" emissiveIntensity={0.9} /></mesh>}
-      {!ghost && s.mesh === 'monitor' && <mesh position={[s.x + (s.x < 0 ? 0.04 : -0.04), s.y, s.z]} rotation={[0, s.x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]}><planeGeometry args={[1.2, 0.66]} /><meshStandardMaterial color="#1a2fcc" emissive="#2B4BFF" emissiveIntensity={0.8} /></mesh>}
-      {ghost && <mesh position={[s.x, s.y, s.z]}><boxGeometry args={[d[0] + 0.06, d[1] + 0.06, d[2] + 0.06]} /><meshBasicMaterial color="#FF5A3C" wireframe transparent opacity={0.55} /></mesh>}
+      {!ghost && s.mesh === 'panel' && <mesh position={[s.x, s.y, s.z + 0.045]}><planeGeometry args={[2.18, 1.23]} /><meshStandardMaterial color="#f6c66b" emissive="#7C9BFF" emissiveIntensity={0.9} /></mesh>}
+      {!ghost && s.mesh === 'monitor' && <mesh position={[s.x + (s.x < 0 ? 0.04 : -0.04), s.y, s.z]} rotation={[0, s.x < 0 ? Math.PI / 2 : -Math.PI / 2, 0]}><planeGeometry args={[1.2, 0.66]} /><meshStandardMaterial color="#f6c66b" emissive="#7C9BFF" emissiveIntensity={0.8} /></mesh>}
+      {ghost && <mesh position={[s.x, s.y, s.z]}><boxGeometry args={[d[0] + 0.06, d[1] + 0.06, d[2] + 0.06]} /><meshBasicMaterial color="#FF8A65" wireframe transparent opacity={0.55} /></mesh>}
     </group>
   )
 }
@@ -54,16 +54,16 @@ function Room({ comps, hot, setHot }: { comps: Comp[]; hot: string | null; setHo
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[10, 8]} /><meshStandardMaterial color="#d6c7ae" roughness={0.85} /></mesh>
-      <mesh position={[0, 1.5, -4]} receiveShadow><boxGeometry args={[10, 3, 0.1]} /><meshStandardMaterial color="#F6F7FB" roughness={0.95} /></mesh>
+      <mesh position={[0, 1.5, -4]} receiveShadow><boxGeometry args={[10, 3, 0.1]} /><meshStandardMaterial color="#070918" roughness={0.95} /></mesh>
       <mesh position={[-5, 1.5, 0]} receiveShadow><boxGeometry args={[0.1, 3, 8]} /><meshStandardMaterial color="#EFEAE2" roughness={0.95} /></mesh>
       <mesh position={[5, 0.06, 0]} receiveShadow><boxGeometry args={[0.1, 0.12, 8]} /><meshStandardMaterial color="#cbbfae" /></mesh>
       {/* window on the left wall */}
-      <mesh position={[-4.94, 1.8, 1.2]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[3.2, 1.2]} /><meshStandardMaterial color="#dfe5ff" emissive="#dfe5ff" emissiveIntensity={0.6} /></mesh>
+      <mesh position={[-4.94, 1.8, 1.2]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[3.2, 1.2]} /><meshStandardMaterial color="#1c2246" emissive="#1c2246" emissiveIntensity={0.6} /></mesh>
       {desks.map(([x, z], i) => (
         <group key={i} position={[x, 0, z]}>
           <RoundedBox args={[1.4, 0.05, 0.6]} radius={0.02} position={[0, 0.74, 0]} castShadow receiveShadow><meshStandardMaterial color="#a68a64" roughness={0.6} /></RoundedBox>
-          <mesh position={[0, 0.37, 0]}><boxGeometry args={[1.3, 0.72, 0.04]} /><meshStandardMaterial color="#4a5272" /></mesh>
-          <mesh position={[0, 0.25, 0.55]} castShadow><boxGeometry args={[0.42, 0.5, 0.42]} /><meshStandardMaterial color="#2B4BFF" roughness={0.7} /></mesh>
+          <mesh position={[0, 0.37, 0]}><boxGeometry args={[1.3, 0.72, 0.04]} /><meshStandardMaterial color="#aba6bc" /></mesh>
+          <mesh position={[0, 0.25, 0.55]} castShadow><boxGeometry args={[0.42, 0.5, 0.42]} /><meshStandardMaterial color="#7C9BFF" roughness={0.7} /></mesh>
         </group>
       ))}
       {comps.flatMap((c) => c.slots.map((s, i) => <Device key={`${c.category}-${i}`} c={c} s={s} hot={hot === c.category} onHover={setHot} />))}
@@ -85,7 +85,7 @@ export default function SiteTwin() {
       title={<>{x.solution.name} <span className="text-ink-soft">at</span> {x.account.name}</>}
       actions={<div className="flex flex-wrap gap-1.5">{x.alternatives.map((a: any) => <button key={a.id} onClick={() => setSol(a.id)} className={`rounded-full px-3 py-1.5 text-xs ${a.id === x.solution.id ? 'bg-ink text-white' : 'bg-white'}`}>{a.name}</button>)}</div>}>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <div className="relative h-[66vh] min-h-[480px] overflow-hidden rounded-[26px] bg-gradient-to-b from-[#efe9df] to-[#cfd6ee]">
+        <div className="relative h-[66vh] min-h-[480px] overflow-hidden rounded-[26px] bg-gradient-to-b from-[#efe9df] to-[#2a2f52]">
           <Canvas shadows dpr={[1, 2]} camera={{ position: [7.5, 6.2, 8.5], fov: 38 }}>
             <hemisphereLight args={['#fff7ea', '#8a7a66', 0.85]} />
             <directionalLight position={[6, 9, 4]} intensity={1.6} castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-7} shadow-camera-right={7} shadow-camera-top={7} shadow-camera-bottom={-7} />
@@ -112,8 +112,8 @@ export default function SiteTwin() {
           <div className="pane relative overflow-hidden p-5">
             <div className="flex items-center gap-5">
               <svg viewBox="0 0 120 120" className="size-28 shrink-0 -rotate-90">
-                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(11,16,38,.08)" strokeWidth="12" />
-                <circle cx="60" cy="60" r="50" fill="none" stroke="#2B4BFF" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${x.completion * 314} 314`} />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(236,228,214,.08)" strokeWidth="12" />
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#7C9BFF" strokeWidth="12" strokeLinecap="round" strokeDasharray={`${x.completion * 314} 314`} />
               </svg>
               <div>
                 <p className="label">Solution completion</p>

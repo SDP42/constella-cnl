@@ -7,7 +7,7 @@ import { inr, pct } from '@/lib/format'
 import { Bar, Card, Loading, Page, Reasoning, useApi } from '../kit'
 import { DIV_COLORS_MAP } from '../theme'
 
-const BADGE: Record<string, string> = { 'Solution seller': '#2b4bff', 'Annuity champion': '#0c8f7a', 'SLA hero': '#2b4bff', 'Team player': '#7b5cff', Closer: '#ff5a3c' }
+const BADGE: Record<string, string> = { 'Solution seller': '#7c9bff', 'Annuity champion': '#5fddb8', 'SLA hero': '#7c9bff', 'Team player': '#c39bff', Closer: '#ff8a65' }
 
 function exportCsv(rows: any[], name: string) {
   if (!rows.length) return
@@ -55,7 +55,7 @@ export default function TeamHub() {
                   <tr key={r.id} className="border-t border-ink/5">
                     <td className="px-5 py-2"><div className="font-medium">{r.name}</div><div className="text-[11px] text-ink-soft">{r.division} · {r.region}</div></td>
                     <td className="num">{r.won}</td>
-                    <td><div className="flex items-center gap-2"><Bar value={Math.min(r.attainment, 1.5)} max={1.5} color={r.attainment >= 1 ? '#0c8f7a' : '#e59a00'} /><span className="num w-10 text-right text-xs">{pct(r.attainment)}</span></div></td>
+                    <td><div className="flex items-center gap-2"><Bar value={Math.min(r.attainment, 1.5)} max={1.5} color={r.attainment >= 1 ? '#5fddb8' : '#f6c66b'} /><span className="num w-10 text-right text-xs">{pct(r.attainment)}</span></div></td>
                     <td className="num text-right">{inr(r.credit)}</td>
                     <td className="px-5">{r.badges.map((b: string) => <span key={b} title={b} className="mr-1 inline-block size-2.5 rounded-full" style={{ background: BADGE[b] }} />)}</td>
                   </tr>
@@ -88,7 +88,7 @@ export default function TeamHub() {
             </div>
           </Card>
           <Card title={<span className="flex items-center gap-2"><TrendingDown className="size-4" />Why deals are lost</span>}>
-            <ul className="space-y-2">{x.loss_reasons.map((l: any) => <li key={l.reason} className="text-sm"><div className="flex justify-between"><span className="capitalize">{l.reason}</span><span className="num">{l.count}</span></div><Bar value={l.count} max={x.loss_reasons[0].count} color="#ff5a3c" /></li>)}</ul>
+            <ul className="space-y-2">{x.loss_reasons.map((l: any) => <li key={l.reason} className="text-sm"><div className="flex justify-between"><span className="capitalize">{l.reason}</span><span className="num">{l.count}</span></div><Bar value={l.count} max={x.loss_reasons[0].count} color="#ff8a65" /></li>)}</ul>
           </Card>
         </div>
       </div>

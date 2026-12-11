@@ -43,7 +43,7 @@ export default function Accounts() {
                     <td className="px-5 py-3"><Link to={`/app/accounts/${a.id}`} className="font-medium hover:text-gold">{a.name}</Link><div className="text-xs text-ink-soft">{a.city} · {titleCase(a.vertical)} · {a.tier}</div></td>
                     <td className="px-3 py-3 text-ink-soft">{titleCase(a.type)}</td>
                     <td className="num px-3 py-3 text-right">{inr(a.spend_12m)}</td>
-                    <td className="px-3 py-3"><div className="flex items-center gap-2"><Bar value={a.wallet_share} color="#2b4bff" /><span className="num w-10 text-right text-xs">{pct(a.wallet_share)}</span></div></td>
+                    <td className="px-3 py-3"><div className="flex items-center gap-2"><Bar value={a.wallet_share} color="#7c9bff" /><span className="num w-10 text-right text-xs">{pct(a.wallet_share)}</span></div></td>
                     <td className="num px-3 py-3 text-right text-ink-soft">{inr(a.leakage)}</td>
                     <td className="num px-3 py-3 text-right font-medium">{inr(a.open_value)}</td>
                     <td className="num px-5 py-3 text-right">{a.open_opps}</td>

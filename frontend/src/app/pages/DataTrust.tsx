@@ -7,8 +7,8 @@ import { useAuth } from '@/lib/auth'
 import { pct } from '@/lib/format'
 import { Card, Loading, Page, Reasoning, Stat, useApi } from '../kit'
 
-const PSI_TONE: Record<string, string> = { stable: '#0c8f7a', watch: '#c2620a', drift: '#d92d3f' }
-const CONSENT_TONE: Record<string, string> = { granted: '#0c8f7a', withdrawn: '#d92d3f', pending: '#c2620a' }
+const PSI_TONE: Record<string, string> = { stable: '#5fddb8', watch: '#ffb45e', drift: '#ff6b7a' }
+const CONSENT_TONE: Record<string, string> = { granted: '#5fddb8', withdrawn: '#ff6b7a', pending: '#ffb45e' }
 
 export default function DataTrust() {
   const user = useAuth((s) => s.user)!
@@ -28,10 +28,10 @@ export default function DataTrust() {
   return (
     <Page kicker="Data quality · model health · DPDP Act 2023" title="Data trust & compliance">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="GSTIN checksum errors" value={x.gstin.invalid_checksum} sub={`of ${x.gstin.with_gstin} raw records with a GSTIN`} tone="#d92d3f" icon={<Fingerprint className="size-4" />} />
-        <Stat label="Golden GSTINs valid" value={`${x.gstin.golden_valid}`} sub="after unification (PAN rescue)" tone="#0c8f7a" icon={<BadgeCheck className="size-4" />} />
-        <Stat label="Features drifting" value={x.drift.filter((f: any) => f.status !== 'stable').length} sub="population stability index ≥ 0.1" tone="#c2620a" icon={<Activity className="size-4" />} />
-        <Stat label="“Not relevant” feedback" value={fb.data?.not_relevant_rate != null ? pct(fb.data.not_relevant_rate) : '—'} sub={`${fb.data?.total ?? 0} rep ratings · gate < 15%`} tone="#2b4bff" icon={<Scale className="size-4" />} />
+        <Stat label="GSTIN checksum errors" value={x.gstin.invalid_checksum} sub={`of ${x.gstin.with_gstin} raw records with a GSTIN`} tone="#ff6b7a" icon={<Fingerprint className="size-4" />} />
+        <Stat label="Golden GSTINs valid" value={`${x.gstin.golden_valid}`} sub="after unification (PAN rescue)" tone="#5fddb8" icon={<BadgeCheck className="size-4" />} />
+        <Stat label="Features drifting" value={x.drift.filter((f: any) => f.status !== 'stable').length} sub="population stability index ≥ 0.1" tone="#ffb45e" icon={<Activity className="size-4" />} />
+        <Stat label="“Not relevant” feedback" value={fb.data?.not_relevant_rate != null ? pct(fb.data.not_relevant_rate) : '—'} sub={`${fb.data?.total ?? 0} rep ratings · gate < 15%`} tone="#7c9bff" icon={<Scale className="size-4" />} />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">

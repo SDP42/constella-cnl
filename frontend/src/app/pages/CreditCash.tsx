@@ -7,7 +7,7 @@ import { inr, pct } from '@/lib/format'
 import { Card, Loading, Page, Reasoning, Stat, useApi } from '../kit'
 import { CHART } from '../theme'
 
-const GRADE_COLOR: Record<string, string> = { A: '#0c8f7a', B: '#2fbfa5', C: '#e59a00', D: '#ff5a3c', E: '#b8261a' }
+const GRADE_COLOR: Record<string, string> = { A: '#5fddb8', B: '#5fddb8', C: '#f6c66b', D: '#ff8a65', E: '#e0566a' }
 
 function Nwc() {
   const [dso, setDso] = useState(62)
@@ -53,10 +53,10 @@ export default function CreditCash() {
       {!x ? <Loading rows={6} /> : (
         <>
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-            <Stat label="Grade A/B partners" value={(x.distribution.A ?? 0) + (x.distribution.B ?? 0)} sub="eligible for higher limits" tone="#0c8f7a" icon={<TrendingUp className="size-4" />} />
-            <Stat label="Safe limit unlock" value={inr(x.headroom_unlock)} sub="more credit for good payers = more wallet share" tone="#2b4bff" icon={<Banknote className="size-4" />} />
-            <Stat label="Early warnings" value={x.early_warning.length} sub="grade D/E and >80% utilised" tone="#ff5a3c" icon={<ShieldAlert className="size-4" />} />
-            <Stat label="Overdue in worklist" value={inr((wl.data ?? []).reduce((s: number, w: any) => s + w.overdue, 0))} sub="estimated, beyond 45-day terms" tone="#b8261a" icon={<AlertOctagon className="size-4" />} />
+            <Stat label="Grade A/B partners" value={(x.distribution.A ?? 0) + (x.distribution.B ?? 0)} sub="eligible for higher limits" tone="#5fddb8" icon={<TrendingUp className="size-4" />} />
+            <Stat label="Safe limit unlock" value={inr(x.headroom_unlock)} sub="more credit for good payers = more wallet share" tone="#7c9bff" icon={<Banknote className="size-4" />} />
+            <Stat label="Early warnings" value={x.early_warning.length} sub="grade D/E and >80% utilised" tone="#ff8a65" icon={<ShieldAlert className="size-4" />} />
+            <Stat label="Overdue in worklist" value={inr((wl.data ?? []).reduce((s: number, w: any) => s + w.overdue, 0))} sub="estimated, beyond 45-day terms" tone="#e0566a" icon={<AlertOctagon className="size-4" />} />
           </div>
           <div className="mt-4 grid gap-4 xl:grid-cols-[1fr_1.3fr]">
             <Card title="Partner credit grades" sub={x.method}>
@@ -65,7 +65,7 @@ export default function CreditCash() {
                   <BarChart data={Object.entries(x.distribution).map(([g, n]) => ({ g, n }))}>
                     <XAxis dataKey="g" tick={{ fill: CHART.axis, fontSize: 12 }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={34} />
-                    <Tooltip cursor={{ fill: 'rgba(11,16,38,.04)' }} />
+                    <Tooltip cursor={{ fill: 'rgba(236,228,214,.04)' }} />
                     <RBar isAnimationActive={false} dataKey="n" name="Partners" radius={[8, 8, 0, 0]}>{Object.keys(x.distribution).map((g) => <Cell key={g} fill={GRADE_COLOR[g]} />)}</RBar>
                   </BarChart>
                 </ResponsiveContainer>

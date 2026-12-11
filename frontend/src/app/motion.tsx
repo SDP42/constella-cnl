@@ -18,15 +18,17 @@ export function Reveal({ children, delay = 0, y = 18, className, ...rest }: { ch
 }
 
 /** Words rise one after another (headings). Falls back to plain text for non-string children. */
-export function RiseText({ text, className, delay = 0 }: { text: string; className?: string; delay?: number }) {
+export function RiseText({ text, className, delay = 0, accentLast = false }: { text: string; className?: string; delay?: number; accentLast?: boolean }) {
   const reduce = useReducedMotion()
-  if (reduce) return <span className={className}>{text}</span>
+  const words = text.split(' ')
+  const accent = (i: number) => (accentLast && words.length > 1 && i === words.length - 1 ? 'serif pr-[0.06em] text-polaris' : '')
+  if (reduce) return <span className={className}>{words.map((w, i) => <span key={i} className={accent(i)}>{w}{i < words.length - 1 ? ' ' : ''}</span>)}</span>
   return (
     <span className={className} aria-label={text}>
-      {text.split(' ').map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span className="inline-block" initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.7, ease: EASE, delay: delay + i * 0.05 }}>
-            {w}{' '}
+      {words.map((w, i) => (
+        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+          <motion.span className={`inline-block ${accent(i)}`} initial={{ y: '105%' }} animate={{ y: 0 }} transition={{ duration: 0.75, ease: EASE, delay: delay + i * 0.06 }}>
+            {w}{i < words.length - 1 ? '\u00a0' : ''}
           </motion.span>
         </span>
       ))}
@@ -95,13 +97,13 @@ export function ZoomPan({ children, className = '', min = 1, max = 4, height }: 
       <motion.div className="h-full w-full origin-top-left" animate={{ x: t.x, y: t.y, scale: t.k }} transition={drag.current ? { duration: 0 } : { duration: 0.35, ease: EASE }}>
         {children}
       </motion.div>
-      <div className="absolute bottom-2 right-2 flex items-center gap-0.5 rounded-full bg-white/90 p-0.5 text-ink shadow-md ring-1 ring-ink/5 opacity-70 transition-opacity group-hover/zp:opacity-100">
-        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.5)} className="grid size-7 place-items-center rounded-full hover:bg-cobalt-soft"><Minus className="size-3.5" /></button>
+      <div className="absolute bottom-2 right-2 flex items-center gap-0.5 rounded-full bg-dome-2/95 p-0.5 text-star shadow-lg ring-1 ring-star/10 opacity-70 transition-opacity group-hover/zp:opacity-100">
+        <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.5)} className="grid size-7 place-items-center rounded-full hover:bg-polaris/15 hover:text-polaris"><Minus className="size-3.5" /></button>
         <span className="num w-9 text-center text-[10px] text-ink-soft">{Math.round(t.k * 100)}%</span>
-        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.5)} className="grid size-7 place-items-center rounded-full hover:bg-cobalt-soft"><Plus className="size-3.5" /></button>
-        <button type="button" aria-label="Reset zoom" onClick={() => setT({ k: 1, x: 0, y: 0 })} className="grid size-7 place-items-center rounded-full hover:bg-cobalt-soft"><Maximize2 className="size-3" /></button>
+        <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.5)} className="grid size-7 place-items-center rounded-full hover:bg-polaris/15 hover:text-polaris"><Plus className="size-3.5" /></button>
+        <button type="button" aria-label="Reset zoom" onClick={() => setT({ k: 1, x: 0, y: 0 })} className="grid size-7 place-items-center rounded-full hover:bg-polaris/15 hover:text-polaris"><Maximize2 className="size-3" /></button>
       </div>
-      {t.k === 1 && <span className="pointer-events-none absolute left-3 top-2 hidden rounded-full bg-white/85 px-2 py-0.5 text-[10px] text-ink-soft opacity-0 shadow-sm transition-opacity group-hover/zp:opacity-100 md:block">⌘ + scroll or double-click to zoom</span>}
+      {t.k === 1 && <span className="pointer-events-none absolute left-3 top-2 hidden rounded-full bg-dome-2/90 px-2 py-0.5 text-[10px] text-dust opacity-0 ring-1 ring-star/10 transition-opacity group-hover/zp:opacity-100 md:block">⌘ + scroll or double-click to zoom</span>}
     </div>
   )
 }

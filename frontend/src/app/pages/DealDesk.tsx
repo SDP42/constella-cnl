@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth'
 import { inr, pct } from '@/lib/format'
 import { Card, Empty, Loading, Page, Reasoning, useApi } from '../kit'
 
-const TONE: Record<string, string> = { auto_approved: '#0c8f7a', approved: '#0c8f7a', pending: '#c2620a', rejected: '#d92d3f' }
+const TONE: Record<string, string> = { auto_approved: '#5fddb8', approved: '#5fddb8', pending: '#ffb45e', rejected: '#ff6b7a' }
 
 function Waterfall({ w }: { w: any }) {
   // floating-bar waterfall drawn with plain elements: each step starts where the previous one ended
@@ -30,7 +30,7 @@ function Waterfall({ w }: { w: any }) {
             <div className="relative w-full flex-1">
               <div className="absolute inset-x-1 rounded-md transition-all duration-500"
                 style={{ bottom: `${(lo / max) * 100}%`, height: `${Math.max(1.5, ((hi - lo) / max) * 100)}%`,
-                  background: r.total ? '#0b1026' : r.value >= 0 ? '#0c8f7a' : '#ff5a3c' }}
+                  background: r.total ? '#ece4d6' : r.value >= 0 ? '#5fddb8' : '#ff8a65' }}
                 title={`${r.label}: ${inr(r.value)}`} />
             </div>
             <div className={`num mt-1 text-[11px] ${r.value < 0 ? 'text-danger' : ''}`}>{r.value < 0 ? '−' : ''}{inr(Math.abs(r.value), 1)}</div>

@@ -5,7 +5,7 @@ import { inr } from '@/lib/format'
 import { Bar, Card, Loading, Page, Reasoning, Stat, useApi } from '../kit'
 import { CHART } from '../theme'
 
-const RISK: Record<string, string> = { 'Call owner today; hold new credit': '#d92d3f', 'WhatsApp reminder with UPI link': '#c2620a', 'Auto-reminder 3 days before due': '#0c8f7a' }
+const RISK: Record<string, string> = { 'Call owner today; hold new credit': '#ff6b7a', 'WhatsApp reminder with UPI link': '#ffb45e', 'Auto-reminder 3 days before due': '#5fddb8' }
 
 export default function Collections() {
   const d = useApi<any>(['collections'], '/api/money/collections')
@@ -16,9 +16,9 @@ export default function Collections() {
     <Page kicker="Money · receivables · working capital" title="Collections & cash forecast">
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Receivables open" value={inr(x.ar_outstanding)} sub={`${x.open_invoices} invoices`} icon={<IndianRupee className="size-4" />} />
-        <Stat label="DSO" value={`${x.dso} days`} sub="AR ÷ average daily sales (90 d)" tone="#2B4BFF" icon={<Timer className="size-4" />} />
-        <Stat label="Predicted to pay late" value={inr(x.expected_late_value)} sub="> 10 days past terms" tone="#FF5A3C" icon={<AlertTriangle className="size-4" />} />
-        <Stat label="Pay-date model error" value={`± ${x.model.mae_days} d`} sub={`naive average ± ${x.model.naive_mae_days} d`} tone="#0C8F7A" icon={<CalendarClock className="size-4" />} />
+        <Stat label="DSO" value={`${x.dso} days`} sub="AR ÷ average daily sales (90 d)" tone="#7C9BFF" icon={<Timer className="size-4" />} />
+        <Stat label="Predicted to pay late" value={inr(x.expected_late_value)} sub="> 10 days past terms" tone="#FF8A65" icon={<AlertTriangle className="size-4" />} />
+        <Stat label="Pay-date model error" value={`± ${x.model.mae_days} d`} sub={`naive average ± ${x.model.naive_mae_days} d`} tone="#5FDDB8" icon={<CalendarClock className="size-4" />} />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -31,8 +31,8 @@ export default function Collections() {
                 <YAxis tickFormatter={(v) => inr(v, 0)} tick={{ fontSize: 10, fill: CHART.axis }} width={60} />
                 <Tooltip formatter={(v: any) => inr(v)} labelFormatter={(w) => `Week ${w}`} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <RBar dataKey="contractual" name="Contractual" fill="#d5dae8" radius={[6, 6, 0, 0]} isAnimationActive={false} />
-                <RBar dataKey="expected" name="Expected" fill="#2B4BFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <RBar dataKey="contractual" name="Contractual" fill="#2a2f52" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                <RBar dataKey="expected" name="Expected" fill="#7C9BFF" radius={[6, 6, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -42,11 +42,11 @@ export default function Collections() {
         <div className="space-y-4">
           <Card title="Ageing">
             <div className="space-y-2">{x.aging.map((a: any) => (
-              <div key={a.bucket} className="grid grid-cols-[70px_1fr_80px] items-center gap-3 text-sm"><span>{a.bucket}</span><Bar value={a.amount} max={maxAge} color={a.bucket === 'Not due' ? '#0c8f7a' : a.bucket === '1–30' ? '#e59a00' : '#ff5a3c'} /><span className="num text-right text-xs">{inr(a.amount)}</span></div>
+              <div key={a.bucket} className="grid grid-cols-[70px_1fr_80px] items-center gap-3 text-sm"><span>{a.bucket}</span><Bar value={a.amount} max={maxAge} color={a.bucket === 'Not due' ? '#5fddb8' : a.bucket === '1–30' ? '#f6c66b' : '#ff8a65'} /><span className="num text-right text-xs">{inr(a.amount)}</span></div>
             ))}</div>
           </Card>
           <Card title="What drives late payment">
-            <ul className="space-y-1.5 text-sm">{x.model.drivers.map((f: any) => <li key={f.feature} className="grid grid-cols-[120px_1fr_40px] items-center gap-2"><span className="font-mono text-xs">{f.feature}</span><Bar value={f.corr} max={1} color="#2B4BFF" /><span className="num text-right text-xs">{f.corr}</span></li>)}</ul>
+            <ul className="space-y-1.5 text-sm">{x.model.drivers.map((f: any) => <li key={f.feature} className="grid grid-cols-[120px_1fr_40px] items-center gap-2"><span className="font-mono text-xs">{f.feature}</span><Bar value={f.corr} max={1} color="#7C9BFF" /><span className="num text-right text-xs">{f.corr}</span></li>)}</ul>
           </Card>
         </div>
       </div>
@@ -60,7 +60,7 @@ export default function Collections() {
                 <tr key={w.account_id} className="border-t border-ink/5">
                   <td className="px-5 py-2"><Link to={`/app/accounts/${w.account_id}`} className="font-medium hover:text-gold">{w.name}</Link><div className="text-[11px] text-ink-soft">{w.invoices} invoice{w.invoices > 1 ? 's' : ''}</div></td>
                   <td className="num text-right">{inr(w.outstanding)}</td><td className="num text-right">{w.terms} d</td><td className="num text-right">{w.overdue_days} d</td>
-                  <td className="num text-right font-semibold" style={{ color: w.predicted_late_days > 30 ? '#d92d3f' : w.predicted_late_days > 10 ? '#c2620a' : '#0c8f7a' }}>+{w.predicted_late_days} d</td>
+                  <td className="num text-right font-semibold" style={{ color: w.predicted_late_days > 30 ? '#ff6b7a' : w.predicted_late_days > 10 ? '#ffb45e' : '#5fddb8' }}>+{w.predicted_late_days} d</td>
                   <td className="num text-xs">{w.expected_by}</td>
                   <td className="px-5"><span className="rounded-full px-2.5 py-1 text-[11px] font-medium text-white" style={{ background: RISK[w.action] }}>{w.action}</span></td>
                 </tr>

@@ -31,9 +31,9 @@ export default function Automation() {
     <Page kicker="Scale without headcount" title="Automation">
       {rules.data && (
         <div className="mb-4 grid grid-cols-3 gap-3">
-          <Stat label="Rule runs" value={rules.data.runs} tone="#2b4bff" />
-          <Stat label="Hours saved" value={rules.data.hours_saved} tone="#0c8f7a" />
-          <Stat label="FTE-equivalent" value={rules.data.fte_equivalent} sub="per month of rep time" tone="#2b4bff" />
+          <Stat label="Rule runs" value={rules.data.runs} tone="#7c9bff" />
+          <Stat label="Hours saved" value={rules.data.hours_saved} tone="#5fddb8" />
+          <Stat label="FTE-equivalent" value={rules.data.fte_equivalent} sub="per month of rep time" tone="#7c9bff" />
         </div>
       )}
       <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">

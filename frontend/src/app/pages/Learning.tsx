@@ -37,10 +37,10 @@ export default function Learning() {
           <input ref={file} type="file" accept=".csv" hidden onChange={(e) => e.target.files?.[0] && upload.mutate(e.target.files[0])} /></>}
       </>}>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Champion model" value={`v${x.history.length}`} sub={`AUC ${x.champion.auc} · GP@5 ${pct(x.champion.gp5, 1)}`} tone="#2B4BFF" icon={<Crown className="size-4" />} />
-        <Stat label="Orders since last train" value={x.orders_since_train} sub={`auto-retrain at ${x.retrain_threshold}`} tone="#2B4BFF" icon={<ShoppingCart className="size-4" />} />
-        <Stat label="Rep feedback" value={x.feedback.n} sub={`network useful rate ${pct(x.feedback.base_rate)}`} tone="#0C8F7A" icon={<ThumbsUp className="size-4" />} />
-        <Stat label="Status" value={x.running ? 'Training…' : 'Idle'} sub={x.running ? 'challenger being back-tested' : `clock ${x.now.slice(0, 16)}`} tone={x.running ? '#FF5A3C' : '#0C8F7A'} icon={<BrainCircuit className="size-4" />} />
+        <Stat label="Champion model" value={`v${x.history.length}`} sub={`AUC ${x.champion.auc} · GP@5 ${pct(x.champion.gp5, 1)}`} tone="#7C9BFF" icon={<Crown className="size-4" />} />
+        <Stat label="Orders since last train" value={x.orders_since_train} sub={`auto-retrain at ${x.retrain_threshold}`} tone="#7C9BFF" icon={<ShoppingCart className="size-4" />} />
+        <Stat label="Rep feedback" value={x.feedback.n} sub={`network useful rate ${pct(x.feedback.base_rate)}`} tone="#5FDDB8" icon={<ThumbsUp className="size-4" />} />
+        <Stat label="Status" value={x.running ? 'Training…' : 'Idle'} sub={x.running ? 'challenger being back-tested' : `clock ${x.now.slice(0, 16)}`} tone={x.running ? '#FF8A65' : '#5FDDB8'} icon={<BrainCircuit className="size-4" />} />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -52,8 +52,8 @@ export default function Learning() {
                 <XAxis dataKey="v" tick={{ fontSize: 11, fill: CHART.axis }} />
                 <YAxis domain={[0.6, 0.9]} tick={{ fontSize: 11, fill: CHART.axis }} />
                 <Tooltip formatter={(v: any) => Number(v).toFixed(4)} />
-                <Line dataKey="auc" name="AUC" stroke="#2B4BFF" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
-                <Line dataKey="gp5" name="GP capture@5" stroke="#2B4BFF" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
+                <Line dataKey="auc" name="AUC" stroke="#7C9BFF" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
+                <Line dataKey="gp5" name="GP capture@5" stroke="#7C9BFF" strokeWidth={2.5} dot={{ r: 4 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

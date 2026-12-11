@@ -134,7 +134,7 @@ export default function Impact() {
               ))}
             </div>
             <div className="grid content-start gap-3">
-              <div className="rounded-2xl bg-gradient-to-br from-[#0B1026] to-[#141A3A] p-5 text-white">
+              <div className="rounded-2xl bg-gradient-to-br from-[#ECE4D6] to-[#151A38] p-5 text-white">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-gold-bright/90">New revenue for CNL</p>
                 <p className="mt-1 text-3xl font-semibold tracking-tight"><span className="num">{inr(revenue)}</span></p>
                 <p className="text-xs text-white/60">AMC ARR won + pipeline unblocked</p>

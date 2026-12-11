@@ -84,7 +84,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                       <div key={r.feature} className="flex items-center gap-2 text-xs">
                         <span className="w-40 shrink-0 text-ink-soft">{r.label}</span>
                         <div className="relative h-2 flex-1 rounded-full bg-ink/5">
-                          <div className="absolute top-0 h-2 rounded-full" style={{ left: r.contribution < 0 ? `${50 + r.contribution * 400}%` : '50%', width: `${Math.min(50, Math.abs(r.contribution) * 400)}%`, background: r.contribution > 0 ? '#0c8f7a' : '#d92d3f' }} />
+                          <div className="absolute top-0 h-2 rounded-full" style={{ left: r.contribution < 0 ? `${50 + r.contribution * 400}%` : '50%', width: `${Math.min(50, Math.abs(r.contribution) * 400)}%`, background: r.contribution > 0 ? '#5fddb8' : '#ff6b7a' }} />
                           <div className="absolute left-1/2 top-[-2px] h-3 w-px bg-ink/20" />
                         </div>
                       </div>
@@ -110,7 +110,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
               <div>
                 <p className="label mb-2 flex items-center gap-1.5"><Users className="size-3.5" /> Ownership</p>
                 <div className="flex flex-wrap gap-2 text-sm">
-                  {o.lead_rep && <span className="rounded-full bg-[#0b1026] px-3 py-1 text-white">Lead · {o.lead_rep.name} ({o.lead_division})</span>}
+                  {o.lead_rep && <span className="rounded-full bg-[#ece4d6] px-3 py-1 text-white">Lead · {o.lead_rep.name} ({o.lead_division})</span>}
                   {o.assists.map((a: any) => <span key={a.rep_id} className="rounded-full bg-white px-3 py-1">{a.role} · {a.name} · {Math.round((a.credit ?? 0) * 100)}%</span>)}
                 </div>
                 {o.explanation?.routing && <p className="mt-2 text-xs text-ink-soft">{o.explanation.routing.division_rule} · {o.explanation.routing.rep_rule}</p>}
@@ -159,7 +159,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 <div className="flex flex-wrap gap-2">
                   {NEXT[o.status].map((n, i) => (
                     <button key={n.action} onClick={() => act.mutate(n.action)} disabled={act.isPending}
-                      className={`rounded-full px-4 py-2 text-sm font-medium transition-transform hover:scale-[1.03] disabled:opacity-50 ${i === 0 ? 'bg-[#0b1026] text-white' : 'bg-white'}`}>{n.label}</button>
+                      className={`rounded-full px-4 py-2 text-sm font-medium transition-transform hover:scale-[1.03] disabled:opacity-50 ${i === 0 ? 'bg-[#ece4d6] text-white' : 'bg-white'}`}>{n.label}</button>
                   ))}
                 </div>
               )}
@@ -176,7 +176,7 @@ export function OpportunityDrawer({ id, onClose }: { id: number | null; onClose:
                 <ol className="relative space-y-3 border-l border-ink/10 pl-4">
                   {o.events.map((e: any) => (
                     <li key={e.id} className="relative text-sm">
-                      <span className="absolute -left-[21px] top-1.5 size-2.5 rounded-full border-2 border-white" style={{ background: e.kind === 'won' ? '#0c8f7a' : e.kind.includes('escal') ? '#c2620a' : DIV_COLORS_MAP[o.lead_division] ?? '#2b4bff' }} />
+                      <span className="absolute -left-[21px] top-1.5 size-2.5 rounded-full border-2 border-white" style={{ background: e.kind === 'won' ? '#5fddb8' : e.kind.includes('escal') ? '#ffb45e' : DIV_COLORS_MAP[o.lead_division] ?? '#7c9bff' }} />
                       <div>{e.detail}</div>
                       <div className="text-xs text-ink-soft">{new Date(e.ts).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })} · {e.actor}</div>
                     </li>

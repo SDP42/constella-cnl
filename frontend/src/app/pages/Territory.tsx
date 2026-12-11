@@ -11,7 +11,7 @@ import { BASEMAPS, type BasemapKey, circle, LABELS_TILES, overpassPois, POI_COLO
 import { Bar, Card, Loading, Page, Reasoning, Stat, useApi } from '../kit'
 import { DIV_COLORS_MAP } from '../theme'
 
-const SHARE_RAMP: any = ['interpolate', ['linear'], ['get', 'share'], 0, '#FF5A3C', 0.1, '#FF5A3C', 0.25, '#5FD4BD', 0.4, '#0C8F7A']
+const SHARE_RAMP: any = ['interpolate', ['linear'], ['get', 'share'], 0, '#FF8A65', 0.1, '#FF8A65', 0.25, '#8FF0D2', 0.4, '#5FDDB8']
 const ICONS: Record<BasemapKey, any> = { satellite: Satellite, night: Moon, terrain: Mountain }
 
 export default function Territory() {
@@ -48,7 +48,7 @@ export default function Territory() {
   useEffect(() => {
     if (!box.current || map.current) return
     const sources: Record<string, any> = {}
-    const layers: any[] = [{ id: 'bg', type: 'background', paint: { 'background-color': '#070B1F' } }]
+    const layers: any[] = [{ id: 'bg', type: 'background', paint: { 'background-color': '#05061A' } }]
     for (const [k, b] of Object.entries(BASEMAPS)) {
       sources[`base-${k}`] = { type: 'raster', tiles: b.tiles, tileSize: 256, maxzoom: b.maxzoom, attribution: b.attribution }
       layers.push({ id: `base-${k}`, type: 'raster', source: `base-${k}`, layout: { visibility: k === 'satellite' ? 'visible' : 'none' },
@@ -60,7 +60,7 @@ export default function Territory() {
     layers.push({ id: 'labels', type: 'raster', source: 'labels', paint: { 'raster-opacity': 0.9 } })
     const m = new maplibregl.Map({
       container: box.current, center: [79, 21.5], zoom: 1.6, pitch: 0, bearing: 0, maxPitch: 80,
-      style: { version: 8, sources, layers, sky: { 'sky-color': '#0b1220', 'horizon-color': '#26324a', 'fog-color': '#070B1F', 'atmosphere-blend': 0.8 } } as any,
+      style: { version: 8, sources, layers, sky: { 'sky-color': '#0b1220', 'horizon-color': '#26324a', 'fog-color': '#05061A', 'atmosphere-blend': 0.8 } } as any,
       attributionControl: false,
     })
     m.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right')
@@ -70,9 +70,9 @@ export default function Territory() {
     m.on('load', () => {
       const empty = { type: 'FeatureCollection', features: [] } as any
       for (const id of ['cities', 'partners', 'catch', 'pois', 'scan']) m.addSource(id, { type: 'geojson', data: empty })
-      m.addLayer({ id: 'catch-line', type: 'line', source: 'catch', layout: { visibility: 'none' }, paint: { 'line-color': '#FF5A3C', 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': 0.7 } })
-      m.addLayer({ id: 'scan-fill', type: 'fill', source: 'scan', paint: { 'fill-color': '#FF5A3C', 'fill-opacity': 0.08 } })
-      m.addLayer({ id: 'scan-line', type: 'line', source: 'scan', paint: { 'line-color': '#FF5A3C', 'line-width': 2 } })
+      m.addLayer({ id: 'catch-line', type: 'line', source: 'catch', layout: { visibility: 'none' }, paint: { 'line-color': '#FF8A65', 'line-width': 1.2, 'line-dasharray': [2, 2], 'line-opacity': 0.7 } })
+      m.addLayer({ id: 'scan-fill', type: 'fill', source: 'scan', paint: { 'fill-color': '#FF8A65', 'fill-opacity': 0.08 } })
+      m.addLayer({ id: 'scan-line', type: 'line', source: 'scan', paint: { 'line-color': '#FF8A65', 'line-width': 2 } })
       m.addLayer({ id: 'columns', type: 'fill-extrusion', source: 'cities', maxzoom: 7.5, paint: {
         'fill-extrusion-color': SHARE_RAMP, 'fill-extrusion-height': ['get', 'h'], 'fill-extrusion-base': 0, 'fill-extrusion-opacity': 0.88 } })
       m.addLayer({ id: 'partners', type: 'circle', source: 'partners', paint: {
@@ -80,7 +80,7 @@ export default function Territory() {
         'circle-color': SHARE_RAMP, 'circle-stroke-color': '#fff', 'circle-stroke-width': ['case', ['==', ['get', 'id'], -1], 3, 0.8], 'circle-opacity': 0.92 } })
       m.addLayer({ id: 'pois', type: 'circle', source: 'pois', paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 3, 15, 7], 'circle-color': ['match', ['get', 'kind'], ...Object.entries(POI_COLORS).flat(), '#999'] as any,
-        'circle-stroke-color': '#070B1F', 'circle-stroke-width': 1 } })
+        'circle-stroke-color': '#05061A', 'circle-stroke-width': 1 } })
       m.on('click', 'partners', (e: any) => { const f = e.features?.[0]; if (f) setSel((f.properties as any).id) })
       m.on('mouseenter', 'partners', () => { m.getCanvas().style.cursor = 'pointer' })
       m.on('mouseleave', 'partners', () => { m.getCanvas().style.cursor = '' })
@@ -149,9 +149,9 @@ export default function Territory() {
       {x ? (
         <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
           <Stat label="Partners on the map" value={x.totals.partners} sub={`${x.cities.length} hub cities · ${x.branches.length} branches`} icon={<Building2 className="size-4" />} />
-          <Stat label="Wallet (12 m)" value={inr(x.totals.wallet)} sub="estimated tech spend of the network" tone="#2B4BFF" />
-          <Stat label="CNL share" value={pct(x.totals.spend / x.totals.wallet, 1)} sub={inr(x.totals.spend)} tone="#0C8F7A" />
-          <Stat label="Leakage" value={inr(x.totals.leakage)} sub="wallet bought elsewhere — column height" tone="#FF5A3C" />
+          <Stat label="Wallet (12 m)" value={inr(x.totals.wallet)} sub="estimated tech spend of the network" tone="#7C9BFF" />
+          <Stat label="CNL share" value={pct(x.totals.spend / x.totals.wallet, 1)} sub={inr(x.totals.spend)} tone="#5FDDB8" />
+          <Stat label="Leakage" value={inr(x.totals.leakage)} sub="wallet bought elsewhere — column height" tone="#FF8A65" />
         </div>
       ) : <Loading rows={1} />}
 
@@ -173,10 +173,10 @@ export default function Territory() {
             {([['columns', '3D leakage columns'], ['partners', 'Partners (colour = share)'], ['catchments', 'Branch catchments 120 km'], ['labels', 'Place labels'], ['terrain', '3D terrain (DEM)']] as const).map(([k, l]) => (
               <label key={k} className="flex cursor-pointer items-center justify-between gap-2 py-0.5">
                 <span>{l}</span>
-                <input type="checkbox" checked={show[k]} onChange={(e) => setShow({ ...show, [k]: e.target.checked })} className="accent-[#FF5A3C]" />
+                <input type="checkbox" checked={show[k]} onChange={(e) => setShow({ ...show, [k]: e.target.checked })} className="accent-[#FF8A65]" />
               </label>
             ))}
-            <label className="flex cursor-pointer items-center justify-between gap-2 py-0.5"><span>Globe projection</span><input type="checkbox" checked={globe} onChange={(e) => setGlobe(e.target.checked)} className="accent-[#FF5A3C]" /></label>
+            <label className="flex cursor-pointer items-center justify-between gap-2 py-0.5"><span>Globe projection</span><input type="checkbox" checked={globe} onChange={(e) => setGlobe(e.target.checked)} className="accent-[#FF8A65]" /></label>
           </div>
           {x && (
             <div className="max-h-44 overflow-y-auto rounded-2xl bg-night/75 p-3 text-white backdrop-blur-md">
@@ -193,7 +193,7 @@ export default function Territory() {
         {/* legend */}
         <div className="absolute bottom-4 right-16 z-10 hidden rounded-full md:block bg-night/75 px-4 py-2 text-[11px] text-white backdrop-blur-md">
           <span className="mr-2 text-white/60">CNL share of wallet</span>
-          <span className="inline-block h-2 w-40 rounded-full align-middle" style={{ background: 'linear-gradient(90deg,#FF5A3C,#FF5A3C 25%,#5FD4BD 62%,#0C8F7A)' }} />
+          <span className="inline-block h-2 w-40 rounded-full align-middle" style={{ background: 'linear-gradient(90deg,#FF8A65,#FF8A65 25%,#8FF0D2 62%,#5FDDB8)' }} />
           <span className="ml-2 text-white/60">0% → 40%+</span>
         </div>
 
@@ -207,13 +207,13 @@ export default function Territory() {
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
               {[['Wallet', partner.wallet], ['CNL', partner.spend], ['Leakage', partner.leakage]].map(([l, v]) => <div key={l} className="rounded-xl bg-pearl p-2"><p className="text-[10px] text-ink-soft">{l}</p><p className="num text-sm font-semibold">{inr(v as number, 0)}</p></div>)}
             </div>
-            <div className="mt-2 flex items-center gap-2 text-xs"><span className="w-16 text-ink-soft">Share</span><Bar value={partner.share} max={0.5} color="#2B4BFF" /><span className="num">{pct(partner.share, 1)}</span></div>
+            <div className="mt-2 flex items-center gap-2 text-xs"><span className="w-16 text-ink-soft">Share</span><Bar value={partner.share} max={0.5} color="#7C9BFF" /><span className="num">{pct(partner.share, 1)}</span></div>
             <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-soft">Buys from: {partner.divisions.length ? partner.divisions.map((dv: string) => <span key={dv} className="rounded-full px-1.5 py-0.5 text-[10px] font-medium text-white" style={{ background: DIV_COLORS_MAP[dv] }}>{dv}</span>) : '—'}</div>
             {partner.top_opp && <Link to={`/app/inbox?opp=${partner.top_opp.id}`} className="mt-3 block rounded-xl border border-gold/30 bg-gold/5 p-2.5 text-xs"><span className="label">Top open opportunity</span><div className="mt-0.5 font-medium text-ink">{partner.top_opp.title}</div><div className="num text-gold">{inr(partner.top_opp.value)}</div></Link>}
 
             <div className="mt-3 rounded-xl bg-night p-3 text-white">
               <div className="flex items-center justify-between text-xs"><span className="flex items-center gap-1.5"><Radar className="size-3.5 text-gold-bright" />Demand scan radius</span><span className="num">{(radius / 1000).toFixed(1)} km</span></div>
-              <input type="range" min={1000} max={6000} step={500} value={radius} onChange={(e) => setRadius(+e.target.value)} className="mt-2 w-full accent-[#FF5A3C]" aria-label="Scan radius" />
+              <input type="range" min={1000} max={6000} step={500} value={radius} onChange={(e) => setRadius(+e.target.value)} className="mt-2 w-full accent-[#FF8A65]" aria-label="Scan radius" />
               <button onClick={() => { const m = map.current; (m?.getSource('scan') as GeoJSONSource)?.setData({ type: 'Feature', properties: {}, geometry: { type: 'Polygon', coordinates: [circle(partner.lng, partner.lat, radius / 1000)] } } as any); demand.mutate(partner) }}
                 disabled={demand.isPending} className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-gold-bright py-2 text-sm font-semibold text-ink">
                 {demand.isPending ? <Loader2 className="size-4 animate-spin" /> : <ScanSearch className="size-4" />} Scan schools & hospitals (OSM)
@@ -253,7 +253,7 @@ export default function Territory() {
                     <td className="px-5 py-2 font-medium">{c.city} <span className="text-xs text-ink-soft">{c.region}</span></td>
                     <td className="num text-right">{c.partners}</td><td className="num text-right">{pct(c.share, 1)}</td><td className="num text-right">{inr(c.leakage)}</td>
                     <td className="num text-right">{c.single_division}</td>
-                    <td className="px-5"><Bar value={c.expansion_score} max={1} color="#2B4BFF" /></td>
+                    <td className="px-5"><Bar value={c.expansion_score} max={1} color="#7C9BFF" /></td>
                   </tr>
                 ))}
               </tbody>

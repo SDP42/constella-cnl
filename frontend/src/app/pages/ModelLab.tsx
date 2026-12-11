@@ -16,11 +16,11 @@ export default function ModelLab() {
         Time-split back-test: features are frozen at {m.eval_cutoff}; the label is what each partner actually bought in the next {m.horizon_days} days. No future data leaks into training ({m.train_pairs.toLocaleString()} training pairs, {m.eval_pairs.toLocaleString()} test pairs).
       </p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Stat label="ROC AUC" value={g.auc} tone="#2b4bff" />
-        <Stat label="Avg precision" value={g.avg_precision} sub={`base rate ${pct(m.eval_positive_rate, 1)}`} tone="#2b4bff" />
-        <Stat label="Hit rate @5" value={pct(g['hit_rate@5'])} sub="partners with ≥1 correct top-5" tone="#0c8f7a" />
-        <Stat label="Recall @5" value={pct(g['recall@5'])} tone="#7b5cff" />
-        <Stat label="Brier score" value={m.brier} sub={`uncalibrated ${m.brier_uncalibrated} · ECE ${m.ece}`} tone="#ff5a3c" />
+        <Stat label="ROC AUC" value={g.auc} tone="#7c9bff" />
+        <Stat label="Avg precision" value={g.avg_precision} sub={`base rate ${pct(m.eval_positive_rate, 1)}`} tone="#7c9bff" />
+        <Stat label="Hit rate @5" value={pct(g['hit_rate@5'])} sub="partners with ≥1 correct top-5" tone="#5fddb8" />
+        <Stat label="Recall @5" value={pct(g['recall@5'])} tone="#c39bff" />
+        <Stat label="Brier score" value={m.brier} sub={`uncalibrated ${m.brier_uncalibrated} · ECE ${m.ece}`} tone="#ff8a65" />
       </div>
       {m['gp_capture@5'] && (
         <div className="pane mt-3 grid gap-4 p-5 md:grid-cols-[1fr_2fr] md:items-center">
@@ -32,7 +32,7 @@ export default function ModelLab() {
             {Object.entries(m['gp_capture@5']).map(([k, v]: any) => (
               <div key={k} className="grid grid-cols-[220px_1fr_52px] items-center gap-3 text-sm">
                 <span className="truncate">{({ constella_value_ranked: 'Constella (p × gross profit)', constella_probability_ranked: 'Constella (probability only)', popularity: 'Peer popularity' } as Record<string, string>)[k] ?? k}</span>
-                <div className="h-2.5 rounded-full bg-ink/5"><div className="h-2.5 rounded-full" style={{ width: `${v * 100}%`, background: k === 'popularity' ? '#9aa3bf' : '#2b4bff' }} /></div>
+                <div className="h-2.5 rounded-full bg-ink/5"><div className="h-2.5 rounded-full" style={{ width: `${v * 100}%`, background: k === 'popularity' ? '#6f6b86' : '#7c9bff' }} /></div>
                 <span className="num text-right text-xs">{pct(v)}</span>
               </div>
             ))}
@@ -49,7 +49,7 @@ export default function ModelLab() {
                 <XAxis dataKey="name" tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: CHART.axis, fontSize: 11 }} axisLine={false} tickLine={false} width={40} />
                 <Tooltip />
-                <RBar isAnimationActive={false} dataKey="ap" name="Avg precision" fill="#2b4bff" radius={[6, 6, 0, 0]} />
+                <RBar isAnimationActive={false} dataKey="ap" name="Avg precision" fill="#7c9bff" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -62,8 +62,8 @@ export default function ModelLab() {
                 <XAxis dataKey="predicted" type="number" domain={[0, 'dataMax']} tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} />
                 <YAxis dataKey="actual" type="number" domain={[0, 'dataMax']} tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} width={44} />
                 <Tooltip formatter={(v: any) => pct(v, 1)} />
-                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 0.3, y: 0.3 }]} stroke="#9aa3bf" strokeDasharray="4 4" />
-                <Line isAnimationActive={false} dataKey="actual" stroke="#2b4bff" strokeWidth={2.5} dot={{ r: 3 }} />
+                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 0.3, y: 0.3 }]} stroke="#6f6b86" strokeDasharray="4 4" />
+                <Line isAnimationActive={false} dataKey="actual" stroke="#7c9bff" strokeWidth={2.5} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -76,8 +76,8 @@ export default function ModelLab() {
                 <XAxis dataKey="pct_pairs" tickFormatter={(v) => `${v}%`} tick={{ fill: CHART.axis, fontSize: 11 }} />
                 <YAxis tickFormatter={(v) => pct(v)} tick={{ fill: CHART.axis, fontSize: 11 }} width={44} />
                 <Tooltip formatter={(v: any) => pct(v)} labelFormatter={(l) => `Top ${l}% of pairs`} />
-                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 100, y: 1 }]} stroke="#9aa3bf" strokeDasharray="4 4" />
-                <Line isAnimationActive={false} dataKey="pct_captured" stroke="#0c8f7a" strokeWidth={2.5} dot={false} />
+                <ReferenceLine segment={[{ x: 0, y: 0 }, { x: 100, y: 1 }]} stroke="#6f6b86" strokeDasharray="4 4" />
+                <Line isAnimationActive={false} dataKey="pct_captured" stroke="#5fddb8" strokeWidth={2.5} dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

@@ -19,7 +19,7 @@ export interface TwinHub { code: string; city: string; region: string; lat: numb
 const K = 0.16
 const LIFT = 0.16 // top surface of the slab
 const xz = (lat: number, lng: number) => [(lng - 80) * K, -(lat - 22) * K] as const
-const healthColor = (h: number) => (h > 0.45 ? '#5FA37C' : h > 0.35 ? '#FF5A3C' : '#D9694F')
+const healthColor = (h: number) => (h > 0.45 ? '#5FA37C' : h > 0.35 ? '#FF8A65' : '#D9694F')
 
 function Land() {
   const geo = useMemo(() => {
@@ -32,9 +32,9 @@ function Land() {
   return (
     <group>
       <mesh geometry={geo} receiveShadow castShadow>
-        <meshStandardMaterial color="#141A3A" roughness={0.78} metalness={0.15} />
+        <meshStandardMaterial color="#151A38" roughness={0.78} metalness={0.15} />
       </mesh>
-      <Line points={[...outline, outline[0]]} color="#E59A00" lineWidth={1.4} transparent opacity={0.9} />
+      <Line points={[...outline, outline[0]]} color="#F6C66B" lineWidth={1.4} transparent opacity={0.9} />
     </group>
   )
 }
@@ -53,18 +53,18 @@ function City({ c, size, onHover, active, silo }: { c: TwinCity; size: number; o
     <group position={[x, LIFT + 0.04, z]}>
       <mesh onPointerOver={(e) => { e.stopPropagation(); onHover(c) }} onPointerOut={() => onHover(null)}>
         <sphereGeometry args={[r, 24, 24]} />
-        <meshBasicMaterial color={silo ? '#5E554D' : active ? '#FFE08A' : '#FF5A3C'} toneMapped={false} />
+        <meshBasicMaterial color={silo ? '#5E554D' : active ? '#FFE08A' : '#FF8A65'} toneMapped={false} />
       </mesh>
       {!silo && size > 0.25 && (
         <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[r * 1.1, r * 1.35, 40]} />
-          <meshBasicMaterial color="#FF5A3C" transparent toneMapped={false} />
+          <meshBasicMaterial color="#FF8A65" transparent toneMapped={false} />
         </mesh>
       )}
       {/* soft light shaft, proportional to value: reads as glow, not a tower */}
       <mesh visible={!silo} position={[0, 0.25 * size + 0.02, 0]}>
         <cylinderGeometry args={[r * 0.35, r * 0.9, 0.5 * size + 0.04, 16, 1, true]} />
-        <meshBasicMaterial color="#FF5A3C" transparent opacity={0.18} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
+        <meshBasicMaterial color="#FF8A65" transparent opacity={0.18} side={THREE.DoubleSide} depthWrite={false} toneMapped={false} />
       </mesh>
     </group>
   )
@@ -86,7 +86,7 @@ function Hub({ h, silo }: { h: TwinHub; silo: boolean }) {
     <group position={[x, LIFT, z]}>
       <mesh ref={gem} castShadow>
         <octahedronGeometry args={[0.1, 0]} />
-        <meshStandardMaterial color={silo ? '#8A8178' : '#E8C15A'} emissive={silo ? '#000000' : '#2B4BFF'} emissiveIntensity={0.9} metalness={0.9} roughness={0.25} />
+        <meshStandardMaterial color={silo ? '#8A8178' : '#E8C15A'} emissive={silo ? '#000000' : '#7C9BFF'} emissiveIntensity={0.9} metalness={0.9} roughness={0.25} />
       </mesh>
       <mesh ref={halo} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.035, 0]}>
         <ringGeometry args={[0.16, 0.16 + 0.1 * h.healthy_share + 0.03, 64, 1, 0, Math.PI * 2 * Math.max(0.08, h.healthy_share)]} />
@@ -108,7 +108,7 @@ function Flow({ from, to, strength }: { from: TwinHub; to: TwinCity; strength: n
   useFrame((_, dt) => { if (ref.current?.material) ref.current.material.dashOffset -= dt * 0.6 })
   return (
     <QuadraticBezierLine ref={ref} start={[x1, LIFT + 0.42, z1]} end={[x2, LIFT + 0.06, z2]} mid={[(x1 + x2) / 2, LIFT + 0.42 + d * 0.35, (z1 + z2) / 2]}
-      color="#FF5A3C" lineWidth={0.6 + strength * 1.6} dashed dashSize={0.08} gapSize={0.06} transparent opacity={0.35 + strength * 0.5} />
+      color="#FF8A65" lineWidth={0.6 + strength * 1.6} dashed dashSize={0.08} gapSize={0.06} transparent opacity={0.35 + strength * 0.5} />
   )
 }
 
@@ -137,11 +137,11 @@ function Scene({ cities, hubs, lever, reduce, hover, setHover, labels, silo }: {
   ], [cities, hubs, lever]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <>
-      <color attach="background" args={['#070B1F']} />
-      <fog attach="fog" args={['#070B1F', 9, 18]} />
+      <color attach="background" args={['#05061A']} />
+      <fog attach="fog" args={['#05061A', 9, 18]} />
       <ambientLight intensity={0.35} />
       <directionalLight position={[4, 7, 3]} intensity={1.6} color="#FFE7C2" castShadow shadow-mapSize={[1024, 1024]} />
-      <pointLight position={[-4, 3, -3]} intensity={12} color="#2B4BFF" />
+      <pointLight position={[-4, 3, -3]} intensity={12} color="#7C9BFF" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.03, 0]} receiveShadow>
         <circleGeometry args={[7, 64]} />
         <meshStandardMaterial color="#17120F" roughness={1} />
@@ -196,7 +196,7 @@ export default function ImpactTwin({ cities, hubs, lever, silo = false, classNam
           const col = healthColor(h.healthy_share)
           return (
             <div key={h.code} ref={(el) => { labels.current[h.code] = el }} className="absolute left-0 top-0 whitespace-nowrap rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-ink shadow transition-opacity duration-300" style={{ opacity: silo ? 0 : 1 }}>
-              {h.city} hub {silo ? <span className="font-normal text-ink-soft">own stock sheet</span> : <span style={{ color: col === '#FF5A3C' ? '#2B4BFF' : col }}>{Math.round(h.healthy_share * 100)}% healthy</span>}
+              {h.city} hub {silo ? <span className="font-normal text-ink-soft">own stock sheet</span> : <span style={{ color: col === '#FF8A65' ? '#7C9BFF' : col }}>{Math.round(h.healthy_share * 100)}% healthy</span>}
             </div>
           )
         })}

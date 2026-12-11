@@ -9,12 +9,12 @@ import { easeOut, range, useSectionProgress } from './useSectionProgress'
  */
 const PER = 22
 const CH = [
-  { k: 'Distribution data', t: ['Every scan, invoice and SKU', 'becomes a signal.'], card: ['Account twin', '5 division ledgers → 1 partner record', 'GSTIN → PAN → name match · 99% precision'], tone: '#FF5A3C' },
-  { k: 'Intelligence', t: ['Constella reads the basket', 'against every solution.'], card: ['Opportunity detected', 'Panels + PCs, no cabling or AMC', 'Smart Classroom · p 0.58 · ₹9.6 L'], tone: '#2B4BFF' },
-  { k: 'Smart Classroom', t: ['Panels, compute, cabling,', 'and a care plan.'], card: ['Bill of materials', 'ViewSonic panels · MSI mini PCs · Honeywell cabling', '+ display AMC ₹96K / yr'], tone: '#7B5CFF' },
-  { k: 'Smart City & Campus Security', t: ['Cameras, fire safety', 'and the command room.'], card: ['Routed to owner', 'Lead: EB key account · assist: SI desk', 'SLA 48 h · split credit 70/30'], tone: '#2B4BFF' },
-  { k: 'Hybrid Meeting Room', t: ['One room, four divisions,', 'one proposal.'], card: ['Proposal link sent', 'Upfront or ₹/month (Device-as-a-Service)', 'Partner accepts on phone'], tone: '#0C8F7A' },
-  { k: 'Network + annuity', t: ['Installed once.', 'Renewed every year.'], card: ['Recurring revenue', 'Cabling certification + AMC renewals', 'Zero-touch renewal 30 days ahead'], tone: '#E59A00' },
+  { k: 'Distribution data', t: ['Every scan, invoice and SKU', 'becomes a signal.'], card: ['Account twin', '5 division ledgers → 1 partner record', 'GSTIN → PAN → name match · 99% precision'], tone: '#FF8A65' },
+  { k: 'Intelligence', t: ['Constella reads the basket', 'against every solution.'], card: ['Opportunity detected', 'Panels + PCs, no cabling or AMC', 'Smart Classroom · p 0.58 · ₹9.6 L'], tone: '#7C9BFF' },
+  { k: 'Smart Classroom', t: ['Panels, compute, cabling,', 'and a care plan.'], card: ['Bill of materials', 'ViewSonic panels · MSI mini PCs · Honeywell cabling', '+ display AMC ₹96K / yr'], tone: '#C39BFF' },
+  { k: 'Smart City & Campus Security', t: ['Cameras, fire safety', 'and the command room.'], card: ['Routed to owner', 'Lead: EB key account · assist: SI desk', 'SLA 48 h · split credit 70/30'], tone: '#7C9BFF' },
+  { k: 'Hybrid Meeting Room', t: ['One room, four divisions,', 'one proposal.'], card: ['Proposal link sent', 'Upfront or ₹/month (Device-as-a-Service)', 'Partner accepts on phone'], tone: '#5FDDB8' },
+  { k: 'Network + annuity', t: ['Installed once.', 'Renewed every year.'], card: ['Recurring revenue', 'Cabling certification + AMC renewals', 'Zero-touch renewal 30 days ahead'], tone: '#F6C66B' },
 ] as const
 const N = PER * CH.length
 const src = (i: number) => `/frames/solutions/${String(i).padStart(3, '0')}.jpg`
@@ -80,14 +80,14 @@ export function SolutionReel() {
   const seg = 1 / CH.length
   const cur = Math.min(CH.length - 1, Math.floor(p / seg))
   return (
-    <section id="solutions" ref={ref} className="relative h-[560vh] bg-night" aria-label="Constella's solutions in the field">
-      <div className="sticky top-0 h-dvh overflow-hidden">
+    <section id="solutions" ref={ref} className="relative h-[560vh]" aria-label="Constella's solutions in the field">
+      <div className="sticky top-0 h-dvh p-2 md:p-4"><div className="relative h-full overflow-hidden rounded-[28px] bg-night md:rounded-[36px]">
         <canvas ref={canvas} className="absolute inset-0 h-full w-full transition-opacity duration-700" style={{ opacity: ready ? 1 : 0 }} aria-hidden />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-night/90 via-night/45 to-night/10" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-night/70 via-transparent to-night/50" />
 
         <div className="absolute left-0 right-0 top-24 mx-auto flex max-w-6xl items-center justify-between px-5">
-          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-gold-bright">Solutions in the field</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#f6c66b]">Solutions in the field</p>
           <p className="font-mono text-[11px] text-white/50">{String(cur + 1).padStart(2, '0')} / {String(CH.length).padStart(2, '0')}</p>
         </div>
 
@@ -102,29 +102,29 @@ export function SolutionReel() {
               style={{ opacity: 1 - out, filter: `blur(${(out * 14).toFixed(1)}px)`, transform: `translateY(${-out * 40}px)` }}>
               <div className="text-white">
                 <p className="mb-4 flex items-center gap-3 text-sm font-medium" style={{ clipPath: clip(0, k) }}>
-                  <span className="h-px w-10" style={{ background: c.tone }} /><span style={{ color: '#ffe7a8' }}>{c.k}</span>
+                  <span className="h-px w-10" style={{ background: c.tone }} /><span style={{ color: '#f6c66b' }}>{c.k}</span>
                 </p>
                 {c.t.map((line, j) => (
-                  <h2 key={line} className="text-[clamp(2.2rem,5.6vw,5.2rem)] font-semibold leading-[0.98] tracking-[-0.03em]"
+                  <h2 key={line} className="display text-[clamp(2.4rem,5.8vw,5.6rem)]"
                     style={{ clipPath: clip(i + j, easeOut(range(p, a + j * seg * 0.08, a + seg * 0.4 + j * seg * 0.08))) }}>
-                    {j === c.t.length - 1 ? <span className="bg-gradient-to-r from-white to-gold-bright bg-clip-text text-transparent">{line}</span> : line}
+                    {j === c.t.length - 1 ? <span className="bg-gradient-to-r from-white to-[#f6c66b] bg-clip-text text-transparent">{line}</span> : line}
                   </h2>
                 ))}
               </div>
               <div className="hidden md:block" style={{ opacity: kc, transform: `translateX(${(1 - kc) * 60}px) scale(${0.95 + kc * 0.05})` }}>
-                <div className="rounded-3xl border border-white/15 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-xl">
-                  <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-white/60"><span className="size-2 animate-pulse rounded-full" style={{ background: c.tone }} />Constella · {c.card[0]}</p>
-                  <p className="mt-3 text-xl font-semibold leading-snug">{c.card[1]}</p>
-                  <p className="mt-2 text-sm text-white/70">{c.card[2]}</p>
+                <div className="rounded-[26px] bg-white p-6 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,.6)]">
+                  <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-ink-soft"><span className="size-2 animate-pulse rounded-full" style={{ background: c.tone }} />Constella · {c.card[0]}</p>
+                  <p className="mt-3 font-display text-xl font-bold leading-snug tracking-tight">{c.card[1]}</p>
+                  <p className="mt-2 text-sm text-ink-soft">{c.card[2]}</p>
                 </div>
               </div>
             </div>
           )
         })}
 
-        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10"><div className="h-full bg-gold-bright" style={{ width: `${p * 100}%` }} /></div>
+        <div className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10"><div className="h-full bg-cobalt" style={{ width: `${p * 100}%` }} /></div>
         <p className="pointer-events-none absolute bottom-4 right-6 text-[10px] text-white/40">Footage: Pexels (Pexels License)</p>
-      </div>
+      </div></div>
     </section>
   )
 }
