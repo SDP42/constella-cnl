@@ -7,6 +7,8 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { NavLink, useLocation, useNavigate, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { usePitch } from './pitch/store'
+import { lensFor, useLens } from './lens/store'
+import { LegacyView, LensReveal, LensToggle } from './lens/Legacy'
 import { toast } from 'sonner'
 import { Mark } from '@/components/Glyph'
 import { EASE, SPRING } from './motion'
@@ -23,8 +25,9 @@ import { useSwitchSeat } from './relay/seatSwitch'
 const ROLE_TONE: Record<Role, string> = { rep: '#7c9bff', head: '#f6c66b', architect: '#c39bff', steward: '#5fddb8', partner: '#ff8a65' }
 
 type NavItem = { to: string; label: string; icon: ReactNode; roles: Role[] }
-const NAV: { group: string; items: NavItem[] }[] = [
+export const NAV: { group: string; items: NavItem[] }[] = [
   { group: 'Work', items: [
+    { to: '/app/personas', label: 'Seats & before/after', icon: <Users className="size-4" />, roles: ['rep', 'head', 'architect', 'steward'] },
     { to: '/app/inbox', label: 'Mission inbox', icon: <Inbox className="size-4" />, roles: ['rep', 'head', 'architect'] },
     { to: '/app/command', label: 'Command center', icon: <Gauge className="size-4" />, roles: ['head'] },
     { to: '/app/impact', label: 'Impact twin', icon: <Orbit className="size-4" />, roles: ['head', 'rep', 'steward'] },
@@ -135,6 +138,13 @@ export function AppShell() {
   const initials = user.name.split(' ').map((w) => w[0]).join('')
   const outlet = useOutlet()
   const reduce = useReducedMotion()
+  const lens = lensFor(loc.pathname, user.role)
+  const { mode: lensMode, reveal, revealAt } = useLens()
+  const without = !!lens && lensMode === 'without'
+  const [revealing, setRevealing] = useState(false)
+  useEffect(() => { if (reveal) setRevealing(true) }, [reveal])
+  // after a switch-on, hold the page's entrance until the transition has swept past
+  const bloom = Math.max(0, revealAt + 1750 - Date.now()) / 1000
   useEffect(() => { setDrawer(false); setBell(false); setSeats(false) }, [loc.pathname])
 
   const GROUP_ICON: Record<string, ReactNode> = { Work: <Inbox className="size-4" />, Arena: <Swords className="size-4" />, Atlas: <Telescope className="size-4" />, Money: <Wallet className="size-4" />, Intelligence: <BrainCircuit className="size-4" />, Operations: <Workflow className="size-4" /> }
@@ -307,12 +317,20 @@ export function AppShell() {
           </div>
         </header>
         <main className="min-w-0 flex-1">
-          {user.role !== 'partner' && loc.pathname === homeFor(user.role) && <MorningBrief />}
-          <motion.div key={loc.pathname} initial={reduce ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.5, ease: EASE }}>
-            {outlet}
-          </motion.div>
+          {!without && user.role !== 'partner' && loc.pathname === homeFor(user.role) && <MorningBrief />}
+          {without ? (
+            <motion.div key={`legacy${loc.pathname}`} initial={reduce ? false : { opacity: 0, filter: 'grayscale(1) blur(8px)' }} animate={{ opacity: 1, filter: 'grayscale(0) blur(0px)' }} transition={{ duration: 0.6, ease: EASE }}>
+              <LegacyView lens={lens!} />
+            </motion.div>
+          ) : (
+            <motion.div key={`${loc.pathname}:${reveal}`} initial={reduce ? false : bloom ? { opacity: 0, scale: 0.985, filter: 'blur(14px) saturate(0)' } : { opacity: 0, y: 14, filter: 'blur(6px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px) saturate(1)' }} transition={{ duration: bloom ? 0.8 : 0.5, delay: bloom, ease: EASE }}>
+              {outlet}
+            </motion.div>
+          )}
         </main>
+        {lens && <LensToggle lens={lens} />}
+        <AnimatePresence>{revealing && lens && <LensReveal key={reveal} lens={lens} onDone={() => setRevealing(false)} />}</AnimatePresence>
       </div>
 
       <CommandDialog open={cmd} onOpenChange={setCmd} title="Search" description="Jump to a screen or a partner">

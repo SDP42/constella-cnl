@@ -49,6 +49,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
 PARTNER_PATHS = tuple(re.compile(p) for p in (
     r"^/api/auth/me$",
     r"^/api/meta$",
+    r"^/api/legacy/partner$",  # the partner's own "before Constella" view
     r"^/api/agent/(info|ask)$",
     r"^/api/accounts(/\d+)?$",
     r"^/api/opportunities(/\d+)?$",
