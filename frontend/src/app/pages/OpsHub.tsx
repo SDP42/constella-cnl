@@ -4,13 +4,13 @@ import { inr, pct } from '@/lib/format'
 import { Bar, Card, DataBadge, HScroll, Loading, Page, Reasoning, useApi } from '../kit'
 import { DIV_COLORS_MAP } from '../theme'
 
-const STATE_TONE: Record<string, string> = { low: '#b42318', overstock: '#b45309', healthy: '#3f7d5c' }
+const STATE_TONE: Record<string, string> = { out: '#7a1b12', low: '#b42318', overstock: '#b45309', healthy: '#3f7d5c', no_recent_demand: '#78716c', none: '#78716c' }
 
 export default function OpsHub() {
   const d = useApi<any>(['ops'], '/api/ops/overview')
   const x = d.data
   if (!x) return <Page title="Operations hub"><Loading rows={8} /></Page>
-  const low = x.inventory.filter((i: any) => i.state === 'low').length
+  const low = x.inventory.filter((i: any) => i.state === 'low' || i.state === 'out').length
   const over = x.inventory.filter((i: any) => i.state === 'overstock').length
   const badge = (feed: string) => <DataBadge kind={x.provenance?.[feed]?.kind ?? 'illustrative'} source={x.provenance?.[feed]?.source} />
   return (
@@ -18,7 +18,7 @@ export default function OpsHub() {
       <p className="-mt-3 mb-5 flex items-start gap-2 rounded-xl bg-amber-50 px-4 py-2 text-xs text-amber-900 ring-1 ring-amber-200"><AlertTriangle className="mt-0.5 size-3.5 shrink-0" />{x.note}</p>
 
       <Card title={<span className="flex items-center gap-2"><Boxes className="size-4" />Stock-aware selling</span>}
-        sub={`${low} categories short, ${over} overstocked (placeholder stock levels)`} right={badge('inventory')}>
+        sub={<>{low} categories short, {over} overstocked across all hubs · <Link to="/app/stock" className="text-gold hover:underline">open StockSense</Link></>} right={badge('inventory')}>
         <HScroll>
           {x.inventory.map((i: any) => (
             <div key={i.category} className="w-56 shrink-0 rounded-2xl border border-ink/5 bg-white/80 p-4">
@@ -32,7 +32,7 @@ export default function OpsHub() {
             </div>
           ))}
         </HScroll>
-        <Reasoning how="Today the days of cover are seeded placeholders: no warehouse stock is connected. The daily sales rate is real (synthetic transactions, last 90 days), and the push targets are real model scores. Once StockSense loads stock snapshots, days of cover = units on hand ÷ average daily units sold." source={x.provenance?.inventory?.source} why="Recommending what CNL cannot ship burns trust; clearing aged stock frees working capital — CNL's binding constraint." />
+        <Reasoning how="Days of cover = free stock in all hubs (on hand − reserved, from the StockSense snapshot) ÷ average daily units sold over the last 90 days. Low and overstock thresholds are business rules. Overstocked categories are pushed to the partners the model rates most likely to buy them." source={x.provenance?.inventory?.source} why="Recommending what CNL cannot ship burns trust; clearing aged stock frees working capital — CNL's binding constraint." />
       </Card>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.3fr_1fr]">
