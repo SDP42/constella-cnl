@@ -486,7 +486,7 @@ function Impact({ emits, pilot }: { emits: Set<string>; pilot: PilotData }) {
   )
 }
 
-export function EndCard({ onReplay, onExplore, onHome }: { onReplay: () => void; onExplore: () => void; onHome: () => void }) {
+export function EndCard({ partial, onReplay, onChoose, onExplore, onHome }: { partial?: boolean; onReplay: () => void; onChoose: () => void; onExplore: () => void; onHome: () => void }) {
   return (
     <Stage>
       <div className="mx-auto max-w-3xl text-center">
@@ -495,7 +495,8 @@ export function EndCard({ onReplay, onExplore, onHome }: { onReplay: () => void;
         <motion.p {...rise(0.25)} className="mx-auto mt-4 max-w-xl text-lg text-dust">Everything you just saw is the working prototype, running on live data. Take any seat and try it yourself.</motion.p>
         <motion.div {...rise(0.4)} className="mt-9 flex flex-wrap justify-center gap-3">
           <button onClick={onExplore} className="btn-polaris rounded-full px-6 py-3 text-sm">Explore the prototype</button>
-          <button onClick={onReplay} className="btn-ghost flex items-center gap-2 rounded-full px-6 py-3 text-sm"><RotateCcw className="size-4" />Replay the pitch</button>
+          <button onClick={onReplay} className="btn-ghost flex items-center gap-2 rounded-full px-6 py-3 text-sm"><RotateCcw className="size-4" />{partial ? 'Replay this chapter' : 'Replay the pitch'}</button>
+          <button onClick={onChoose} className="btn-ghost rounded-full px-6 py-3 text-sm">Choose another chapter</button>
           <button onClick={onHome} className="btn-ghost rounded-full px-6 py-3 text-sm">Back to the landing page</button>
         </motion.div>
       </div>

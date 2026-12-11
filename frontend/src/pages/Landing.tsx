@@ -166,7 +166,7 @@ export default function Landing() {
                   {c.stat && <p className="mt-6 font-mono text-sm text-star/90"><span className="text-polaris">✦</span> {c.stat}</p>}
                   {i === 0 && (
                     <div className="pointer-events-auto mt-8 flex gap-3">
-                      <button onClick={() => usePitch.getState().start()} className="btn-polaris flex items-center gap-2 rounded-full px-6 py-3.5 transition-transform hover:scale-[1.03]">
+                      <button onClick={() => usePitch.getState().pick()} className="btn-polaris flex items-center gap-2 rounded-full px-6 py-3.5 transition-transform hover:scale-[1.03]">
                         <Play className="size-4 fill-current" />Watch the pitch <span className="font-mono text-[11px] opacity-70">8 min</span>
                       </button>
                       <button onClick={() => scrollToId('seats')} className="flex items-center gap-2 rounded-full border border-star/20 px-5 py-3.5 text-sm text-star transition-colors hover:border-polaris/40">
@@ -290,7 +290,7 @@ export default function Landing() {
           Sell the <em className="starlight">solution.</em><br />Keep the <em className="starlight">service.</em>
         </p>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          <button onClick={() => usePitch.getState().start()} className="btn-polaris flex items-center gap-2 rounded-full px-8 py-4 text-base transition-transform hover:scale-[1.04]"><Play className="size-4 fill-current" />Watch the pitch</button>
+          <button onClick={() => usePitch.getState().pick()} className="btn-polaris flex items-center gap-2 rounded-full px-8 py-4 text-base transition-transform hover:scale-[1.04]"><Play className="size-4 fill-current" />Watch the pitch</button>
           <button onClick={() => scrollToId('seats')} className="rounded-full border border-star/20 px-7 py-4 text-base text-star hover:border-polaris/40">Open the workspace</button>
           <button onClick={() => useStory.getState().start('cnl')} className="flex items-center gap-2 rounded-full border border-polaris/40 px-7 py-4 text-base text-polaris hover:bg-polaris/10"><Clapperboard className="size-4" />Watch a day at CNL</button>
         </div>

@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import { EASE } from '../motion'
 import { as, SEATS, type SeatKey } from '../relay/engine'
 import { useSwitchSeat } from '../relay/seatSwitch'
-import { BEATS, LINES, SCENES, TOTAL, beatDur, cueTimes, type Act, type Beat, type Overlay } from './script'
+import { BEATS, LINES, SCENES, beatDur, cueTimes, type Act, type Beat, type Overlay } from './script'
 import { EndCard, SceneOverlay, type PilotData } from './Scenes'
 import { usePitch } from './store'
 
@@ -30,7 +30,6 @@ function frame(el: HTMLElement) {
   const dy = r.height <= band ? r.top - (top + (band - r.height) / 2) : r.top - top
   window.scrollBy({ top: dy, behavior: 'smooth' })
 }
-const START = BEATS.reduce<number[]>((a, _b, i) => (a.push(i ? a[i - 1] + beatDur(BEATS[i - 1]) : 0), a), [])
 
 function Spotlight({ sel, label }: { sel: string; label?: string }) {
   const [r, setR] = useState<DOMRect | null>(null)
@@ -125,7 +124,13 @@ function Captions({ beat, wi, scene }: { beat: Beat; wi: number; scene: (typeof 
 }
 
 export default function PitchPlayer() {
-  const { from, stop } = usePitch()
+  const { scenes, stop, pick } = usePitch()
+  // the chapters chosen for this run, as beat indices in story order, with their own timeline
+  const list = useMemo(() => BEATS.map((_, k) => k).filter((k) => !scenes || scenes.includes(BEATS[k].scene)), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const startAt = useMemo(() => list.reduce<number[]>((a, _k, p) => (a.push(p ? a[p - 1] + beatDur(BEATS[list[p - 1]]) : 0), a), []), [list])
+  const total = useMemo(() => list.reduce((a, k) => a + beatDur(BEATS[k]), 0), [list])
+  const after = (idx: number, d: 1 | -1) => list[list.indexOf(idx) + d]
+  const from = list[0] ?? 0
   const switchSeat = useSwitchSeat()
   const nav = useNavigate()
   const [i, setI] = useState(from)
@@ -226,7 +231,7 @@ export default function PitchPlayer() {
         setOverlay(b.overlay)
         setCut(null)
         // open the next screen underneath while this scene plays
-        const nx = BEATS[idx + 1]
+        const nx = BEATS[after(idx, 1) ?? -1]
         if (nx && !nx.overlay) setTimeout(() => { if (run.current === rid) navP.current = go(nx) }, 800)
       } else {
         await navP.current
@@ -255,7 +260,7 @@ export default function PitchPlayer() {
         let nw = w
         while (nw + 1 < toks.length && toks[nw + 1].t <= t + 0.02) nw++
         if (nw !== w) { w = nw; setWi(nw) }
-        if (bar.current) bar.current.style.width = `${((START[idx] + Math.min(t, beatDur(b))) / TOTAL) * 100}%`
+        if (bar.current) bar.current.style.width = `${((startAt[list.indexOf(idx)] + Math.min(t, beatDur(b))) / total) * 100}%`
         if (!a.ended) requestAnimationFrame(tick)
       }
       a.onended = () => {
@@ -263,9 +268,10 @@ export default function PitchPlayer() {
         setWi(toks.length)
         setTimeout(() => {
           if (run.current !== rid) return
-          if (idx + 1 < BEATS.length) play(idx + 1)
+          const nx = after(idx, 1)
+          if (nx != null) play(nx)
           else { setEnded(true); setSpot(null); setOverlay(null) }
-        }, b.overlay && BEATS[idx + 1]?.overlay ? 450 : 300)
+        }, b.overlay && BEATS[after(idx, 1) ?? -1]?.overlay ? 450 : 300)
       }
       const tryPlay = () => a.play().then(() => true, (e) => { if (import.meta.env.DEV) console.warn('[pitch] play failed:', b.id, e?.name, e?.message); return false })
       if (!(await tryPlay())) {
@@ -288,14 +294,16 @@ export default function PitchPlayer() {
     else if (!a.ended) void a.play()
   }
   const exit = () => { run.current++; Object.values(audio).forEach((a) => a.pause()); stop() }
-  const jump = (n: number) => { pausedRef.current = false; setPaused(false); play(Math.max(0, Math.min(BEATS.length - 1, n))) }
+  const jump = (idx: number | undefined) => { if (idx == null) return; pausedRef.current = false; setPaused(false); play(idx) }
+  const step = (d: 1 | -1) => jump(after(i, d))
+  const choose = () => { exit(); pick() }
 
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
       if (e.key === 'Escape') exit()
       else if (e.key === ' ') { e.preventDefault(); togglePause() }
-      else if (e.key === 'ArrowRight') jump(i + 1)
-      else if (e.key === 'ArrowLeft') jump(i - 1)
+      else if (e.key === 'ArrowRight') step(1)
+      else if (e.key === 'ArrowLeft') step(-1)
     }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
@@ -310,16 +318,16 @@ export default function PitchPlayer() {
       <AnimatePresence>{cut && <SeatCut key={cut.seat + (cut.screen ?? '')} {...cut} />}</AnimatePresence>
       {spot && !overlay && !cut && !ended && <Spotlight key={spot.sel} {...spot} />}
       {ghost && !ended && <Ghost at={ghost} />}
-      {ended && <EndCard onReplay={() => jump(0)} onExplore={exit} onHome={() => { exit(); nav('/') }} />}
+      {ended && <EndCard partial={!!scenes} onReplay={() => jump(list[0])} onChoose={choose} onExplore={exit} onHome={() => { exit(); nav('/') }} />}
 
       {/* progress, one segment per scene */}
       <div className="fixed inset-x-0 top-0 z-[96] h-1 bg-star/[0.06]">
-        <div ref={bar} className="h-full bg-gradient-to-r from-polaris to-[#ffd58a] shadow-[0_0_12px_#f6c66b]" style={{ width: ended ? '100%' : `${(START[i] / TOTAL) * 100}%` }} />
+        <div ref={bar} className="h-full bg-gradient-to-r from-polaris to-[#ffd58a] shadow-[0_0_12px_#f6c66b]" style={{ width: ended ? '100%' : `${((startAt[list.indexOf(i)] ?? 0) / total) * 100}%` }} />
         <div className="absolute inset-0 flex">
-          {SCENES.map((s) => {
-            const first = BEATS.findIndex((x) => x.scene === s.key)
-            const w = BEATS.filter((x) => x.scene === s.key).reduce((a, x) => a + beatDur(x), 0)
-            return <button key={s.key} onClick={() => jump(first)} title={`${s.n} · ${s.title} ${s.accent}`} className="h-3 border-r border-[#05061a]" style={{ width: `${(w / TOTAL) * 100}%` }} aria-label={`Jump to ${s.title} ${s.accent}`} />
+          {SCENES.filter((s) => list.some((k) => BEATS[k].scene === s.key)).map((s) => {
+            const first = list.find((k) => BEATS[k].scene === s.key)
+            const w = list.filter((k) => BEATS[k].scene === s.key).reduce((a, k) => a + beatDur(BEATS[k]), 0)
+            return <button key={s.key} onClick={() => jump(first)} title={`${s.n} · ${s.title} ${s.accent}`} className="h-3 border-r border-[#05061a]" style={{ width: `${(w / total) * 100}%` }} aria-label={`Jump to ${s.title} ${s.accent}`} />
           })}
         </div>
       </div>
@@ -327,10 +335,10 @@ export default function PitchPlayer() {
       {!ended && <Captions beat={b} wi={wi} scene={scene} />}
 
       <div className="pointer-events-auto fixed right-4 top-3 z-[97] flex items-center gap-1 rounded-full border border-star/10 bg-[#0a0d22]/95 p-1 backdrop-blur-xl">
-        <button onClick={() => jump(i - 1)} aria-label="Previous beat" className="grid size-8 place-items-center rounded-full text-dust hover:bg-star/5 hover:text-star"><ChevronLeft className="size-4" /></button>
+        <button onClick={() => step(-1)} aria-label="Previous beat" className="grid size-8 place-items-center rounded-full text-dust hover:bg-star/5 hover:text-star"><ChevronLeft className="size-4" /></button>
         <button onClick={togglePause} aria-label={paused ? 'Play' : 'Pause'} className="grid size-9 place-items-center rounded-full bg-polaris text-void">{paused ? <Play className="size-4" /> : <Pause className="size-4" />}</button>
-        <button onClick={() => jump(i + 1)} aria-label="Next beat" className="grid size-8 place-items-center rounded-full text-dust hover:bg-star/5 hover:text-star"><ChevronRight className="size-4" /></button>
-        <span className="num px-1.5 text-[10.5px] text-dust">{scene.n}</span>
+        <button onClick={() => step(1)} aria-label="Next beat" className="grid size-8 place-items-center rounded-full text-dust hover:bg-star/5 hover:text-star"><ChevronRight className="size-4" /></button>
+        <button onClick={choose} title="Choose chapters" className="num rounded-full px-2 py-1 text-[10.5px] text-dust hover:bg-star/5 hover:text-polaris">{scene.n}{scenes ? ` · ${scenes.length} of ${SCENES.length}` : ''}</button>
         <button onClick={exit} aria-label="Exit pitch" className="grid size-8 place-items-center rounded-full text-dust hover:bg-star/5 hover:text-star"><X className="size-4" /></button>
       </div>
     </>,

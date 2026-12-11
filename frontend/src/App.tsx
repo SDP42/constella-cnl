@@ -11,6 +11,7 @@ const AppRoutes = lazy(() => import('@/app/AppRoutes'))
 const Proposal = lazy(() => import('@/pages/Proposal'))
 const StoryPlayer = lazy(() => import('@/app/story/StoryPlayer'))
 const PitchPlayer = lazy(() => import('@/app/pitch/PitchPlayer'))
+const PitchChooser = lazy(() => import('@/app/pitch/PitchChooser'))
 
 function Story() {
   const on = useStory((s) => !!s.story)
@@ -19,7 +20,8 @@ function Story() {
 
 function Pitch() {
   const on = usePitch((s) => s.on)
-  return on ? <Suspense fallback={null}><PitchPlayer /></Suspense> : null
+  const picking = usePitch((s) => s.picking)
+  return <Suspense fallback={null}>{on && <PitchPlayer />}{picking && !on && <PitchChooser />}</Suspense>
 }
 
 const qc = new QueryClient({ defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } } })

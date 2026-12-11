@@ -246,7 +246,7 @@ export function AppShell() {
               </button>
             )}
             {user.role !== 'partner' && (
-              <button onClick={() => usePitch.getState().start()} className="hidden items-center gap-1.5 btn-ghost rounded-full px-3 py-2 text-xs font-semibold hover:text-polaris lg:flex" title="Narrated walkthrough: three PS1 problems solved in the live prototype">
+              <button onClick={() => usePitch.getState().pick()} className="hidden items-center gap-1.5 btn-ghost rounded-full px-3 py-2 text-xs font-semibold hover:text-polaris lg:flex" title="Narrated walkthrough: three PS1 problems solved in the live prototype">
                 <Clapperboard className="size-3.5" />Pitch
               </button>
             )}
