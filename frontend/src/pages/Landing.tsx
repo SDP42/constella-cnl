@@ -1,6 +1,7 @@
 import { useGSAP } from '@gsap/react'
 import { useQuery } from '@tanstack/react-query'
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Clapperboard } from 'lucide-react'
+import { useStory } from '@/app/story/store'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Aura } from '@/components/Aura'
@@ -167,7 +168,10 @@ export default function Landing() {
                       <button onClick={() => scrollToId('seats')} className="btn-polaris flex items-center gap-2 rounded-full px-6 py-3.5 transition-transform hover:scale-[1.03]">
                         Choose a seat <ArrowRight className="size-4" />
                       </button>
-                      <span className="flex items-center gap-2 rounded-full border border-star/20 px-5 py-3.5 text-sm text-star/80">Scroll to fly in <ChevronDown className="size-4 animate-bounce" /></span>
+                      <button onClick={() => useStory.getState().start('cnl')} className="flex items-center gap-2 rounded-full border border-polaris/40 bg-polaris/[0.06] px-5 py-3.5 text-sm text-polaris transition-colors hover:bg-polaris/15">
+                        <Clapperboard className="size-4" />Watch a day at CNL
+                      </button>
+                      <span className="hidden items-center gap-2 px-2 py-3.5 text-sm text-star/60 md:flex">Scroll <ChevronDown className="size-4 animate-bounce" /></span>
                     </div>
                   )}
                 </article>
@@ -281,7 +285,10 @@ export default function Landing() {
         <p className="display mx-auto max-w-5xl text-[clamp(2.8rem,7vw,6.4rem)]">
           Sell the <em className="starlight">solution.</em><br />Keep the <em className="starlight">service.</em>
         </p>
-        <button onClick={() => scrollToId('seats')} className="btn-polaris mt-12 rounded-full px-8 py-4 text-base transition-transform hover:scale-[1.04]">Open the workspace</button>
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          <button onClick={() => scrollToId('seats')} className="btn-polaris rounded-full px-8 py-4 text-base transition-transform hover:scale-[1.04]">Open the workspace</button>
+          <button onClick={() => useStory.getState().start('cnl')} className="flex items-center gap-2 rounded-full border border-polaris/40 px-7 py-4 text-base text-polaris hover:bg-polaris/10"><Clapperboard className="size-4" />Watch a day at CNL</button>
+        </div>
       </section>
 
       <footer className="mx-auto max-w-6xl px-5 py-10">

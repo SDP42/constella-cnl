@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
-import { useMemo, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { inr, pct } from '@/lib/format'
 import { Card, DataBadge, Loading, Page, Reasoning, Stat, useApi } from '../kit'
@@ -17,6 +18,17 @@ export default function Sky() {
   const [mode, setMode] = useState<'cnl' | 'gap'>('cnl')
   const [region, setRegion] = useState('')
   const [hover, setHover] = useState<any>(null)
+  // time machine: null = the 12-month total; a number = one month, played back like a time-lapse
+  const tl = useApi<any>(['sky-tl'], '/api/atlas/sky-timeline')
+  const [month, setMonth] = useState<number | null>(null)
+  const [playing, setPlaying] = useState(false)
+  useEffect(() => {
+    if (!playing) return
+    const id = setInterval(() => setMonth((m) => { const n = m == null ? 0 : m + 1; if (n > 11) { setPlaying(false); return null } return n }), 900)
+    return () => clearInterval(id)
+  }, [playing])
+  const monthMax = useMemo(() => Math.max(1, ...Object.values<number[]>(tl.data?.series ?? {}).flat()), [tl.data])
+  const monthTotals = useMemo(() => Array.from({ length: 12 }, (_, i) => Object.values<number[]>(tl.data?.series ?? {}).reduce((a, v) => a + (v[i] ?? 0), 0)), [tl.data])
   const items: any[] = d.data?.items ?? []
   const stars = useMemo(() => {
     const maxS = Math.max(1, ...items.map((a) => a.spend_12m || 0))
@@ -76,7 +88,9 @@ export default function Sky() {
                     initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.4 + i * 0.03 }} />
                 ))}
                 {shown.map((s, i) => {
-                  const m = mode === 'cnl' ? s.mag : s.gap
+                  const mv = month != null ? (tl.data?.series?.[s.id]?.[month] ?? 0) : null
+                  const m = mv != null ? Math.sqrt(mv / monthMax) * 1.4 : mode === 'cnl' ? s.mag : s.gap
+                  if (mv === 0) return <circle key={s.id} cx={s.x} cy={s.y} r="1" fill="#ece4d6" opacity="0.12" />
                   const r = 1.2 + m * 7
                   const c = mode === 'cnl' ? s.tone : '#8fb8ff'
                   return (
@@ -100,6 +114,22 @@ export default function Sky() {
                 )}
               </svg>
             </ZoomPan>
+          )}
+          {tl.data && (
+            <div className="flex items-center gap-3 border-t border-star/[0.06] px-4 py-3">
+              <button onClick={() => { if (!playing && month == null) setMonth(0); setPlaying((v) => !v) }} aria-label={playing ? 'Pause time machine' : 'Play twelve months'} className="btn-polaris grid size-9 shrink-0 place-items-center rounded-full text-void">{playing ? <Pause className="size-4" /> : <Play className="size-4" />}</button>
+              <div className="relative flex-1">
+                <svg viewBox="0 0 120 20" preserveAspectRatio="none" className="h-7 w-full" aria-hidden>
+                  {monthTotals.map((v, i) => { const h = (v / Math.max(1, ...monthTotals)) * 18; return <rect key={i} x={i * 10 + 1} y={20 - h} width="8" height={h} rx="1" fill={month === i ? '#f6c66b' : 'rgba(236,228,214,0.18)'} /> })}
+                </svg>
+                <div className="grid grid-cols-12 text-center font-mono text-[9.5px] text-dust">
+                  {tl.data.months.map((m: string, i: number) => (
+                    <button key={m} onClick={() => { setPlaying(false); setMonth(month === i ? null : i) }} className={`py-0.5 hover:text-star ${month === i ? 'text-polaris' : ''}`}>{new Date(m + '-01').toLocaleString('en-IN', { month: 'short' })}</button>
+                  ))}
+                </div>
+              </div>
+              <span className="w-28 shrink-0 text-right text-xs"><span className="block font-mono text-[10px] uppercase tracking-wider text-dust">{month == null ? '12 months' : new Date(tl.data.months[month] + '-01').toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</span><span className="num text-polaris">{inr(month == null ? monthTotals.reduce((a, b) => a + b, 0) : monthTotals[month])}</span></span>
+            </div>
           )}
         </Card>
         <div className="space-y-4">
