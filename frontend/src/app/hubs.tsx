@@ -1,7 +1,7 @@
 import {
   Activity, BadgePercent, BarChart3, BookOpenCheck, Boxes, Building2, Cable, CloudSun, Database, Fingerprint, FlaskConical, Gauge, Gavel, Globe2, Handshake,
   Inbox, Landmark, LifeBuoy, MonitorCog, Network, Orbit, PackageSearch, Presentation, Radar, Repeat, Route, ScanSearch, Shell, ShieldCheck, Skull, Sparkles, Swords,
-  Tags, Target, Telescope, TrendingDown, Trophy, Truck, Users, Wallet, Waves, Waypoints, Workflow, BrainCircuit, Layers, Compass, Sun,
+  Box, Tags, Target, Telescope, TrendingDown, Trophy, Truck, Users, Wallet, Waves, Waypoints, Workflow, BrainCircuit, Layers, Compass, Sun,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import type { Role } from '@/lib/auth'
@@ -85,6 +85,8 @@ export const HUBS: Hub[] = [
     features: [
       { to: '/app/solutions', label: 'Solution composer', icon: I(Boxes), roles: ['architect', 'head', 'rep'], pitch: ['architect', 'rep'],
         use: 'A priced bill of materials across divisions, from templates', solves: 'Campus and retail projects in minutes, with margin shown', before: 'Division price lists stitched in Excel' },
+      { to: '/app/site/1', label: 'Site twin (3D)', icon: I(Box), roles: ['architect', 'head', 'rep'], pitch: ['architect'],
+        use: 'A solution laid out as a live 3D room: devices the partner owns, and the missing ones in gold', solves: 'The partner sees the gap in their own room, so the rest of the solution sells itself', before: 'A spec sheet and a site visit' },
       { to: '/app/stock', label: 'StockSense', icon: I(PackageSearch), roles: ['head', 'architect', 'rep', 'steward'], pitch: ['architect'],
         use: 'Stock and lead time per line, before quoting', solves: 'No promising what the branch cannot ship', before: 'Phone call to the branch' },
       { to: '/app/service', label: 'ServicePulse', icon: I(LifeBuoy), roles: ALL,
@@ -187,7 +189,7 @@ export function hubFor(path: string): { hub: Hub; feature: Feature } | null {
   for (const hub of HUBS) for (const f of hub.features) {
     if ((path === f.to || path.startsWith(f.to + '/')) && (!best || f.to.length > best.feature.to.length)) best = { hub, feature: f }
   }
-  if (!best && path.startsWith('/app/site/')) { const h = HUBS.find((h) => h.key === 'solutions')!; best = { hub: h, feature: h.features[0] } }
+  if (path.startsWith('/app/site/')) { const h = HUBS.find((h) => h.key === 'solutions')!; best = { hub: h, feature: h.features.find((f) => f.to.startsWith('/app/site/'))! } }
   return best
 }
 
