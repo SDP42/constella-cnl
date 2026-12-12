@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
-import { ArrowRight, Check, Layers, PackageSearch } from 'lucide-react'
+import { ArrowRight, Box, Check, Layers, PackageSearch } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { api } from '@/lib/api'
@@ -60,6 +61,7 @@ export default function Solutions() {
                       {accounts.data?.items.map((a: any) => <option key={a.id} value={a.id}>{a.name}</option>)}
                     </select>
                     <button data-pitch="compose-btn" onClick={() => compose.mutate()} className="flex items-center gap-1.5 rounded-full btn-polaris px-4 py-2 text-sm font-medium text-void"><Layers className="size-4" />Compose BOM</button>
+                    <Link to={`/app/site/${aid}?solution=${sel}`} className="btn-ghost flex items-center gap-1.5 rounded-full px-4 py-2 text-sm"><Box className="size-4" />View in 3D</Link>
                   </div>
                 }>
                 <div className="grid gap-2 md:grid-cols-2">

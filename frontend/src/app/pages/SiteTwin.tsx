@@ -2,7 +2,7 @@ import { ContactShadows, OrbitControls, RoundedBox } from '@react-three/drei'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { ArrowLeft, CheckCircle2, CircleDashed, Map as MapIcon } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import type { Mesh } from 'three'
 import { useCanvasKick } from '@/components/three/useCanvasKick'
 import { inr, pct, titleCase } from '@/lib/format'
@@ -73,7 +73,8 @@ function Room({ comps, hot, setHot }: { comps: Comp[]; hot: string | null; setHo
 
 export default function SiteTwin() {
   const { id } = useParams()
-  const [sol, setSol] = useState<string | null>(null)
+  const [params] = useSearchParams()
+  const [sol, setSol] = useState<string | null>(params.get('solution'))
   const [hot, setHot] = useState<string | null>(null)
   const d = useApi<any>(['site', id, sol], `/api/geo/site/${id}${sol ? `?solution=${sol}` : ''}`)
   useCanvasKick(d.data)
